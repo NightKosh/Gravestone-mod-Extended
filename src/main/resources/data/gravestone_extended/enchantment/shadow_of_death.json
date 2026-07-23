@@ -34,7 +34,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "type": "#gravestone_extended:sensitive_to_shadow_of_death"
+            "minecraft:entity_type": "#gravestone_extended:sensitive_to_shadow_of_death"
           }
         }
       }

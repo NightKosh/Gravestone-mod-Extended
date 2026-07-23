@@ -2,7 +2,9 @@ package nightkosh.gravestone_extended.core.event;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -41,7 +43,7 @@ public class GSEBlockEvents {
             var pos = event.getPos();
             var state = level.getBlockState(pos);
 
-            if (state.is(BlockTags.LOGS) || state.is(BlockTags.LOGS_THAT_BURN) ||
+            if (state.is(BlockTags.LOGS) || state.is(BlockItemTags.LOGS_THAT_BURN.block()) ||
                     state.is(Blocks.CRIMSON_STEM) ||
                     state.is(Blocks.WARPED_STEM) ||
                     state.is(Blocks.CRIMSON_HYPHAE) ||

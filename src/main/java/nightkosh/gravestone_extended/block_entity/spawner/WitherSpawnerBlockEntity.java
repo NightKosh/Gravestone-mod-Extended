@@ -3,6 +3,7 @@ package nightkosh.gravestone_extended.block_entity.spawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.block.state.BlockState;
 import nightkosh.gravestone_extended.block_entity.WitherMobSpawner;
@@ -28,7 +29,7 @@ public class WitherSpawnerBlockEntity extends ASpawnerBlockEntity {
     @Override
     protected WeightedList<EntityType<?>> getMobs() {
         return WeightedList.<EntityType<?>>builder()
-                .add(EntityType.WITHER)
+                .add(EntityTypes.WITHER)
                 .build();
     }
 

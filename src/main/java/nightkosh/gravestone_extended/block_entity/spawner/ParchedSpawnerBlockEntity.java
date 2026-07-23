@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
 import nightkosh.gravestone_extended.core.GSEBlockEntities;
 
@@ -18,7 +19,7 @@ import static nightkosh.gravestone_extended.core.compatibility.WitheredLandsComp
 public class ParchedSpawnerBlockEntity extends ASpawnerBlockEntity {
 
     private static final WeightedList<EntityType<?>> MOBS = WeightedList.<EntityType<?>>builder()
-            .add(EntityType.PARCHED, 21)
+            .add(EntityTypes.PARCHED, 21)
             .add(BuiltInRegistries.ENTITY_TYPE.get(SHIELD_SKELETON).get().value(), 6)
             .add(BuiltInRegistries.ENTITY_TYPE.get(SKELETON_DOG).get().value(), 3)
             .add(BuiltInRegistries.ENTITY_TYPE.get(SKELETON_CAT).get().value(), 3)

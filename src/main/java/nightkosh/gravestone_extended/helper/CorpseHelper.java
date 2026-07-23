@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.village.ReputationEventType;
 import net.minecraft.world.entity.animal.equine.Horse;
@@ -124,9 +125,9 @@ public abstract class CorpseHelper {
         try {
             EntityType entityType = null;
             if (corpse.is(GSEItems.CORPSE_VILLAGER)) {
-                entityType = EntityType.VILLAGER;
+                entityType = EntityTypes.VILLAGER;
             } else if (corpse.is(GSEItems.CORPSE_DOG)) {
-                entityType = EntityType.WOLF;
+                entityType = EntityTypes.WOLF;
 
                 // Sophisticated Wolves
                 if (SophisticatedWolvesCompatibility.loaded()) {
@@ -141,9 +142,9 @@ public abstract class CorpseHelper {
                 }
 
             } else if (corpse.is(GSEItems.CORPSE_CAT)) {
-                entityType = EntityType.CAT;
+                entityType = EntityTypes.CAT;
             } else if (corpse.is(GSEItems.CORPSE_HORSE)) {
-                entityType = EntityType.HORSE;
+                entityType = EntityTypes.HORSE;
             }
 
             if (entityType != null) {

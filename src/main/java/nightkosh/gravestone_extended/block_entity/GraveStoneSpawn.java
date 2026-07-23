@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
@@ -25,8 +26,8 @@ public class GraveStoneSpawn extends MobSpawner {
 
 
     private static final WeightedList<EntityType<?>> HUMAN_GRAVE_MOBS = WeightedList.<EntityType<?>>builder()
-            .add(EntityType.ZOMBIE, 10)
-            .add(EntityType.SKELETON, 10)
+            .add(EntityTypes.ZOMBIE, 10)
+            .add(EntityTypes.SKELETON, 10)
             .build();
 
     private static final WeightedList<EntityType<?>> DOG_GRAVE_MOBS = WeightedList.<EntityType<?>>builder()
@@ -83,7 +84,7 @@ public class GraveStoneSpawn extends MobSpawner {
 
     public static EntityType<?> getMobTypeToSpawn(@Nonnull GraveStoneBlockEntity grave, @Nonnull Level level) {
         var mobs = switch (grave.getGraveType()) {
-            case GRAVE_STONE, GRAVE_PLATE, CROSS, OBELISK, CELTIC_CROSS, VILLAGER_GRAVE_STONE, SWORD ->
+            case GRAVE_STONE, GRAVE_PLATE, CROSS, OBELISK, CELTIC_CROSS, VILLAGER_GRAVE_STONE ->
                     HUMAN_GRAVE_MOBS;
             case DOG_GRAVE_STONE -> DOG_GRAVE_MOBS;
             case CAT_GRAVE_STONE -> CAT_GRAVE_MOBS;

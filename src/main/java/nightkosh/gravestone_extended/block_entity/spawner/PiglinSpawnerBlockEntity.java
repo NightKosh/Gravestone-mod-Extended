@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.block.state.BlockState;
 import nightkosh.gravestone_extended.block_entity.PiglinMobSpawner;
@@ -20,7 +21,7 @@ import static nightkosh.gravestone_extended.core.compatibility.WitheredLandsComp
 public class PiglinSpawnerBlockEntity extends ASpawnerBlockEntity {
 
     private static final WeightedList<EntityType<?>> MOBS = WeightedList.<EntityType<?>>builder()
-            .add(EntityType.ZOMBIFIED_PIGLIN, 27)
+            .add(EntityTypes.ZOMBIFIED_PIGLIN, 27)
             .add(BuiltInRegistries.ENTITY_TYPE.get(ZOMBIE_DOG).get().value(), 3)
             .add(BuiltInRegistries.ENTITY_TYPE.get(ZOMBIE_CAT).get().value(), 3)
             .add(BuiltInRegistries.ENTITY_TYPE.get(ZOMBIE_HORSE).get().value(), 2)

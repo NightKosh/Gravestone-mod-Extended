@@ -2,7 +2,7 @@ package nightkosh.gravestone_extended.mob_effect;
 
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.InstantenousMobEffect;
+import net.minecraft.world.effect.InstantaneousMobEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +19,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class PurificationEffect extends InstantenousMobEffect {
+public class PurificationEffect extends InstantaneousMobEffect {
 
     public PurificationEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xffffff);

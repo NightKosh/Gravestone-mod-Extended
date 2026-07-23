@@ -1,7 +1,7 @@
 package nightkosh.gravestone_extended.mob_effect;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.InstantenousMobEffect;
+import net.minecraft.world.effect.InstantaneousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +18,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class RecallEffect extends InstantenousMobEffect {
+public class RecallEffect extends InstantaneousMobEffect {
 
     public RecallEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xc7fb);

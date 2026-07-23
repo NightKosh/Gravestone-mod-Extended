@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
 import nightkosh.gravestone_extended.core.GSEBlockEntities;
 
@@ -18,7 +19,7 @@ import static nightkosh.gravestone_extended.core.compatibility.WitheredLandsComp
 public class DrownedSpawnerBlockEntity extends ASpawnerBlockEntity {
 
     private static final WeightedList<EntityType<?>> MOBS = WeightedList.<EntityType<?>>builder()
-            .add(EntityType.DROWNED, 21)
+            .add(EntityTypes.DROWNED, 21)
             .add(BuiltInRegistries.ENTITY_TYPE.get(DROWNED_SAILOR).get().value(), 4)
             .add(BuiltInRegistries.ENTITY_TYPE.get(PHANTOM_DIVER).get().value(), 2)
             .add(BuiltInRegistries.ENTITY_TYPE.get(ZOMBIE_DOG).get().value(), 3)

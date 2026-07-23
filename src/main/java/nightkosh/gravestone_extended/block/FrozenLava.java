@@ -57,7 +57,7 @@ public class FrozenLava extends Block {
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .lightLevel(p_152684_ -> 3)
                 .strength(0.5F)
-                .emissiveRendering((state, level, pos) -> true));
+                .emissiveRendering(state -> true));
     }
 
     @Override
