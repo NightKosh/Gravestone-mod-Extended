@@ -183,7 +183,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{Potion:\"gravestone-extended:gs_recall_type\"}"
+                            "tag": "{Potion:\"gravestone_extended:gs_recall_type\"}"
                         },
                         {
                             "function": "set_count",
@@ -202,7 +202,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{Potion:\"gravestone-extended:gs_bone_skin_type\"}"
+                            "tag": "{Potion:\"gravestone_extended:gs_bone_skin_type\"}"
                         },
                         {
                             "function": "set_count",
@@ -221,7 +221,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{Potion:\"gravestone-extended:gs_purification_type\"}"
+                            "tag": "{Potion:\"gravestone_extended:gs_purification_type\"}"
                         },
                         {
                             "function": "set_count",
@@ -240,7 +240,7 @@
                     "functions": [
                         {
                             "function": "set_nbt",
-                            "tag": "{Potion:\"gravestone-extended:gs_inferno_type\"}"
+                            "tag": "{Potion:\"gravestone_extended:gs_inferno_type\"}"
                         },
                         {
                             "function": "set_count",

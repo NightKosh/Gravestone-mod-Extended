@@ -1,5 +1,5 @@
 {
-    "parent": "gravestone-extended:block/altar",
+    "parent": "gravestone_extended:block/altar",
 	"display": {
 		"thirdperson_righthand": {
 			"scale": [0.5, 0.5, 0.5],

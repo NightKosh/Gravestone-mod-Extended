@@ -13,7 +13,9 @@
     "brew_inferno_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "gravestone_extended:inferno"
+        "potion": {
+          "potions": "gravestone_extended:inferno"
+        }
       }
     }
   }

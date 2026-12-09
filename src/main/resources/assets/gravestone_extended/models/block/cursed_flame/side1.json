@@ -1,7 +1,7 @@
 {
-    "parent": "gravestone-extended:block/cursed_flame/side",
+    "parent": "gravestone_extended:block/cursed_flame/side",
     "textures": {
-        "particle": "gravestone-extended:blocks/cursed_flame/layer_1",
-        "fire": "gravestone-extended:blocks/cursed_flame/layer_1"
+        "particle": "gravestone_extended:blocks/cursed_flame/layer_1",
+        "fire": "gravestone_extended:blocks/cursed_flame/layer_1"
     }
 }

@@ -32,7 +32,7 @@ public class WitheredGlass extends TintedGlassBlock {
                 .isValidSpawn(Blocks::never)
                 .isRedstoneConductor((state, level, pos) -> false)
                 .isSuffocating((state, level, pos) -> false)
-                .isViewBlocking((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos, aabb) -> false)
                 .strength(4, Integer.MAX_VALUE));
     }
 

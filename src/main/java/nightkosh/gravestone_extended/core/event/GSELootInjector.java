@@ -37,9 +37,9 @@ public class GSELootInjector {
                     LootPool.lootPool()
                             .name("phantom_diver_armor_inject")
                             .add(NestedLootTable.lootTableReference(
-                                            ResourceKey.create(
+                                            event.getRegistries().getOrThrow(ResourceKey.create(
                                                     Registries.LOOT_TABLE,
-                                                    fromNamespaceAndPath(ModInfo.ID, "inject/phantom_diver")))
+                                                    fromNamespaceAndPath(ModInfo.ID, "inject/phantom_diver"))))
                                     .setWeight(1))
                             .build());
         }
@@ -66,10 +66,10 @@ public class GSELootInjector {
             var table = event.getTable();
             var targetPool = table.getPool(poolName);
             if (targetPool != null) {
-                var ref = ResourceKey.create(
-                        Registries.LOOT_TABLE,
-                        fromNamespaceAndPath(ModInfo.ID, inject));
-                var newEntry = NestedLootTable.lootTableReference(ref)
+                var newEntry = NestedLootTable.lootTableReference(
+                        event.getRegistries().getOrThrow(ResourceKey.create(
+                                Registries.LOOT_TABLE,
+                                fromNamespaceAndPath(ModInfo.ID, inject))))
                         .setWeight(10)
                         .build();
 

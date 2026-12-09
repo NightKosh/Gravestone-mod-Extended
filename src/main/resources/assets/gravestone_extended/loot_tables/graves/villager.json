@@ -12,7 +12,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/corpse/corpse",
+                    "name": "gravestone_extended:graves/player/corpse/corpse",
                     "weight": 10
                 }
             ]
@@ -29,7 +29,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/corpse/bones_and_flesh",
+                    "name": "gravestone_extended:graves/player/corpse/bones_and_flesh",
                     "weight": 10
                 }
             ]
@@ -46,7 +46,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/corpse/skull_and_bones_and_flesh",
+                    "name": "gravestone_extended:graves/player/corpse/skull_and_bones_and_flesh",
                     "weight": 10
                 }
             ]
@@ -63,7 +63,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/adventurer",
+                    "name": "gravestone_extended:graves/player/adventurer",
                     "weight": 10
                 }
             ]
@@ -80,7 +80,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/miner",
+                    "name": "gravestone_extended:graves/player/miner",
                     "weight": 10
                 }
             ]
@@ -97,7 +97,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/treasury",
+                    "name": "gravestone_extended:graves/player/treasury",
                     "weight": 10
                 }
             ]
@@ -114,7 +114,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior",
+                    "name": "gravestone_extended:graves/player/warrior",
                     "weight": 10
                 }
             ]
@@ -131,7 +131,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/wizard",
+                    "name": "gravestone_extended:graves/player/wizard",
                     "weight": 10
                 }
             ]
@@ -148,7 +148,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/worker",
+                    "name": "gravestone_extended:graves/player/worker",
                     "weight": 10
                 }
             ]

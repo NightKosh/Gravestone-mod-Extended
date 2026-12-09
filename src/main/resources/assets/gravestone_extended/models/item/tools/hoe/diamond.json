@@ -1,7 +1,7 @@
 {
-    "parent": "gravestone-extended:item/tools/hoe/bone",
+    "parent": "gravestone_extended:item/tools/hoe/bone",
 	"textures": {
-		"0": "gravestone-extended:items/tools/hoe/diamond",
-		"particle": "gravestone-extended:items/tools/hoe/diamond"
+		"0": "gravestone_extended:items/tools/hoe/diamond",
+		"particle": "gravestone_extended:items/tools/hoe/diamond"
 	}
 }

@@ -6,7 +6,7 @@
             "entries": [
                 {
                     "type": "item",
-                    "name": "gravestone-extended:gscorpse",
+                    "name": "gravestone_extended:gscorpse",
                     "weight": 10,
                     "functions": [
                         {

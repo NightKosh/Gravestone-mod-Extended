@@ -1,5 +1,5 @@
 {
-    "parent": "gravestone-extended:block/trap/night_stone",
+    "parent": "gravestone_extended:block/trap/night_stone",
     "display": {
         "thirdperson": {
             "rotation": [ 10, -45, 170 ],

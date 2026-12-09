@@ -32,8 +32,6 @@ public class PileOfBones extends Block {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public static final MapCodec<PileOfBones> CODEC = simpleCodec(PileOfBones::new);
-
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 2, 15);
 
     public PileOfBones(Properties properties) {
@@ -50,7 +48,7 @@ public class PileOfBones extends Block {
                 .setId(GSEBlocks.PILE_OF_BONES_RK)
                 .sound(SoundType.BONE_BLOCK)
                 .noCollision()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .strength(0.1F, 0));
     }
 
@@ -72,12 +70,6 @@ public class PileOfBones extends Block {
             @Nonnull BlockState blockState, @Nonnull BlockGetter blockGetter,
             @Nonnull BlockPos blockPos, @Nonnull CollisionContext collisionContext) {
         return SHAPE;
-    }
-
-    @Nonnull
-    @Override
-    protected MapCodec<? extends PileOfBones> codec() {
-        return CODEC;
     }
 
     @Nonnull

@@ -13,7 +13,9 @@
     "brew_resistance_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "gravestone_extended:resistance"
+        "potion": {
+          "potions": "gravestone_extended:resistance"
+        }
       }
     }
   }

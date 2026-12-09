@@ -1,5 +1,5 @@
 {
     "variants": {
-        "normal": { "model": "gravestone-extended:corpse" }
+        "normal": { "model": "gravestone_extended:corpse" }
     }
 }

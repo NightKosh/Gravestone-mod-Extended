@@ -26,7 +26,7 @@ public class PileOfBonesStray extends APileOfBonesCrawler {
                 .setId(GSEBlocks.PILE_OF_BONES_SKULL_STRAY_RK)
                 .sound(SoundType.BONE_BLOCK)
                 .noCollision()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .strength(0.1F, 0));
     }
 

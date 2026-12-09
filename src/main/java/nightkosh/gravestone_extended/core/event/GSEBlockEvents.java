@@ -1,11 +1,13 @@
 package nightkosh.gravestone_extended.core.event;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -50,7 +52,8 @@ public class GSEBlockEvents {
                     state.is(Blocks.WARPED_HYPHAE)) {
                 var tool = player.getMainHandItem();
                 if (!tool.isEmpty() &&
-                        tool.canPerformAction(ItemAbilities.AXE_STRIP) &&
+                        tool.get(DataComponents.BLOCK_TRANSFORMER) != null &&
+                        tool.get(DataComponents.BLOCK_TRANSFORMER).is(BlockTransformers.AXE) &&
                         state.canHarvestBlock(level, pos, player)) {
                     int enchantLevel = GSEEnchantmentHelper.getLevel(level, GSEEnchantments.CRIMSON_COPY, tool);
                     if (enchantLevel > 0) {

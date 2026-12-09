@@ -12,7 +12,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior/armor/leather",
+                    "name": "gravestone_extended:graves/player/warrior/armor/leather",
                     "weight": 10
                 }
             ]
@@ -29,12 +29,12 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior/armor/iron",
+                    "name": "gravestone_extended:graves/player/warrior/armor/iron",
                     "weight": 12
                 },
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior/armor/chainmail",
+                    "name": "gravestone_extended:graves/player/warrior/armor/chainmail",
                     "weight": 9
                 }
             ]
@@ -51,7 +51,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior/armor/golden",
+                    "name": "gravestone_extended:graves/player/warrior/armor/golden",
                     "weight": 10
                 }
             ]
@@ -68,7 +68,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior/armor/diamond",
+                    "name": "gravestone_extended:graves/player/warrior/armor/diamond",
                     "weight": 10
                 }
             ]
@@ -85,7 +85,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/warrior/bow",
+                    "name": "gravestone_extended:graves/player/warrior/bow",
                     "weight": 10
                 }
             ]

@@ -58,7 +58,7 @@
                 },
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/other/records",
+                    "name": "gravestone_extended:graves/other/records",
                     "weight": 10
                 }
             ]
@@ -127,7 +127,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/other/eggs",
+                    "name": "gravestone_extended:graves/other/eggs",
                     "weight": 10
                 }
             ]

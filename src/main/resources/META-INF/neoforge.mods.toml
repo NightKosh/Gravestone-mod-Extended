@@ -30,7 +30,7 @@ displayName="${mod_name}" #mandatory
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="examplemod.png" #optional
+#bannerFile="examplemod.png" #optional
 
 # A text field displayed in the mod UI
 #credits="" #optional
@@ -94,7 +94,7 @@ side="BOTH"
 modId="withered_lands"
 type="required"
 # This version range declares a minimum of the current minecraft version up to but not including the next major version
-versionRange="[1.6.8,)"
+versionRange="[1.6.9,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -103,7 +103,7 @@ side="BOTH"
 modId="advanced_fishing"
 type="required"
 # This version range declares a minimum of the current minecraft version up to but not including the next major version
-versionRange="[1.6.4,)"
+versionRange="[1.6.5,)"
 ordering="AFTER"
 side="BOTH"
 

@@ -1,6 +1,5 @@
 package nightkosh.gravestone_extended.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -34,8 +33,6 @@ public class Altar extends BaseEntityBlock {
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
 
-    public static final MapCodec<Altar> CODEC = simpleCodec(Altar::new);
-
     public Altar(BlockBehaviour.Properties properties) {
         super(properties);
     }
@@ -46,11 +43,6 @@ public class Altar extends BaseEntityBlock {
                 .mapColor(MapColor.COLOR_RED)
                 .setId(GSEBlocks.ALTAR_RK)
                 .strength(5, Integer.MAX_VALUE));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nonnull

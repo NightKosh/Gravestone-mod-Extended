@@ -21,7 +21,9 @@
     "brew_purification_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "gravestone_extended:purification"
+        "potion": {
+          "potions": "gravestone_extended:purification"
+        }
       }
     }
   }

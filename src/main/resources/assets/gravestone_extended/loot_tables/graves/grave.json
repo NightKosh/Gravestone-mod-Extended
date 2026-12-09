@@ -12,7 +12,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/dog",
+                    "name": "gravestone_extended:graves/dog",
                     "weight": 10
                 }
             ]
@@ -29,7 +29,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/cat",
+                    "name": "gravestone_extended:graves/cat",
                     "weight": 10
                 }
             ]
@@ -46,7 +46,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/horse",
+                    "name": "gravestone_extended:graves/horse",
                     "weight": 10
                 }
             ]
@@ -63,7 +63,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player",
+                    "name": "gravestone_extended:graves/player",
                     "weight": 10
                 }
             ]
@@ -80,7 +80,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/villager",
+                    "name": "gravestone_extended:graves/villager",
                     "weight": 10
                 }
             ]

@@ -13,7 +13,9 @@
     "brew_endurance_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "gravestone_extended:endurance"
+        "potion": {
+          "potions": "gravestone_extended:endurance"
+        }
       }
     }
   }

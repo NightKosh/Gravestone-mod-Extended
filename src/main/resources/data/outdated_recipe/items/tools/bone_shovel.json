@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "bs ",
-    "dw ",
-    "dw "
+    " bd",
+    " ws",
+    " w "
   ],
   "key": {
     "b": {
-      "item": "gravestone-extended:gsboneblock",
+      "item": "gravestone_extended:gsboneblock",
       "data": 0
     },
     "s": {
@@ -22,6 +22,6 @@
     }
   },
   "result": {
-    "item": "gravestone-extended:gs_bone_hoe_diamond"
+    "item": "gravestone_extended:bone_shovel_diamond"
   }
 }

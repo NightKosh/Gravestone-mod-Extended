@@ -1,5 +1,5 @@
 {
-    "parent": "gravestone-extended:block/bone_slab/bone_slab_half_slab",
+    "parent": "gravestone_extended:block/bone_slab/bone_slab_half_slab",
     "display": {
         "thirdperson": {
             "rotation": [ 10, -45, 170 ],

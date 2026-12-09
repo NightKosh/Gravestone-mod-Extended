@@ -13,7 +13,9 @@
     "brew_blizzard_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "gravestone_extended:blizzard"
+        "potion": {
+          "potions": "gravestone_extended:blizzard"
+        }
       }
     }
   }

@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Spawner;
@@ -82,6 +83,12 @@ public abstract class ASpawnerBlockEntity extends BlockEntity implements Spawner
     @Override
     public void setEntityId(@Nonnull EntityType<?> type, @Nonnull RandomSource random) {
         this.spawner.setEntityId(type, this.level, random, this.worldPosition);
+        this.setChanged();
+    }
+
+    @Override
+    public void setEntityData(TypedEntityData<EntityType<?>> entityData, RandomSource random) {
+        this.getSpawner().setEntityData(entityData, this.level, random, this.worldPosition);
         this.setChanged();
     }
 

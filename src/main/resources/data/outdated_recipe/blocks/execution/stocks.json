@@ -1,17 +1,17 @@
 {
   "result": {
-    "item": "gravestone-extended:gsexecution",
-    "data": 0
+    "item": "gravestone_extended:gsexecution",
+    "data": 2
   },
   "pattern": [
-    "ww ",
-    "wr ",
-    "ww "
+    "wsw",
+    "w w"
   ],
   "type": "minecraft:crafting_shaped",
   "key": {
-    "r": {
-      "item": "minecraft:lead"
+    "s": {
+      "item": "minecraft:wooden_slab",
+      "data": 0
     },
     "w": {
       "item": "minecraft:planks",

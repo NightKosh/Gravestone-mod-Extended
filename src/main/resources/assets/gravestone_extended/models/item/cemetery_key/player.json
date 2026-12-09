@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "gravestone-extended:items/cemetery_key/player",
-		"particle": "gravestone-extended:items/cemetery_key/player"
+		"0": "gravestone_extended:items/cemetery_key/player",
+		"particle": "gravestone_extended:items/cemetery_key/player"
 	},
 	"elements": [
 		{

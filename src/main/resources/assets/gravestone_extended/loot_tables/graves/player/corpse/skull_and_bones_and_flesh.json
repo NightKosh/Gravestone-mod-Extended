@@ -6,7 +6,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/corpse/skull",
+                    "name": "gravestone_extended:graves/player/corpse/skull",
                     "weight": 10
                 }
             ]
@@ -17,7 +17,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/player/corpse/bones_and_flesh",
+                    "name": "gravestone_extended:graves/player/corpse/bones_and_flesh",
                     "weight": 10
                 }
             ]

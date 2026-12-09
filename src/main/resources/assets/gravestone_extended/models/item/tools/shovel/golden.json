@@ -1,7 +1,7 @@
 {
-    "parent": "gravestone-extended:item/tools/shovel/bone",
+    "parent": "gravestone_extended:item/tools/shovel/bone",
 	"textures": {
-		"0": "gravestone-extended:items/tools/shovel/golden",
-		"particle": "gravestone-extended:items/tools/shovel/golden"
+		"0": "gravestone_extended:items/tools/shovel/golden",
+		"particle": "gravestone_extended:items/tools/shovel/golden"
 	}
 }

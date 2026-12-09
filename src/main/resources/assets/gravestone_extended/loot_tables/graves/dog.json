@@ -12,7 +12,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/dog/corpse/corpse",
+                    "name": "gravestone_extended:graves/dog/corpse/corpse",
                     "weight": 10
                 }
             ]
@@ -29,7 +29,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/dog/corpse/bones_and_flesh",
+                    "name": "gravestone_extended:graves/dog/corpse/bones_and_flesh",
                     "weight": 10
                 }
             ]
@@ -40,7 +40,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/dog/items",
+                    "name": "gravestone_extended:graves/dog/items",
                     "weight": 10
                 }
             ]

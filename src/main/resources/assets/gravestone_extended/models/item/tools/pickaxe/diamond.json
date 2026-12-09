@@ -1,7 +1,7 @@
 {
-    "parent": "gravestone-extended:item/tools/pickaxe/bone",
+    "parent": "gravestone_extended:item/tools/pickaxe/bone",
 	"textures": {
-		"0": "gravestone-extended:items/tools/pickaxe/diamond",
-		"particle": "gravestone-extended:items/tools/pickaxe/diamond"
+		"0": "gravestone_extended:items/tools/pickaxe/diamond",
+		"particle": "gravestone_extended:items/tools/pickaxe/diamond"
 	}
 }

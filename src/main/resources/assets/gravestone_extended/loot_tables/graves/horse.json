@@ -12,7 +12,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/horse/corpse/corpse",
+                    "name": "gravestone_extended:graves/horse/corpse/corpse",
                     "weight": 10
                 }
             ]
@@ -29,7 +29,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/horse/corpse/bones_and_flesh",
+                    "name": "gravestone_extended:graves/horse/corpse/bones_and_flesh",
                     "weight": 10
                 }
             ]
@@ -40,7 +40,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/horse/items",
+                    "name": "gravestone_extended:graves/horse/items",
                     "weight": 10
                 }
             ]

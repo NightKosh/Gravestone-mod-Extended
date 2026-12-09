@@ -13,7 +13,9 @@
     "brew_bone_skin_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "gravestone_extended:bone_skin"
+        "potion": {
+          "potions": "gravestone_extended:bone_skin"
+        }
       }
     }
   }

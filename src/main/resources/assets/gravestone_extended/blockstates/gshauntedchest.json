@@ -1,8 +1,8 @@
 {
      "variants": {
-         "facing=east": { "model": "gravestone-extended:haunted_chest" },
-         "facing=west": { "model": "gravestone-extended:haunted_chest" },
-         "facing=south": { "model": "gravestone-extended:haunted_chest" },
-         "facing=north": { "model": "gravestone-extended:haunted_chest" }
+         "facing=east": { "model": "gravestone_extended:haunted_chest" },
+         "facing=west": { "model": "gravestone_extended:haunted_chest" },
+         "facing=south": { "model": "gravestone_extended:haunted_chest" },
+         "facing=north": { "model": "gravestone_extended:haunted_chest" }
      }
 }

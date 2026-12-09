@@ -7,11 +7,11 @@
   ],
   "key": {
     "b": {
-      "item": "gravestone-extended:gsboneblock",
+      "item": "gravestone_extended:gsboneblock",
       "data": 0
     },
     "p": {
-      "item": "gravestone-extended:gspileofbones",
+      "item": "gravestone_extended:gspileofbones",
       "data": 0
     },
     "l": {
@@ -19,6 +19,6 @@
     }
   },
   "result": {
-    "item": "gravestone-extended:bone_leggings"
+    "item": "gravestone_extended:bone_leggings"
   }
 }

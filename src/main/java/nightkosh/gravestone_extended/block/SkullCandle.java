@@ -1,6 +1,5 @@
 package nightkosh.gravestone_extended.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
@@ -33,8 +32,6 @@ public class SkullCandle extends Block {
 
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 7, 13);
 
-    private static final MapCodec<SkullCandle> CODEC = simpleCodec(SkullCandle::new);
-
     public SkullCandle(ResourceKey id) {
         this(BlockBehaviour.Properties.of()
                 .instrument(NoteBlockInstrument.SKELETON)
@@ -42,7 +39,7 @@ public class SkullCandle extends Block {
                 .sound(SoundType.BONE_BLOCK)
                 .lightLevel(state -> 8)
                 .noCollision()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .strength(0.1F, 0));
     }
 
@@ -50,12 +47,6 @@ public class SkullCandle extends Block {
         super(properties);
 
         this.registerDefaultState(this.defaultBlockState().setValue(ROTATION, 0));
-    }
-
-    @Nonnull
-    @Override
-    protected MapCodec<? extends SkullCandle> codec() {
-        return CODEC;
     }
 
     @Override

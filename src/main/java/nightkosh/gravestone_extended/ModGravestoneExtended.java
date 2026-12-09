@@ -25,7 +25,7 @@ public class ModGravestoneExtended {
     public ModGravestoneExtended(IEventBus eventBus, ModContainer container) {
         INSTANCE = this;
 
-        container.registerConfig(ModConfig.Type.COMMON, GSEConfigs.SPEC, ModInfo.ID + ".toml");
+        container.registerConfig(ModConfig.Type.LOCAL, GSEConfigs.SPEC, ModInfo.ID + ".toml");
 
         GSEEntities.register(eventBus);
         GSESounds.register(eventBus);

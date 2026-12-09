@@ -1,6 +1,5 @@
 package nightkosh.gravestone_extended.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -39,8 +38,6 @@ import javax.annotation.Nonnull;
  */
 public class FrozenLava extends Block {
 
-    public static final MapCodec<FrozenLava> CODEC = simpleCodec(FrozenLava::new);
-
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int MAX_AGE = 3;
     private static final int NEIGHBORS_TO_AGE = 4;
@@ -68,12 +65,6 @@ public class FrozenLava extends Block {
         }
 
         super.stepOn(level, pos, state, entity);
-    }
-
-    @Nonnull
-    @Override
-    public MapCodec<FrozenLava> codec() {
-        return CODEC;
     }
 
 

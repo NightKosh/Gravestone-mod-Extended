@@ -1,6 +1,6 @@
 {
     "variants": {
-        "axis=z": { "model": "gravestone-extended:catacombs_portal/catacombs_portal_ew" },
-        "axis=x": { "model": "gravestone-extended:catacombs_portal/catacombs_portal_ns" }
+        "axis=z": { "model": "gravestone_extended:catacombs_portal/catacombs_portal_ew" },
+        "axis=x": { "model": "gravestone_extended:catacombs_portal/catacombs_portal_ns" }
     }
 }

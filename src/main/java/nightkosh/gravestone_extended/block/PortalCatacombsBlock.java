@@ -37,7 +37,7 @@ public class PortalCatacombsBlock extends NetherPortalBlock {
                 .noLootTable()
                 .sound(SoundType.GLASS)
                 .lightLevel(state -> 11)
-                .pushReaction(PushReaction.BLOCK)
+                .pushReaction(PushReaction.IMMOVEABLE)
                 .setId(GSEBlocks.PORTAL_CATACOMBS_RK));
     }
 

@@ -258,7 +258,7 @@
             "entries": [
                 {
                     "type": "loot_table",
-                    "name": "gravestone-extended:graves/other/potions",
+                    "name": "gravestone_extended:graves/other/potions",
                     "weight": 10
                 }
             ]
