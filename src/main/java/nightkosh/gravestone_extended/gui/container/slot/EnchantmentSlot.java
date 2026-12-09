@@ -16,7 +16,7 @@ import javax.annotation.Nonnull;
 public class EnchantmentSlot extends Slot {
 
     public EnchantmentSlot(Container container, int slotNum, int xPos, int yPos) {
-        super(container, slotNum, xPos, yPos);
+        super(container, slotNum, xPos, yPos, Section.CONTAINER);
     }
 
     @Override

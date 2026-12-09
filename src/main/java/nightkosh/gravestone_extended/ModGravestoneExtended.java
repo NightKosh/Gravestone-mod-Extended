@@ -33,7 +33,6 @@ public class ModGravestoneExtended {
         GSEItems.register(eventBus);
         GSEBlockEntities.register(eventBus);
         GSEFluids.register(eventBus);
-        GSEFluidTypes.register(eventBus);
         GSETabs.register(eventBus);
         GSEMobEffects.register(eventBus);
         GSEPotions.register(eventBus);

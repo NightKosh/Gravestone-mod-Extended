@@ -21,10 +21,7 @@ public class GSEFluids {
             DeferredRegister.create(BuiltInRegistries.FLUID, ModInfo.ID);
 
     public static final Supplier<FlowingFluid> BLIGHTWATER = FLUIDS.register(
-            "blightwater", BlightwaterFluid.Source::new);
-
-    public static final Supplier<FlowingFluid> BLIGHTWATER_FLOWING = FLUIDS.register(
-            "blightwater_flowing", BlightwaterFluid.Flowing::new);
+            "blightwater", BlightwaterFluid::new);
 
     public static void register(IEventBus eventBus) {
         FLUIDS.register(eventBus);

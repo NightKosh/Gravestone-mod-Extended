@@ -4,8 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedGlassBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -25,7 +25,7 @@ public class WitheredGlass extends TintedGlassBlock {
     public WitheredGlass() {
         super(BlockBehaviour.Properties.of()
                 .setId(GSEBlocks.WITHERED_GLASS_RK)
-                .sound(SoundType.GLASS)
+                .sound(BlockSoundSets.GLASS)
                 .mapColor(MapColor.NETHER)
                 .instrument(NoteBlockInstrument.HAT)
                 .noOcclusion()

@@ -8,17 +8,15 @@
         {
           "type": "minecraft:item",
           "name": "gravestone_extended:skull_candle_zombie",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5,
-                "min": 0
-              },
-              "function": "minecraft:set_count"
-            }
-          ]
+          "modifier": {
+            "add": false,
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 5,
+              "min": 0
+            },
+            "type": "minecraft:set_count"
+          }
         }
       ]
     }

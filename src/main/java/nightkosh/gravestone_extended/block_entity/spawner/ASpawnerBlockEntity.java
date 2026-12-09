@@ -1,7 +1,7 @@
 package nightkosh.gravestone_extended.block_entity.spawner;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -69,7 +69,7 @@ public abstract class ASpawnerBlockEntity extends BlockEntity implements Spawner
 
     @Nonnull
     @Override
-    public CompoundTag getUpdateTag(@Nonnull HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(@Nonnull HolderGetter.Provider provider) {
         var compoundtag = this.saveCustomOnly(provider);
         compoundtag.remove("SpawnPotentials");
         return compoundtag;

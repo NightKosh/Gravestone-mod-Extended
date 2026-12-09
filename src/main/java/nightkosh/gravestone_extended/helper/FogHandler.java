@@ -3,7 +3,6 @@ package nightkosh.gravestone_extended.helper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
@@ -40,7 +39,7 @@ public class FogHandler {
                 //TODO world.provider.getDimension() == GSDimensions.CATACOMBS.getId()
                 if (player.equals(Minecraft.getInstance().player)) {
                     if (TimeHelper.isFogTime(player.level())) {
-                        targetFog = Mth.clamp(
+                        targetFog = Math.clamp(
                                 countNearbyGraves(player.level(), player.blockPosition()) * FOG_DENSITY_PER_GRAVE,
                                 0,
                                 MAX_DENSITY

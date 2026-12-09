@@ -122,6 +122,14 @@ public class GSEItems {
                             .stacksTo(64)
                             .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_HUSK_RK))));
 
+    public static final DeferredHolder<Item, Item> SKULL_FROSTBITE = ITEMS_REGISTER.register(
+            "skull_candle_frostbite",
+            () -> new BlockItem(
+                    GSEBlocks.SKULL_CANDLE_FROSTBITE.get(),
+                    new Item.Properties()
+                            .stacksTo(64)
+                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_FROSTBITE_RK))));
+
     public static final DeferredHolder<Item, Item> SKULL_CANDLE_DROWNED = ITEMS_REGISTER.register(
             "skull_candle_drowned",
             () -> new BlockItem(

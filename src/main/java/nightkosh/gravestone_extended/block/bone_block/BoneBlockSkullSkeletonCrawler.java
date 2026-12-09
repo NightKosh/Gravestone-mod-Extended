@@ -1,6 +1,6 @@
 package nightkosh.gravestone_extended.block.bone_block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 
@@ -16,7 +16,7 @@ public class BoneBlockSkullSkeletonCrawler extends ABoneBlockCrawler {
         super(Properties.of()
                 .instrument(NoteBlockInstrument.XYLOPHONE)
                 .setId(GSEBlocks.BONE_BLOCK_SKULL_SKELETON_CRAWLER_RK)
-                .sound(SoundType.BONE_BLOCK)
+                .sound(BlockSoundSets.BONE_BLOCK)
                 .strength(0.5F));
     }
 

@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility;
+import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
@@ -32,8 +34,8 @@ public abstract class APileOfBonesCrawler extends PileOfBones {
     @Override
     protected void spawnAfterBreak(
             @Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos,
-            @Nonnull ItemStack stack, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, stack, dropExperience);
+            @Nonnull ItemStack stack, boolean dropExperience, @Nullable Entity breaker) {
+        super.spawnAfterBreak(state, level, pos, stack, dropExperience, breaker);
         if (level.getGameRules().get(GameRules.BLOCK_DROPS) &&
                 !EnchantmentHelper.hasTag(stack, EnchantmentTags.PREVENTS_INFESTED_SPAWNS)) {
             this.spawnCrawler(level, pos);

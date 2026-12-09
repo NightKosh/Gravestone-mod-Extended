@@ -65,6 +65,12 @@ public class GSEBlocks {
     public static final DeferredHolder<Block, Block> SKULL_CANDLE_HUSK = registerBlock("skull_candle_husk",
             () -> new SkullCandle(SKULL_CANDLE_HUSK_RK));
 
+    public static final ResourceKey SKULL_CANDLE_FROSTBITE_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "skull_candle_frostbite"));
+    public static final DeferredHolder<Block, Block> SKULL_CANDLE_FROSTBITE = registerBlock("skull_candle_frostbite",
+            () -> new SkullCandle(SKULL_CANDLE_FROSTBITE_RK));
+
     public static final ResourceKey SKULL_CANDLE_PARCHED_RK = ResourceKey.create(
             Registries.BLOCK,
             fromNamespaceAndPath(ModInfo.ID, "skull_candle_parched"));
@@ -166,6 +172,17 @@ public class GSEBlocks {
                     new Item.Properties()
                             .stacksTo(64)
                             .setId(GSEItems.blockIdToItemId(GSEBlocks.SPAWNER_HUSK_RK))));
+
+    public static final ResourceKey SPAWNER_FROSTBITE_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "spawner_frostbite"));
+    public static final DeferredHolder<Block, Block> SPAWNER_FROSTBITE = registerBlock("spawner_frostbite",
+            SpawnerFrostbite::new,
+            () -> new BlockItem(
+                    GSEBlocks.SPAWNER_FROSTBITE.get(),
+                    new Item.Properties()
+                            .stacksTo(64)
+                            .setId(GSEItems.blockIdToItemId(GSEBlocks.SPAWNER_FROSTBITE_RK))));
 
     public static final ResourceKey SPAWNER_DROWNED_RK = ResourceKey.create(
             Registries.BLOCK,
@@ -299,6 +316,17 @@ public class GSEBlocks {
                     new Item.Properties()
                             .stacksTo(64)
                             .setId(GSEItems.blockIdToItemId(GSEBlocks.PILE_OF_BONES_SKULL_HUSK_RK))));
+
+    public static final ResourceKey PILE_OF_BONES_SKULL_FROSTBITE_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "pile_of_bones_skull_frostbite_crawler"));
+    public static final DeferredHolder<Block, Block> PILE_OF_BONES_SKULL_FROSTBITE = registerBlock("pile_of_bones_skull_frostbite_crawler",
+            PileOfBonesFrostbite::new,
+            () -> new BlockItem(
+                    GSEBlocks.PILE_OF_BONES_SKULL_FROSTBITE.get(),
+                    new Item.Properties()
+                            .stacksTo(64)
+                            .setId(GSEItems.blockIdToItemId(GSEBlocks.PILE_OF_BONES_SKULL_FROSTBITE_RK))));
 
     public static final ResourceKey PILE_OF_BONES_SKULL_DROWNED_RK = ResourceKey.create(
             Registries.BLOCK,
@@ -520,6 +548,28 @@ public class GSEBlocks {
                     new Item.Properties()
                             .stacksTo(64)
                             .setId(GSEItems.blockIdToItemId(GSEBlocks.BONE_BLOCK_SKULL_HUSK_CRAWLER_RK))));
+
+    public static final ResourceKey BONE_BLOCK_FROSTBITE_CRAWLER_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "bone_block_frostbite_crawler"));
+    public static final DeferredHolder<Block, Block> BONE_BLOCK_FROSTBITE_CRAWLER = registerBlock("bone_block_frostbite_crawler",
+            BoneBlockFrostbiteCrawler::new,
+            () -> new BlockItem(
+                    GSEBlocks.BONE_BLOCK_FROSTBITE_CRAWLER.get(),
+                    new Item.Properties()
+                            .stacksTo(64)
+                            .setId(GSEItems.blockIdToItemId(GSEBlocks.BONE_BLOCK_FROSTBITE_CRAWLER_RK))));
+
+    public static final ResourceKey BONE_BLOCK_SKULL_FROSTBITE_CRAWLER_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "bone_block_skull_frostbite_crawler"));
+    public static final DeferredHolder<Block, Block> BONE_BLOCK_SKULL_FROSTBITE_CRAWLER = registerBlock("bone_block_skull_frostbite_crawler",
+            BoneBlockSkullFrostbiteCrawler::new,
+            () -> new BlockItem(
+                    GSEBlocks.BONE_BLOCK_SKULL_FROSTBITE_CRAWLER.get(),
+                    new Item.Properties()
+                            .stacksTo(64)
+                            .setId(GSEItems.blockIdToItemId(GSEBlocks.BONE_BLOCK_SKULL_FROSTBITE_CRAWLER_RK))));
 
     public static final ResourceKey BONE_BLOCK_DROWNED_CRAWLER_RK = ResourceKey.create(
             Registries.BLOCK,

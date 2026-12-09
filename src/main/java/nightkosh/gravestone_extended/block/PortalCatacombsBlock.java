@@ -9,7 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.NetherPortalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
@@ -35,7 +35,7 @@ public class PortalCatacombsBlock extends NetherPortalBlock {
                 .randomTicks()
                 .strength(-1)
                 .noLootTable()
-                .sound(SoundType.GLASS)
+                .sound(BlockSoundSets.GLASS)
                 .lightLevel(state -> 11)
                 .pushReaction(PushReaction.IMMOVEABLE)
                 .setId(GSEBlocks.PORTAL_CATACOMBS_RK));

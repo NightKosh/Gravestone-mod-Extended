@@ -8,6 +8,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -36,7 +37,7 @@ public class SkullCandle extends Block {
         this(BlockBehaviour.Properties.of()
                 .instrument(NoteBlockInstrument.SKELETON)
                 .setId(id)
-                .sound(SoundType.BONE_BLOCK)
+                .sound(BlockSoundSets.BONE_BLOCK)
                 .lightLevel(state -> 8)
                 .noCollision()
                 .pushReaction(PushReaction.POPPED)

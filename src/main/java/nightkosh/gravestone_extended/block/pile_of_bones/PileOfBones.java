@@ -1,11 +1,11 @@
 package nightkosh.gravestone_extended.block.pile_of_bones;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -46,7 +46,7 @@ public class PileOfBones extends Block {
         this(BlockBehaviour.Properties.of()
                 .instrument(NoteBlockInstrument.XYLOPHONE)
                 .setId(GSEBlocks.PILE_OF_BONES_RK)
-                .sound(SoundType.BONE_BLOCK)
+                .sound(BlockSoundSets.BONE_BLOCK)
                 .noCollision()
                 .pushReaction(PushReaction.POPPED)
                 .strength(0.1F, 0));

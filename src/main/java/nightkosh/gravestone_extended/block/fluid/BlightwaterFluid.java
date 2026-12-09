@@ -14,10 +14,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
@@ -36,15 +35,10 @@ import java.util.ArrayList;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class BlightwaterFluid extends BaseFlowingFluid {
+public class BlightwaterFluid extends BaseFlowingFluid {
 
-    protected BlightwaterFluid() {
-        super(new BaseFlowingFluid.Properties(GSEFluidTypes.BLIGHTWATER, GSEFluids.BLIGHTWATER, GSEFluids.BLIGHTWATER_FLOWING)
-                .bucket(GSEItems.BLIGHTWATER_BUCKET)
-                .block(GSEBlocks.BLIGHTWATER)
-                .tickRate(20)
-                .slopeFindDistance(4)
-                .levelDecreasePerBlock(1));
+    public BlightwaterFluid() {
+        super(GSEFluidTypes.blightwaterProperties(), GSEBlocks.BLIGHTWATER);
     }
 
     @Override
@@ -248,38 +242,14 @@ public abstract class BlightwaterFluid extends BaseFlowingFluid {
         return GSEParticles.BLIGHTWATER_DRIP.get();
     }
 
-    public static class Flowing extends BlightwaterFluid {
-
-        @Override
-        protected void createFluidStateDefinition(@Nonnull StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource(@Nonnull FluidState state) {
-            return false;
-        }
-
+    @Override
+    public int getTickDelay(LevelReader level) {
+        return 20;
     }
 
-    public static class Source extends BlightwaterFluid {
-
-        @Override
-        public int getAmount(@Nonnull FluidState state) {
-            return 8;
-        }
-
-        @Override
-        public boolean isSource(@Nonnull FluidState state) {
-            return true;
-        }
-
+    @Override
+    public double getFlowScale(Level level) {
+        return 0.014;
     }
 
 }

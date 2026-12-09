@@ -30,6 +30,7 @@ public class WitheredLandsCompatibility extends ACompatibility {
     public static final Identifier WITHER_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_wither");
     public static final Identifier ZOMBIE_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_zombie");
     public static final Identifier HUSK_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_husk");
+    public static final Identifier FROSTBITE_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_frostbite");
     public static final Identifier DROWNED_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_drowned");
     public static final Identifier PIGLIN_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_piglin");
     // mobs - dogs
@@ -57,6 +58,7 @@ public class WitheredLandsCompatibility extends ACompatibility {
     public static final Item SLIME_GEL_CHUNK = getItem("slime_gel_chunk");
     public static final Item BAT_WING = getItem("bat_wing");
     public static final Item SKULL_HUSK = getItem("skull_husk");
+    public static final Item SKULL_FROSTBITE = getItem("skull_frostbite");
     public static final Item SKULL_DROWNED = getItem("skull_drowned");
     public static final Item SKULL_STRAY = getItem("skull_stray");
     public static final Item SKULL_BOGGED = getItem("skull_bogged");

@@ -1,9 +1,14 @@
 package nightkosh.gravestone_extended.core.event;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
@@ -15,7 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -53,9 +58,9 @@ public class GSEEventsClient {
     }
 
     @SubscribeEvent
-    public static void entityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(GSEEntities.BONE_FISH_HOOK.get(), BoneFishHookRenderer::new);
-        event.registerEntityRenderer(GSEEntities.WITHERED_FISH_HOOK.get(), WitheredFishHookRenderer::new);
+    public static void entityRenderers(RegisterEvent event) {
+        event.register(ClientRegistries.ENTITY_RENDERER, GSEEntities.BONE_FISH_HOOK.getId(), () -> (EntityRendererProvider<FishingHook>) BoneFishHookRenderer::new);
+        event.register(ClientRegistries.ENTITY_RENDERER, GSEEntities.WITHERED_FISH_HOOK.getId(), () -> (EntityRendererProvider<FishingHook>) WitheredFishHookRenderer::new);
     }
 
     @SubscribeEvent
@@ -64,19 +69,27 @@ public class GSEEventsClient {
                 new Material(fromNamespaceAndPath(ModInfo.ID, "block/fluid/blightwater/still"), true),
                 new Material(fromNamespaceAndPath(ModInfo.ID, "block/fluid/blightwater/flow"), true),
                 null, null);
-        event.register(blightwaterModel, GSEFluids.BLIGHTWATER);
-        event.register(blightwaterModel, GSEFluids.BLIGHTWATER_FLOWING);
+        event.register(GSEFluids.BLIGHTWATER, blightwaterModel);
     }
 
     @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(GSEParticles.BLIGHTWATER_BUBBLE.get(), BlightwaterBubbleParticle.Provider::new);
-        event.registerSpriteSet(GSEParticles.BLIGHTWATER_DRIP.get(), BlightwaterDripParticle.HangProvider::new);
-        event.registerSpriteSet(GSEParticles.BLIGHTWATER_FALL.get(), BlightwaterDripParticle.FallProvider::new);
-        event.registerSpriteSet(GSEParticles.BLIGHTWATER_WAKE.get(), BlightwaterWakeParticle.Provider::new);
-        event.registerSpriteSet(GSEParticles.BLIGHTWATER_SPLASH.get(), BlightwaterSplashParticle.Provider::new);
-        event.registerSpriteSet(GSEParticles.GREEN_FLAME.get(), GreenFlameParticle.Provider::new);
-        event.registerSpriteSet(GSEParticles.CATACOMBS_PORTAL.get(), CatacombsPortalParticle.Provider::new);
+    public static void registerParticleProviders(RegisterEvent event) {
+        event.register(ClientRegistries.PARTICLE_PROVIDER, helper -> {
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.BLIGHTWATER_BUBBLE.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.BLIGHTWATER_BUBBLE.get(), BlightwaterBubbleParticle.Provider::new));
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.BLIGHTWATER_DRIP.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.BLIGHTWATER_DRIP.get(), BlightwaterDripParticle.HangProvider::new));
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.BLIGHTWATER_FALL.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.BLIGHTWATER_FALL.get(), BlightwaterDripParticle.FallProvider::new));
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.BLIGHTWATER_WAKE.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.BLIGHTWATER_WAKE.get(), BlightwaterWakeParticle.Provider::new));
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.BLIGHTWATER_SPLASH.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.BLIGHTWATER_SPLASH.get(), BlightwaterSplashParticle.Provider::new));
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.GREEN_FLAME.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.GREEN_FLAME.get(), GreenFlameParticle.Provider::new));
+            helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(GSEParticles.CATACOMBS_PORTAL.get()),
+                    ParticleResources.instantiateSpriteParticleRegistration(GSEParticles.CATACOMBS_PORTAL.get(), CatacombsPortalParticle.Provider::new));
+        });
     }
 
     @SubscribeEvent

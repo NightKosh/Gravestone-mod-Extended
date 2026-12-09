@@ -68,6 +68,13 @@ public class GSEBlockEntities {
                             HuskSpawnerBlockEntity::new,
                             GSEBlocks.SPAWNER_HUSK.get()));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ASpawnerBlockEntity>> SPAWNER_FROSTBITE =
+            BLOCK_ENTITIES_REGISTER.register(
+                    "spawner_frostbite_block_entity",
+                    () -> new BlockEntityType<>(
+                            FrostbiteSpawnerBlockEntity::new,
+                            GSEBlocks.SPAWNER_FROSTBITE.get()));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ASpawnerBlockEntity>> SPAWNER_DROWNED =
             BLOCK_ENTITIES_REGISTER.register(
                     "spawner_drowned_block_entity",

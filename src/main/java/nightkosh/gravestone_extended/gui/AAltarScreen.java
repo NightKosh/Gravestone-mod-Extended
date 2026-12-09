@@ -1,10 +1,10 @@
 package nightkosh.gravestone_extended.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -75,19 +75,18 @@ public abstract class AAltarScreen extends AbstractContainerScreen<AAltarContain
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         if (player != null) {
             int requiredLevel = getLevel();
             button.active = requiredLevel > 0 && (isCreative || player.experienceLevel >= requiredLevel);
         }
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, getGuiTexture(),
+    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        guiGraphics.blit(GuiPipeline.TEXTURED, getGuiTexture(),
                 this.leftPos, this.topPos,
                 0, 0,
                 TEXTURE_SIZE, TEXTURE_SIZE,
@@ -95,7 +94,7 @@ public abstract class AAltarScreen extends AbstractContainerScreen<AAltarContain
     }
 
     @Override
-    protected void extractLabels(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(@Nonnull GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(this.font,
                 String.format(requirementsStr.getString(), getLevel()),
                 100, 69,

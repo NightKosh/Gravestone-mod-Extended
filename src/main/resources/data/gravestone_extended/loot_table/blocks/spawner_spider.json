@@ -8,17 +8,15 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:cobweb",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ]
+          "modifier": {
+            "add": false,
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 8,
+              "min": 2
+            },
+            "type": "minecraft:set_count"
+          }
         }
       ]
     }

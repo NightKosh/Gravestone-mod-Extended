@@ -9,7 +9,7 @@ package nightkosh.gravestone_extended.gui.container.slot;
 public class ExecutionSlot {//TODO extends Slot {
 //
 //    public ExecutionSlot(IInventory inventory, int slotNum, int xPos, int yPos) {
-//        super(inventory, slotNum, xPos, yPos);
+//        super(inventory, slotNum, xPos, yPos, Section.CONTAINER);
 //    }
 //
 //    @Override

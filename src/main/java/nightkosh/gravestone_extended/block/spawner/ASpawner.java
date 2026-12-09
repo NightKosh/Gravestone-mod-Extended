@@ -7,11 +7,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SpawnerBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -40,7 +40,7 @@ public abstract class ASpawner extends SpawnerBlock {
     public ASpawner(ResourceKey id) {
         this(BlockBehaviour.Properties.of()
                 .instrument(NoteBlockInstrument.SKELETON)
-                .sound(SoundType.SPAWNER)
+                .sound(BlockSoundSets.SPAWNER)
                 .lightLevel(state -> 4)
                 .strength(2)
                 .noOcclusion()

@@ -64,6 +64,7 @@ public class GSETabs {
                         output.accept(GSEItems.SKULL_CANDLE_WITHER.get());
                         output.accept(GSEItems.SKULL_CANDLE_ZOMBIE.get());
                         output.accept(GSEItems.SKULL_HUSK.get());
+                        output.accept(GSEItems.SKULL_FROSTBITE.get());
                         output.accept(GSEItems.SKULL_CANDLE_DROWNED.get());
                         output.accept(GSEItems.SKULL_CANDLE_PIGLIN.get());
 
@@ -75,6 +76,7 @@ public class GSETabs {
                         output.accept(GSEBlocks.SPAWNER_WITHER.get());
                         output.accept(GSEBlocks.SPAWNER_ZOMBIE.get());
                         output.accept(GSEBlocks.SPAWNER_HUSK.get());
+                        output.accept(GSEBlocks.SPAWNER_FROSTBITE.get());
                         output.accept(GSEBlocks.SPAWNER_DROWNED.get());
                         output.accept(GSEBlocks.SPAWNER_PIGLIN.get());
                         output.accept(GSEBlocks.SPAWNER_SPIDER.get());
@@ -96,6 +98,7 @@ public class GSETabs {
                         output.accept(GSEBlocks.PILE_OF_BONES_SKULL_WITHER.get());
                         output.accept(GSEBlocks.PILE_OF_BONES_SKULL_ZOMBIE.get());
                         output.accept(GSEBlocks.PILE_OF_BONES_SKULL_HUSK.get());
+                        output.accept(GSEBlocks.PILE_OF_BONES_SKULL_FROSTBITE.get());
                         output.accept(GSEBlocks.PILE_OF_BONES_SKULL_DROWNED.get());
                         output.accept(GSEBlocks.PILE_OF_BONES_SKULL_PIGLIN.get());
 
@@ -119,6 +122,8 @@ public class GSETabs {
                         output.accept(GSEBlocks.BONE_BLOCK_SKULL_ZOMBIE_CRAWLER.get());
                         output.accept(GSEBlocks.BONE_BLOCK_HUSK_CRAWLER.get());
                         output.accept(GSEBlocks.BONE_BLOCK_SKULL_HUSK_CRAWLER.get());
+                        output.accept(GSEBlocks.BONE_BLOCK_FROSTBITE_CRAWLER.get());
+                        output.accept(GSEBlocks.BONE_BLOCK_SKULL_FROSTBITE_CRAWLER.get());
                         output.accept(GSEBlocks.BONE_BLOCK_DROWNED_CRAWLER.get());
                         output.accept(GSEBlocks.BONE_BLOCK_SKULL_DROWNED_CRAWLER.get());
                         output.accept(GSEBlocks.BONE_BLOCK_PIGLIN_CRAWLER.get());
