@@ -218,5 +218,22 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
             default -> EnumGraveType.GRAVE_STONE;
         };
     }
-
+// Old code
+//    protected static boolean noAnyInRange(int x, int z) {
+//        for (ChunkPos position : structuresList) {
+//            if (position.x > x - RANGE && position.x < x + RANGE
+//                    && position.z > z - RANGE && position.z < z + RANGE) {
+//                return false;
+//            }
+//        }
+//
+//        for (ChunkPos position : CatacombsGenerator.getStructuresList()) {
+//            if (position.x > x - CatacombsGenerator.CATACOMBS_RANGE && position.x < x + CatacombsGenerator.CATACOMBS_RANGE
+//                    && position.z > z - CatacombsGenerator.CATACOMBS_RANGE && position.z < z + CatacombsGenerator.CATACOMBS_RANGE) {
+//                return false;
+//            }
+//        }
+//
+//        return true;
+//    }
 }
