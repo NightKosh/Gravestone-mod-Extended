@@ -1,4 +1,5 @@
 {
   "type": "gravestone_extended:single_grave",
-  "natural": true
+  "natural": true,
+  "variant": "random"
 }

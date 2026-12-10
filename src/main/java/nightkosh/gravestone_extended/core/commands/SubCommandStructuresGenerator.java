@@ -2,8 +2,6 @@ package nightkosh.gravestone_extended.core.commands;
 
 import nightkosh.gravestone_extended.structures.GSStructureGenerator;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsGenerator;
-import nightkosh.gravestone_extended.structures.graves.OpenedGraveGenerator;
-import nightkosh.gravestone_extended.structures.graves.SingleGraveGenerator;
 import nightkosh.gravestone_extended.structures.memorials.MemorialGenerator;
 
 /**

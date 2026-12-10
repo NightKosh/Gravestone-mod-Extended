@@ -3,6 +3,7 @@ package nightkosh.gravestone_extended.worldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -11,11 +12,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -51,15 +52,20 @@ import java.util.Arrays;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public record SingleGraveFeature(boolean natural) implements Feature {
-    private static final TagKey<Biome> ALLOWED_BIOMES = TagKey.create(
-            Registries.BIOME, Identifier.fromNamespaceAndPath(ModInfo.ID, "has_single_grave"));
+public record SingleGraveFeature(boolean natural, GraveVariant variant) implements Feature {
     private static final TagKey<Block> GRAVE_GROUND = TagKey.create(
             Registries.BLOCK, Identifier.fromNamespaceAndPath(ModInfo.ID, "single_grave_ground"));
 
-    public static final MapCodec<SingleGraveFeature> CODEC = Codec.BOOL
-            .optionalFieldOf("natural", false)
-            .xmap(SingleGraveFeature::new, SingleGraveFeature::natural);
+    public static final MapCodec<SingleGraveFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.BOOL.optionalFieldOf("natural", false)
+                    .forGetter(SingleGraveFeature::natural),
+            GraveVariant.CODEC.optionalFieldOf("variant", GraveVariant.NORMAL)
+                    .forGetter(SingleGraveFeature::variant)
+    ).apply(instance, SingleGraveFeature::new));
+
+    public SingleGraveFeature(boolean natural) {
+        this(natural, GraveVariant.NORMAL);
+    }
 
     private static final EnumGraveType[] HUMAN_TYPES = {EnumGraveType.GRAVE_STONE,
             EnumGraveType.GRAVE_PLATE, EnumGraveType.CROSS, EnumGraveType.OBELISK, EnumGraveType.CELTIC_CROSS};
@@ -95,14 +101,14 @@ public record SingleGraveFeature(boolean natural) implements Feature {
                 var pos = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
                 // Check the biome at the actual candidate, not the chunk origin.
                 var biome = level.getBiome(pos);
-                if (biome.is(ALLOWED_BIOMES)
-                        && (GSEConfigs.GENERATE_GRAVES_IN_MUSHROOM_BIOMES.get() || !biome.is(Biomes.MUSHROOM_FIELDS))) {
+                if (!biome.is(BiomeTags.IS_OCEAN) &&
+                        (GSEConfigs.GENERATE_GRAVES_IN_MUSHROOM_BIOMES.get() || !biome.is(Biomes.MUSHROOM_FIELDS))) {
                     if (level.getBlockState(pos.below())
                             .is(Blocks.SNOW)) {
                         pos = pos.below();
                     }
-                    if (level.getBlockState(pos.below())
-                            .is(GRAVE_GROUND)) {
+                    if (level.getBlockState(pos.below()).is(GRAVE_GROUND) &&
+                            CatacombsPlacement.isOutsideCatacombs(level, pos)) {
                         return placeGraveAt(level, random, pos);
                     }
                 }
@@ -128,11 +134,14 @@ public record SingleGraveFeature(boolean natural) implements Feature {
 
     private boolean createGrave(WorldGenLevel level, RandomSource random, BlockPos pos, BlockState previous) {
         // Resolve once so the grave shape and loot always refer to the same entity type.
-        var graveTypeByEntity = GraveGenerationHelper.resolveGraveType(EnumGraveTypeByEntity.ALL_GRAVES, random);
+        var selectedVariant = variant.resolve(random);
+        var entityPool = selectedVariant == GraveVariant.OPENED ?
+                EnumGraveTypeByEntity.HUMAN_GRAVES :
+                EnumGraveTypeByEntity.ALL_GRAVES;
+        var graveTypeByEntity = GraveGenerationHelper.resolveGraveType(entityPool, random);
         var profile = GraveInventoryHelper.getRandomContentType(graveTypeByEntity, random);
         var material = GraveInventoryHelper.getContentMaterial(graveTypeByEntity, profile, random);
-        if (material == EnumGraveMaterial.STONE && level.getBiome(pos)
-                .is(Biomes.DESERT)) {
+        if (material == EnumGraveMaterial.STONE && level.getBiome(pos).is(Biomes.DESERT)) {
             material = EnumGraveMaterial.SANDSTONE;
         }
         var corpseType = GraveInventoryHelper.getRandomCorpseContentType(graveTypeByEntity, material, random);
@@ -141,7 +150,10 @@ public record SingleGraveFeature(boolean natural) implements Feature {
         var state = GSBlocks.getGraveBlock(type, material)
                 .defaultBlockState()
                 .setValue(BlockGraveStone.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random));
-        if (state.canSurvive(level, pos)) {
+        var facing = state.getValue(BlockGraveStone.FACING);
+        boolean opened = selectedVariant == GraveVariant.OPENED;
+        if (state.canSurvive(level, pos) &&
+                (!opened || OpenedGravePlacement.canPlace(level, pos, facing, GRAVE_GROUND))) {
             // Roll once using the worldgen random source. Graves persists the resulting inventory.
             var key = ResourceKey.create(Registries.LOOT_TABLE, GSLootTables.GRAVE);
             var params = new LootParams.Builder(level.getLevel())
@@ -159,6 +171,10 @@ public record SingleGraveFeature(boolean natural) implements Feature {
             state = state.setValue(BlockGraveStone.FLOWER, getRandomFlower(level.getBlockState(pos.below()), random));
             if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
+                    if (opened && !OpenedGravePlacement.place(level, pos, facing)) {
+                        level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
+                        return false;
+                    }
                     String json = ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, message)
                             .getOrThrow()
                             .toString();

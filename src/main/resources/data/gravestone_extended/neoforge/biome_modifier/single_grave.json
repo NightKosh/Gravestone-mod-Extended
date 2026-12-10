@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "#gravestone_extended:has_single_grave",
+  "biomes": {
+    "type": "neoforge:not",
+    "value": "#minecraft:is_ocean"
+  },
   "features": "gravestone_extended:single_grave",
   "step": "surface_structures"
 }
