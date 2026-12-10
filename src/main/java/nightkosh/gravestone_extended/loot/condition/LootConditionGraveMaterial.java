@@ -1,11 +1,14 @@
 package nightkosh.gravestone_extended.loot.condition;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 
-import java.util.Random;
+import java.util.Set;
 
 /**
  * Gravestone mod - Extended
@@ -13,32 +16,34 @@ import java.util.Random;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class LootConditionGraveMaterial {//TODO implements LootCondition {
-//
-//    private final EnumGraveMaterial graveMaterial;
-//
-//    public LootConditionGraveMaterial(EnumGraveMaterial graveMaterial) {
-//        this.graveMaterial = graveMaterial;
-//    }
-//
-//    @Override
-//    public boolean testCondition(Random rand, LootContext context) {
-//        return ((LootContextGrave) context).getGraveMaterial() == this.graveMaterial;
-//    }
-//
-//    public static class Serializer extends LootCondition.Serializer<LootConditionGraveMaterial> {
-//        public Serializer() {
-//            super(new ResourceLocation("grave_material"), LootConditionGraveMaterial.class);
-//        }
-//
-//        @Override
-//        public void serialize(JsonObject json, LootConditionGraveMaterial value, JsonSerializationContext context) {
-//            json.addProperty("material", Float.valueOf(value.graveMaterial.name()));
-//        }
-//
-//        @Override
-//        public LootConditionGraveMaterial deserialize(JsonObject json, JsonDeserializationContext context) {
-//            return new LootConditionGraveMaterial(EnumGraveMaterial.valueOf(JsonUtils.getString(json, "material")));
-//        }
-//    }
+public record LootConditionGraveMaterial(EnumGraveMaterial value) implements LootItemCondition.ContextUser {
+    public static final MapCodec<LootConditionGraveMaterial> CODEC = LootContextGrave.enumCodec(EnumGraveMaterial.values())
+            .fieldOf("material")
+            .xmap(LootConditionGraveMaterial::new, LootConditionGraveMaterial::value);
+
+    @Override
+    public MapCodec<LootConditionGraveMaterial> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public Set<ContextKey<?>> requiredContextParams() {
+        return Set.of(LootContextGrave.KEY);
+    }
+
+    @Override
+    public boolean test(LootContext context) {
+        var grave = context.getOptional(LootContextGrave.KEY);
+        return grave != null && grave.lootMaterial() == value;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+        if (!context.contextKeySet()
+                .allowed()
+                .contains(LootContextGrave.KEY)) {
+            context.reportProblem(new ValidationContext.ParametersNotProvidedProblem(requiredContextParams()));
+        }
+    }
+
 }

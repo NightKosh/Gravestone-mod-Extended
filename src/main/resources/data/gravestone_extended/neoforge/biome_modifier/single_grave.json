@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#gravestone_extended:has_single_grave",
+  "features": "gravestone_extended:single_grave",
+  "step": "surface_structures"
+}

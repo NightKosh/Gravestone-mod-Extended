@@ -28,6 +28,9 @@ public class GSEConfigs {
     public static ModConfigSpec.ConfigValue<Boolean> BLIZZARD_DEALS_DAMAGE_TO_PLAYERS;
 
     // graves
+    public static ModConfigSpec.BooleanValue GENERATE_SINGLE_GRAVES;
+    public static ModConfigSpec.DoubleValue SINGLE_GRAVE_GENERATION_CHANCE;
+    public static ModConfigSpec.BooleanValue GENERATE_GRAVES_IN_MUSHROOM_BIOMES;
     public static ModConfigSpec.ConfigValue<Boolean> GRAVES_FOG_ENABLED;
     public static ModConfigSpec.ConfigValue<Boolean> SPAWN_MOBS_BY_GRAVES;
     public static ModConfigSpec.ConfigValue<Integer> GRAVE_MAX_SPAWN_DELAY;
@@ -73,6 +76,10 @@ public class GSEConfigs {
                 .define("BLIZZARD_DEALS_DAMAGE_TO_PLAYERS", true);
 
         // graves
+        GENERATE_SINGLE_GRAVES = BUILDER.define("GENERATE_SINGLE_GRAVES", true);
+        SINGLE_GRAVE_GENERATION_CHANCE = BUILDER.comment("Candidate chance per chunk before the 100-block spacing filter. Applies to new chunks.")
+                .defineInRange("SINGLE_GRAVE_GENERATION_CHANCE", 0.1, 0, 1);
+        GENERATE_GRAVES_IN_MUSHROOM_BIOMES = BUILDER.define("GENERATE_GRAVES_IN_MUSHROOM_BIOMES", true);
         GRAVES_FOG_ENABLED = BUILDER.define("GRAVES_FOG_ENABLED", true);
         SPAWN_MOBS_BY_GRAVES = BUILDER.define("GRAVES_SPAWN_MOBS", true);
         GRAVE_MAX_SPAWN_DELAY = BUILDER.defineInRange("GRAVE_MAX_SPAWN_DELAY", GraveStoneSpawn.MAX_DELAY, 600, 10000);
@@ -116,10 +123,7 @@ public class GSEConfigs {
     public static boolean generatePilesOfBones;
     public static int catacombsDimensionId;
     // other structures
-    public static double gravesGenerationChance;
     public static double memorialsGenerationChance;
-    public static boolean generateGravesInMushroomBiomes;
-    public static boolean generateSingleGraves;
     public static boolean generateMemorials;
     // village
     public static boolean generateCemeteries;
@@ -151,12 +155,9 @@ public class GSEConfigs {
 //        catacombsMaxRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt4Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_4_LEVEL).getInt();
 //
 //        // other
-//        gravesGenerationChance = config.get(CATEGORY_STRUCTURES_OTHER, "GravesGenerationChance", SingleGraveGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
 //        memorialsGenerationChance = config.get(CATEGORY_STRUCTURES_OTHER, "MemorialsGenerationChance", MemorialGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
 //
-//        generateGravesInMushroomBiomes = config.get(CATEGORY_STRUCTURES_OTHER, "GenerateGravesInMushroomBiomes", true).getBoolean();
 //        generateMemorials = config.get(CATEGORY_STRUCTURES_OTHER, "GenerateMemorials", true).getBoolean();
-//        generateSingleGraves = config.get(CATEGORY_STRUCTURES_OTHER, "GenerateSingleGraves", true).getBoolean();
 //        // village
 //        generateCemeteries = config.get(CATEGORY_STRUCTURES_VILLAGE, "GenerateCemeteries", false).getBoolean();
 //        generateVillageMemorials = config.get(CATEGORY_STRUCTURES_VILLAGE, "GenerateVillageMemorials", true).getBoolean();

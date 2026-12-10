@@ -1,12 +1,14 @@
 package nightkosh.gravestone_extended.loot.condition;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
-import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveCorpseContentType;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 
-import java.util.Random;
+import java.util.Set;
 
 /**
  * Gravestone mod - Extended
@@ -14,32 +16,34 @@ import java.util.Random;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class LootConditionCorpseContentType {//TODO implements LootCondition {
+public record LootConditionCorpseContentType(GraveCorpseContentType value) implements LootItemCondition.ContextUser {
+    public static final MapCodec<LootConditionCorpseContentType> CODEC = LootContextGrave.enumCodec(GraveCorpseContentType.values())
+            .fieldOf("value")
+            .xmap(LootConditionCorpseContentType::new, LootConditionCorpseContentType::value);
 
-    private final GraveInventoryHelper.GraveCorpseContentType corpseContentType;
-
-    public LootConditionCorpseContentType(GraveInventoryHelper.GraveCorpseContentType corpseContentType) {
-        this.corpseContentType = corpseContentType;
+    @Override
+    public MapCodec<LootConditionCorpseContentType> codec() {
+        return CODEC;
     }
-//
-//    @Override
-//    public boolean testCondition(Random rand, LootContext context) {
-//        return ((LootContextGrave) context).getCorpseContentType() == this.corpseContentType;
-//    }
-//
-//    public static class Serializer extends LootCondition.Serializer<LootConditionCorpseContentType> {
-//        public Serializer() {
-//            super(new ResourceLocation("corpse_content_type"), LootConditionCorpseContentType.class);
-//        }
-//
-//        @Override
-//        public void serialize(JsonObject json, LootConditionCorpseContentType value, JsonSerializationContext context) {
-//            json.addProperty("type", Float.valueOf(value.corpseContentType.name()));
-//        }
-//
-//        @Override
-//        public LootConditionCorpseContentType deserialize(JsonObject json, JsonDeserializationContext context) {
-//            return new LootConditionCorpseContentType(GraveInventoryHelper.GraveCorpseContentType.valueOf(JsonUtils.getString(json, "type")));
-//        }
-//    }
+
+    @Override
+    public Set<ContextKey<?>> requiredContextParams() {
+        return Set.of(LootContextGrave.KEY);
+    }
+
+    @Override
+    public boolean test(LootContext context) {
+        var grave = context.getOptional(LootContextGrave.KEY);
+        return grave != null && grave.corpseType() == value;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+        if (!context.contextKeySet()
+                .allowed()
+                .contains(LootContextGrave.KEY)) {
+            context.reportProblem(new ValidationContext.ParametersNotProvidedProblem(requiredContextParams()));
+        }
+    }
+
 }

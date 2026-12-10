@@ -1,5 +1,6 @@
 package nightkosh.gravestone_extended.helper;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.animal.equine.Horse;
 import nightkosh.gravestone.api.GraveStoneAPI;
 import nightkosh.gravestone_extended.core.GSEConfigs;
@@ -19,28 +20,44 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
 public class GraveGenerationHelper extends nightkosh.gravestone.helper.GraveGenerationHelper {
 
     protected static final Random rand = new Random();
-//TODO
-//    public static EnumGraveTypeByEntity getRandomGraveType(Random random) {
-//        if (random.nextInt(5) < 4) {
-//            return getRandomHumanGraveType(random);//20%
-//        } else {
-//            return getRandomPetGraveType(random);//80%
-//        }
-//    }
-//
-//    public static EnumGraveTypeByEntity getRandomHumanGraveType(Random random) {
-//        return random.nextBoolean() ? EnumGraveTypeByEntity.PLAYER_GRAVES : EnumGraveTypeByEntity.VILLAGERS_GRAVES;
-//    }
-//
-//    public static EnumGraveTypeByEntity getRandomPetGraveType(Random random) {
-//        if (random.nextInt(5) == 0) {
-//            return EnumGraveTypeByEntity.HORSE_GRAVES;//20%
-//        } else if (random.nextBoolean()) {
-//            return EnumGraveTypeByEntity.DOGS_GRAVES;//40%
-//        } else {
-//            return EnumGraveTypeByEntity.CATS_GRAVES;//40%
-//        }
-//    }
+    private static final int TYPE_SELECTION_OUTCOMES = 5;
+    private static final int HUMAN_SELECTION_OUTCOMES = 4;
+
+    public static EnumGraveTypeByEntity resolveGraveType(EnumGraveTypeByEntity type, RandomSource random) {
+        return switch (type) {
+            case ALL_GRAVES -> getRandomGraveType(random);
+            case HUMAN_GRAVES -> getRandomHumanGraveType(random);
+            case PETS_GRAVES -> getRandomPetGraveType(random);
+            case PLAYER_GRAVES, VILLAGERS_GRAVES, DOGS_GRAVES, CATS_GRAVES, HORSE_GRAVES -> type;
+            default -> EnumGraveTypeByEntity.PLAYER_GRAVES;
+        };
+    }
+
+    public static EnumGraveTypeByEntity getRandomGraveType(RandomSource random) {
+        // Preserve the old condition: humans 80%, pets 20% (the old comments were reversed).
+        if (random.nextInt(TYPE_SELECTION_OUTCOMES) < HUMAN_SELECTION_OUTCOMES) {
+            return getRandomHumanGraveType(random);
+        } else {
+            return getRandomPetGraveType(random);
+        }
+    }
+
+    public static EnumGraveTypeByEntity getRandomHumanGraveType(RandomSource random) {
+        return random.nextBoolean() ?
+                EnumGraveTypeByEntity.PLAYER_GRAVES :
+                EnumGraveTypeByEntity.VILLAGERS_GRAVES;
+    }
+
+    public static EnumGraveTypeByEntity getRandomPetGraveType(RandomSource random) {
+        // Within pet graves: horses 20%, dogs 40%, cats 40%.
+        if (random.nextInt(TYPE_SELECTION_OUTCOMES) == 0) {
+            return EnumGraveTypeByEntity.HORSE_GRAVES;
+        } else if (random.nextBoolean()) {
+            return EnumGraveTypeByEntity.DOGS_GRAVES;
+        } else {
+            return EnumGraveTypeByEntity.CATS_GRAVES;
+        }
+    }
 
     public static void addMobsItemsHandlers() {
         if (GSEConfigs.DEBUG_MODE.get()) {

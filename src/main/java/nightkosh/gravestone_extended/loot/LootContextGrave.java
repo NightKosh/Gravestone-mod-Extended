@@ -1,8 +1,14 @@
 package nightkosh.gravestone_extended.loot;
 
-import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
-
-import javax.annotation.Nullable;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.context.ContextKey;
+import nightkosh.gravestone.api.grave.EnumGraveMaterial;
+import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
+import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveCorpseContentType;
 
 /**
  * Gravestone mod - Extended
@@ -10,74 +16,28 @@ import javax.annotation.Nullable;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class LootContextGrave {//TODO extends LootContext {
-//
-//    private EnumGraveMaterial graveMaterial;
-//    private GraveInventoryHelper.GraveContentType graveContentType;
-//    private GraveGenerationHelper.EnumGraveTypeByEntity graveTypeByEntity;
-//    private GraveInventoryHelper.GraveCorpseContentType corpseContentType;
-//
-//    public LootContextGrave(float luck, WorldServer world, LootTableManager lootTableManager,
-//                            @Nullable GraveInventoryHelper.GraveCorpseContentType corpseContentType,
-//                            @Nullable GraveGenerationHelper.EnumGraveTypeByEntity graveTypeByEntity,
-//                            @Nullable GraveInventoryHelper.GraveContentType graveContentType,
-//                            @Nullable EnumGraveMaterial graveMaterial) {
-//        super(luck, world, lootTableManager, null, null, null);
-//        this.graveMaterial = graveMaterial;
-//        this.graveContentType = graveContentType;
-//        this.graveTypeByEntity = graveTypeByEntity;
-//        this.corpseContentType = corpseContentType;
-//    }
-//
-//    public EnumGraveMaterial getGraveMaterial() {
-//        return graveMaterial;
-//    }
-//
-//    public GraveInventoryHelper.GraveContentType getGraveContentType() {
-//        return graveContentType;
-//    }
-//
-//    public GraveGenerationHelper.EnumGraveTypeByEntity getGraveTypeByEntity() {
-//        return graveTypeByEntity;
-//    }
-//
-//    public GraveInventoryHelper.GraveCorpseContentType getCorpseContentType() {
-//        return corpseContentType;
-//    }
-//
-//    public static class Builder {
-//        private final WorldServer world;
-//        private EnumGraveMaterial graveMaterial;
-//        private GraveInventoryHelper.GraveContentType graveContentType;
-//        private GraveGenerationHelper.EnumGraveTypeByEntity graveTypeByEntity;
-//        private GraveInventoryHelper.GraveCorpseContentType corpseContentType;
-//
-//        public Builder(WorldServer world) {
-//            this.world = world;
-//        }
-//
-//        public Builder withGraveMaterial(EnumGraveMaterial graveMaterial) {
-//            this.graveMaterial = graveMaterial;
-//            return this;
-//        }
-//
-//        public Builder withGraveContentType(GraveInventoryHelper.GraveContentType graveContentType) {
-//            this.graveContentType = graveContentType;
-//            return this;
-//        }
-//
-//        public Builder withGraveTypeByEntity(GraveGenerationHelper.EnumGraveTypeByEntity graveTypeByEntity) {
-//            this.graveTypeByEntity = graveTypeByEntity;
-//            return this;
-//        }
-//
-//        public Builder withCorpseContentType(GraveInventoryHelper.GraveCorpseContentType corpseContentType) {
-//            this.corpseContentType = corpseContentType;
-//            return this;
-//        }
-//
-//        public LootContextGrave build() {
-//            return new LootContextGrave(0, this.world, this.world.getLootTableManager(), corpseContentType, graveTypeByEntity, graveContentType, graveMaterial);
-//        }
-//    }
+public record LootContextGrave(EnumGraveTypeByEntity entityType, GraveContentType contentType,
+                               EnumGraveMaterial material, GraveCorpseContentType corpseType) {
+    public static final ContextKey<LootContextGrave> KEY =
+            new ContextKey<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "grave"));
+
+    public static <E extends Enum<E>> Codec<E> enumCodec(E[] values) {
+        return Codec.STRING.comapFlatMap(name -> {
+            for (E value : values) {
+                if (value.name().equals(name)) {
+                    return DataResult.success(value);
+                }
+            }
+            return DataResult.error(() -> "Unknown grave enum value: " + name);
+        }, Enum::name);
+    }
+
+    /** Natural stone variants use the ordinary equipment tier, formerly named OTHER. */
+    public EnumGraveMaterial lootMaterial() {
+        return switch (material) {
+            case IRON, GOLD, REDSTONE, LAPIS, EMERALD, DIAMOND, QUARTZ -> material;
+            default -> EnumGraveMaterial.STONE;
+        };
+    }
+
 }

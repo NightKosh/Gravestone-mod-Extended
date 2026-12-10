@@ -39,6 +39,8 @@ public class ModGravestoneExtended {
         GSEMenus.register(eventBus);
         GSEVillagers.register(eventBus);
         GSEParticles.register(eventBus);
+        GSEFeatures.register(eventBus);
+        GSEGraveLoot.register(eventBus);
 
         eventBus.addListener(this::commonSetup);
     }

@@ -1,0 +1,46 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "corpse",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:corpse_content_type",
+        "value": "CORPSE"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/dog/corpse/corpse",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "bones_and_flesh",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:corpse_content_type",
+        "value": "BONES_AND_FLESH"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/dog/corpse/bones_and_flesh",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "items",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/dog/items",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

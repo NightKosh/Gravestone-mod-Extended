@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:dirt", "#minecraft:sand", "#minecraft:terracotta", "#minecraft:base_stone_overworld",
+    "minecraft:gravel", "minecraft:snow_block", "minecraft:mud", "minecraft:clay"
+  ]
+}

@@ -1,12 +1,14 @@
 package nightkosh.gravestone_extended.loot.condition;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
-import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 
-import java.util.Random;
+import java.util.Set;
 
 /**
  * Gravestone mod - Extended
@@ -14,32 +16,34 @@ import java.util.Random;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class LootConditionGraveContentType {//TODO implements LootCondition {
-//
-//    private final GraveInventoryHelper.GraveContentType graveContentType;
-//
-//    public LootConditionGraveContentType(GraveInventoryHelper.GraveContentType graveContentType) {
-//        this.graveContentType = graveContentType;
-//    }
-//
-//    @Override
-//    public boolean testCondition(Random rand, LootContext context) {
-//        return ((LootContextGrave) context).getGraveContentType() == this.graveContentType;
-//    }
-//
-//    public static class Serializer extends LootCondition.Serializer<LootConditionGraveContentType> {
-//        public Serializer() {
-//            super(new ResourceLocation("content_type"), LootConditionGraveContentType.class);
-//        }
-//
-//        @Override
-//        public void serialize(JsonObject json, LootConditionGraveContentType value, JsonSerializationContext context) {
-//            json.addProperty("type", Float.valueOf(value.graveContentType.name()));
-//        }
-//
-//        @Override
-//        public LootConditionGraveContentType deserialize(JsonObject json, JsonDeserializationContext context) {
-//            return new LootConditionGraveContentType(GraveInventoryHelper.GraveContentType.valueOf(JsonUtils.getString(json, "type")));
-//        }
-//    }
+public record LootConditionGraveContentType(GraveContentType value) implements LootItemCondition.ContextUser {
+    public static final MapCodec<LootConditionGraveContentType> CODEC = LootContextGrave.enumCodec(GraveContentType.values())
+            .fieldOf("value")
+            .xmap(LootConditionGraveContentType::new, LootConditionGraveContentType::value);
+
+    @Override
+    public MapCodec<LootConditionGraveContentType> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public Set<ContextKey<?>> requiredContextParams() {
+        return Set.of(LootContextGrave.KEY);
+    }
+
+    @Override
+    public boolean test(LootContext context) {
+        var grave = context.getOptional(LootContextGrave.KEY);
+        return grave != null && grave.contentType() == value;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+        if (!context.contextKeySet()
+                .allowed()
+                .contains(LootContextGrave.KEY)) {
+            context.reportProblem(new ValidationContext.ParametersNotProvidedProblem(requiredContextParams()));
+        }
+    }
+
 }
