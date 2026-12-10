@@ -9,7 +9,7 @@
   "input": {
     "item": "minecraft:potion",
     "potion_contents": {
-      "potions": "gravestone_extended:frostbite"
+      "potions": "minecraft:freezing"
     }
   },
   "reagent": {

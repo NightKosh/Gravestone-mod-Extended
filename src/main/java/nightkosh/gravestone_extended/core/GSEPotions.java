@@ -89,10 +89,6 @@ public class GSEPotions {
             POTIONS.register("inferno", () ->
                     new Potion("inferno", new MobEffectInstance(GSEMobEffects.INFERNO, TimeHelper.SECONDS_90, 0)));
 
-    public static final DeferredHolder<Potion, Potion> FROSTBITE_POTION =
-            POTIONS.register("frostbite", () ->
-                    new Potion("frostbite", new MobEffectInstance(GSEMobEffects.FROSTBITE, TimeHelper.SECONDS_30, 0)));
-
     public static final DeferredHolder<Potion, Potion> BLIZZARD_POTION =
             POTIONS.register("blizzard", () ->
                     new Potion("blizzard", new MobEffectInstance(GSEMobEffects.BLIZZARD, TimeHelper.SECONDS_90, 0)));
