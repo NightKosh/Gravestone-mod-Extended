@@ -125,3 +125,9 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
         /enchant @s gravestone_extended:curse_of_fragility 3
     ```
+
+### Structures generation:
+1. Graves
+    ```
+        /place feature gravestone_extended:single_grave_manual
+    ```
