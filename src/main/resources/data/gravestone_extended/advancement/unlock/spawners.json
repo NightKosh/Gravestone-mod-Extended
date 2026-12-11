@@ -11,6 +11,7 @@
               "minecraft:skeleton_skull",
               "minecraft:wither_skeleton_skull",
               "withered_lands:skull_husk",
+              "withered_lands:skull_frostbite",
               "withered_lands:skull_drowned",
               "withered_lands:skull_stray",
               "withered_lands:skull_bogged",
@@ -30,6 +31,7 @@
       "gravestone_extended:spawner/bogged",
       "gravestone_extended:spawner/drowned",
       "gravestone_extended:spawner/husk",
+      "gravestone_extended:spawner/frostbite",
       "gravestone_extended:spawner/parched",
       "gravestone_extended:spawner/piglin",
       "gravestone_extended:spawner/stray"
