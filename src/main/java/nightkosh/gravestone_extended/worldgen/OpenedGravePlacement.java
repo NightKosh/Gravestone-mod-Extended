@@ -65,7 +65,7 @@ public final class OpenedGravePlacement {
                     GSEBlocks.PILE_OF_BONES;
             for (int height = -BONES_DEPTH; height <= CLEARANCE_HEIGHT; height++) {
                 var pos = column.above(height);
-                var state = height == -BONES_DEPTH ?
+                var state = (height == -BONES_DEPTH) ?
                         bones.get()
                                 .defaultBlockState()
                                 .setValue(PileOfBones.FACING, facing.getOpposite()) :
