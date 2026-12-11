@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0"
+[[mods]]
+modId="gravestone_loot_tests"
+version="1"
+displayName="Gravestone loot integration checks"

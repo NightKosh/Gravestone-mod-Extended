@@ -1,0 +1,179 @@
+package nightkosh.gravestone_extended.tests;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import nightkosh.gravestone.api.grave.EnumGraveMaterial;
+import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
+import nightkosh.gravestone_extended.core.GSEGraveLoot;
+import nightkosh.gravestone_extended.core.GSEItems;
+import nightkosh.gravestone_extended.loot.LootContextGrave;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveCorpseContentType;
+import nightkosh.gravestone_extended.worldgen.SingleGraveFeature;
+import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone.block.BlockGraveStone;
+import nightkosh.gravestone.block.FlowerType;
+
+import java.util.List;
+import java.util.function.Consumer;
+
+/** Loaded only by the GameTest run with the test source set attached. */
+@Mod("gravestone_loot_tests")
+public class GraveLootIntegrationTest {
+    public GraveLootIntegrationTest(IEventBus bus) {
+        DeferredRegister<Consumer<GameTestHelper>> functions =
+                DeferredRegister.create(Registries.TEST_FUNCTION, "gravestone_loot_tests");
+        functions.register("composition", () -> GraveLootIntegrationTest::checkComposition);
+        functions.register("names", () -> GraveNamesIntegrationTest::check);
+        functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
+        functions.register(bus);
+    }
+
+    private static void checkComposition(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var human = new LootContextGrave(EnumGraveTypeByEntity.PLAYER_GRAVES, GraveContentType.JUNK,
+                EnumGraveMaterial.STONE, GraveCorpseContentType.BONES_AND_FLESH);
+        var bones = roll(level, "grave", human, 1);
+        helper.assertTrue(bones.size() == 2, "Junk must contain only the selected remains");
+        helper.assertTrue(bones.stream().anyMatch(stack -> stack.is(Items.BONE)), "Missing bones");
+        helper.assertTrue(bones.stream().anyMatch(stack -> stack.is(Items.ROTTEN_FLESH)), "Missing flesh");
+        for (var stack : bones) {
+            helper.assertTrue(stack.getCount() >= 1 && stack.getCount() <= 6, "Legacy remains count not applied");
+        }
+
+        var corpse = new LootContextGrave(human.entityType(), human.contentType(), human.material(),
+                GraveCorpseContentType.CORPSE);
+        var humanCorpse = roll(level, "grave", corpse, 1);
+        helper.assertTrue(humanCorpse.size() == 1 && humanCorpse.getFirst().is(GSEItems.CORPSE_VILLAGER),
+                "Human grave must contain a villager corpse instead of bones");
+        var skull = new LootContextGrave(human.entityType(), human.contentType(), human.material(),
+                GraveCorpseContentType.SKULL_BONES_AND_FLESH);
+        helper.assertTrue(roll(level, "grave", skull, 1).size() == 3, "Skull table must compose with bones and flesh");
+
+        var warrior = new LootContextGrave(human.entityType(), GraveContentType.WARRIOR,
+                EnumGraveMaterial.DIAMOND, GraveCorpseContentType.CORPSE);
+        var warriorLoot = roll(level, "grave", warrior, 12);
+        helper.assertTrue(warriorLoot.stream().anyMatch(stack -> stack.is(Items.DIAMOND_SWORD)
+                && stack.getDamageValue() > 0), "Warrior sword tier/damage not applied");
+        var dog = new LootContextGrave(EnumGraveTypeByEntity.DOGS_GRAVES, GraveContentType.OTHER,
+                EnumGraveMaterial.DIAMOND, GraveCorpseContentType.CORPSE);
+        var dogLoot = roll(level, "grave", dog, 1);
+        helper.assertTrue(dogLoot.stream()
+                .anyMatch(stack -> stack.is(GSEItems.CORPSE_DOG)), "Missing dog corpse");
+        helper.assertTrue(dogLoot.stream().anyMatch(stack -> stack.is(Items.LEAD)), "Missing dog lead");
+        helper.assertTrue(dogLoot.stream().anyMatch(stack -> stack.is(Items.NAME_TAG)), "Missing dog name tag");
+        var horse = new LootContextGrave(EnumGraveTypeByEntity.HORSE_GRAVES, GraveContentType.OTHER,
+                EnumGraveMaterial.GOLD, GraveCorpseContentType.CORPSE);
+        helper.assertTrue(roll(level, "grave", horse, 1).stream()
+                .anyMatch(stack -> stack.is(Items.GOLDEN_HORSE_ARMOR)), "Horse material condition not applied");
+
+        var potions = roll(level, "other/potions", human, 1);
+        helper.assertTrue(!potions.isEmpty() && potions.stream()
+                .allMatch(stack -> stack.has(DataComponents.POTION_CONTENTS)), "Potion data not migrated");
+        var books = roll(level, "player/treasury", human, 1);
+        helper.assertTrue(!books.isEmpty(), "Treasury table failed");
+
+        // Every combination must evaluate without missing context parameters or invalid item data.
+        var types = List.of(EnumGraveTypeByEntity.PLAYER_GRAVES, EnumGraveTypeByEntity.VILLAGERS_GRAVES,
+                EnumGraveTypeByEntity.DOGS_GRAVES, EnumGraveTypeByEntity.CATS_GRAVES, EnumGraveTypeByEntity.HORSE_GRAVES);
+        var remains = List.of(GraveCorpseContentType.EMPTY, GraveCorpseContentType.CORPSE,
+                GraveCorpseContentType.BONES_AND_FLESH, GraveCorpseContentType.SKULL_BONES_AND_FLESH);
+        for (var entity : types) {
+            var expectedCorpse = switch (entity) {
+                case DOGS_GRAVES -> GSEItems.CORPSE_DOG;
+                case CATS_GRAVES -> GSEItems.CORPSE_CAT;
+                case HORSE_GRAVES -> GSEItems.CORPSE_HORSE;
+                default -> GSEItems.CORPSE_VILLAGER;
+            };
+            var corpseContext = new LootContextGrave(entity, GraveContentType.JUNK,
+                    EnumGraveMaterial.STONE, GraveCorpseContentType.CORPSE);
+            var corpseLoot = roll(level, "grave", corpseContext, 1234);
+            var corpses = corpseLoot.stream()
+                    .filter(stack -> stack.is(expectedCorpse))
+                    .toList();
+            helper.assertTrue(corpses.size() == 1 && corpses.getFirst().getCount() == 1,
+                    "Expected exactly one corpse for " + entity);
+            helper.assertTrue(!corpses.getFirst().has(DataComponents.CUSTOM_DATA),
+                    "Generated corpses must not have internal mob data");
+            helper.assertTrue(corpseLoot.stream()
+                    .noneMatch(stack -> stack.is(Items.BONE) || stack.is(Items.ROTTEN_FLESH)),
+                    "Corpse and bones must not be generated together");
+            for (var profile : GraveContentType.values()) {
+                for (var material : EnumGraveMaterial.values()) {
+                    for (var body : remains) {
+                        var context = new LootContextGrave(entity, profile, material, body);
+                        var first = roll(level, "grave", context, 1234);
+                        var second = roll(level, "grave", context, 1234);
+                        helper.assertTrue(first.size() == second.size(), "Seeded loot size differs");
+                        for (int i = 0; i < first.size(); i++) {
+                            helper.assertTrue(ItemStack.matches(first.get(i), second.get(i)), "Seeded loot differs");
+                        }
+                    }
+                }
+            }
+        }
+        var random = RandomSource.create(12);
+        for (int i = 0; i < 1000; i++) {
+            var body = GraveInventoryHelper.getRandomCorpseContentType(
+                    EnumGraveTypeByEntity.DOGS_GRAVES, EnumGraveMaterial.DIAMOND, random);
+            helper.assertTrue(body == GraveCorpseContentType.CORPSE || body == GraveCorpseContentType.BONES_AND_FLESH,
+                    "Animal remains must not select unsupported skulls");
+        }
+        var pos = helper.absolutePos(new BlockPos(0, 1, 0));
+        level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
+        var feature = new SingleGraveFeature(false);
+        int decoratedGraves = 0;
+        for (int i = 0; i < 200; i++) {
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            helper.assertTrue(feature.place(level, level.getChunkSource()
+                    .getGenerator(), random, pos), "Manual grave placement failed");
+            helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity,
+                    "Generated grave is missing its block entity");
+            if (level.getBlockState(pos)
+                    .getValue(BlockGraveStone.FLOWER) != FlowerType.NONE) {
+                decoratedGraves++;
+            }
+        }
+        helper.assertTrue(decoratedGraves > 0 && decoratedGraves < 200,
+                "Dirt must allow both decorated and undecorated graves");
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.below(), Blocks.SAND.defaultBlockState());
+        for (int i = 0; i < 100; i++) {
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            helper.assertTrue(feature.place(level, level.getChunkSource()
+                    .getGenerator(), random, pos), "Grave placement on sand failed");
+            helper.assertTrue(level.getBlockState(pos)
+                    .getValue(BlockGraveStone.FLOWER) == FlowerType.NONE, "Flowers must not grow on sand");
+        }
+        helper.succeed();
+    }
+
+    private static List<ItemStack> roll(ServerLevel level, String path, LootContextGrave grave, long seed) {
+        var key = ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath("gravestone_extended", "graves/" + path));
+        var params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                .withParameter(LootContextGrave.KEY, grave)
+                .create(GSEGraveLoot.GRAVE.get());
+        return level.getServer()
+                .reloadableRegistries()
+                .getLootTable(key)
+                .getRandomItems(params, RandomSource.create(seed));
+    }
+}

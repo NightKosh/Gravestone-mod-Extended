@@ -56,6 +56,10 @@ For more information visit [official site](http://gravestone.nightkosh.com/) or 
     ```
         gradlew build
     ```
+4. Run tests
+    ```
+        gradlew -I gradle/grave-loot-tests.init.gradle runGameTestServer --offline --no-configuration-cache
+    ```
 
 For more information, look at "minecraft NeoForge" README.txt file (it's not included to this repository) or [this link](https://docs.neoforged.net/)
 

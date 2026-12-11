@@ -1,0 +1,17 @@
+// Opt-in integration tests; the test mod is never included in the production jar.
+allprojects {
+    afterEvaluate {
+        def graveLootTests = sourceSets.create('graveLootTests') {
+            java.srcDir 'src/gameTest/java'
+            resources.srcDir 'src/gameTest/resources'
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+        runs.gameTestServer {
+            modSources.add('gravestone_loot_tests', graveLootTests)
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'gravestone_loot_tests'
+            systemProperty 'forge.logging.console.level', 'info'
+            systemProperty 'forge.logging.markers', ''
+        }
+    }
+}
