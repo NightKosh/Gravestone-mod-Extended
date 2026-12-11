@@ -68,7 +68,7 @@ public final class OpenedGravePlacement {
                 var state = (height == -BONES_DEPTH) ?
                         bones.get()
                                 .defaultBlockState()
-                                .setValue(PileOfBones.FACING, facing.getOpposite()) :
+                                .setValue(PileOfBones.FACING, facing) :
                         Blocks.AIR.defaultBlockState();
                 var oldState = level.getBlockState(pos);
                 if (!oldState.equals(state)) {
@@ -84,4 +84,5 @@ public final class OpenedGravePlacement {
         }
         return true;
     }
+    
 }
