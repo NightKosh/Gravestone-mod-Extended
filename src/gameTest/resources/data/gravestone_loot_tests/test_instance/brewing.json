@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "gravestone_loot_tests:brewing",
+  "environment": "minecraft:default",
+  "structure": "gravestone_loot_tests:empty",
+  "max_ticks": 100
+}

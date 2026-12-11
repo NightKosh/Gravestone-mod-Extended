@@ -42,6 +42,7 @@ public class GraveLootIntegrationTest {
         functions.register("composition", () -> GraveLootIntegrationTest::checkComposition);
         functions.register("names", () -> GraveNamesIntegrationTest::check);
         functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
+        functions.register("brewing", () -> BrewingIntegrationTest::check);
         functions.register(bus);
     }
 
