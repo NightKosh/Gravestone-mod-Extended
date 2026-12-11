@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-/** Run directly with java; this check does not need a Minecraft server or test framework. */
+/** Run by checkGravePlacement; this check does not need a Minecraft server or test framework. */
 public final class GravePlacementCheck {
     private record Chunk(int x, int z) {
     }

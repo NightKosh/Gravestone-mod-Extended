@@ -93,6 +93,28 @@ sourceSets {
     }
 }
 
+// Standalone main-based checks are separate from JUnit's test source set.
+sourceSets {
+    placementCheck {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+tasks.register('checkGravePlacement', JavaExec) {
+    group = 'verification'
+    description = 'Checks grave spacing, seed handling and generation order independence.'
+    classpath = sourceSets.placementCheck.runtimeClasspath
+    mainClass = 'nightkosh.gravestone_extended.worldgen.GravePlacementCheck'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('checkGravePlacement')
+}
+
 // Sets up a dependency configuration called 'localRuntime'.
 // This configuration should be used instead of 'runtimeOnly' to declare
 // a dependency that will be present for runtime testing but that is
