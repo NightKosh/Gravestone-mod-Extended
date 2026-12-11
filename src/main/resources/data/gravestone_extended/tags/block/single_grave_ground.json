@@ -1,7 +1,12 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:dirt", "#minecraft:sand", "#minecraft:terracotta", "#minecraft:base_stone_overworld",
+    "#minecraft:dirt", "#minecraft:terracotta", "#minecraft:base_stone_overworld",
+    "minecraft:sand", "minecraft:red_sand",
+    "minecraft:grass_block",
+    "minecraft:podzol", "minecraft:mycelium",
+    "minecraft:moss_block", "minecraft:pale_moss_block",
+    "minecraft:calcite", "minecraft:sandstone", "minecraft:red_sandstone",
     "minecraft:gravel", "minecraft:snow_block", "minecraft:mud", "minecraft:clay"
   ]
 }
