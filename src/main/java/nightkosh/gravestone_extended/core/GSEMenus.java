@@ -5,7 +5,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.gui.container.ResurrectionContainerMenu;
@@ -33,7 +33,7 @@ public class GSEMenus {
             registerMenuType(EnchantmentContainerMenu::new, "altar_enchantment");
 
     private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(
-            IContainerFactory<T> factory, String name) {
+            ExtendedMenuSupplier<T> factory, String name) {
         return MENUS_REGISTER.register(name, () -> IMenuTypeExtension.create(factory));
     }
 

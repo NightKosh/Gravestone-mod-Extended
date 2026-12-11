@@ -2,12 +2,9 @@ package nightkosh.gravestone_extended.packets;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.world.SimpleMenuProvider;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nightkosh.gravestone_extended.block_entity.AltarBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
@@ -52,25 +49,20 @@ public record AltarSwitchScreenMessageToServer(String playerId, int guiId, int x
             var level = player.level();
             if (level.getBlockEntity(pos) instanceof AltarBlockEntity altar) {
                 var provider = switch (msg.guiId()) {
-                    case 1 -> new SimpleMenuProvider(
-                            (containerId, inv, p) -> new ResurrectionContainerMenu(containerId, inv, altar),
-                              Component.empty()
+                    case 1 -> altar.createMenuProvider(
+                            (containerId, inv, p) -> new ResurrectionContainerMenu(containerId, inv, altar)
                     );
-                    case 2 -> new SimpleMenuProvider(
-                            (containerId, inv, p) -> new EnchantmentContainerMenu(containerId, inv, altar),
-                            Component.empty()
+                    case 2 -> altar.createMenuProvider(
+                            (containerId, inv, p) -> new EnchantmentContainerMenu(containerId, inv, altar)
                     );
-                    case 3 -> new SimpleMenuProvider(
-                            (containerId, inv, p) -> new DisenchantmentContainerMenu(containerId, inv, altar),
-                            Component.empty()
+                    case 3 -> altar.createMenuProvider(
+                            (containerId, inv, p) -> new DisenchantmentContainerMenu(containerId, inv, altar)
                     );
                     default -> null;
                 };
 
                 if (provider != null) {
-                    player.openMenu(provider, (RegistryFriendlyByteBuf buf) -> {
-                        buf.writeBlockPos(pos);
-                    });
+                    player.openMenu(provider);
                 }
             }
         });

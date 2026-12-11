@@ -1,14 +1,17 @@
 package nightkosh.gravestone_extended.block_entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -69,6 +72,20 @@ public class AltarBlockEntity extends BlockEntity implements MenuProvider {
     public AbstractContainerMenu createMenu(
             int containerId, @Nonnull Inventory playerInventory, @Nonnull Player player) {
         return new ResurrectionContainerMenu(containerId, playerInventory, this);
+    }
+
+    @Override
+    public void writeClientSideData(@Nonnull AbstractContainerMenu menu, @Nonnull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.getBlockPos());
+    }
+
+    public MenuProvider createMenuProvider(MenuConstructor constructor) {
+        return new SimpleMenuProvider(constructor, this.getDisplayName()) {
+            @Override
+            public void writeClientSideData(@Nonnull AbstractContainerMenu menu, @Nonnull RegistryFriendlyByteBuf buffer) {
+                AltarBlockEntity.this.writeClientSideData(menu, buffer);
+            }
+        };
     }
 
     @Override

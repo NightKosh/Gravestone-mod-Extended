@@ -1,6 +1,6 @@
 package nightkosh.gravestone_extended.core;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 public class GSEFluids {
 
     public static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(BuiltInRegistries.FLUID, ModInfo.ID);
+            DeferredRegister.create(Registries.FLUID, ModInfo.ID);
 
     public static final Supplier<FlowingFluid> BLIGHTWATER = FLUIDS.register(
             "blightwater", BlightwaterFluid::new);

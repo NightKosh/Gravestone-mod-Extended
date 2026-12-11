@@ -2,7 +2,7 @@ package nightkosh.gravestone_extended.core;
 
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 public class GSEParticles {
 
     public static final DeferredRegister<ParticleType<?>> PARTICLES =
-            DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.PARTICLE_TYPE, ModInfo.ID);
 
     public static final Supplier<SimpleParticleType> BLIGHTWATER_DRIP = PARTICLES.register(
             "blightwater_drip",

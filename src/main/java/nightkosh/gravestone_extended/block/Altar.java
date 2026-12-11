@@ -74,7 +74,7 @@ public class Altar extends BaseEntityBlock {
             @Nonnull Player player, @Nonnull BlockHitResult blockHitResult) {
         if (!level.isClientSide() && !player.isShiftKeyDown() &&
                 level.getBlockEntity(pos) instanceof AltarBlockEntity altar) {
-            player.openMenu(altar, pos);
+            player.openMenu(altar);
         }
 
         return InteractionResult.SUCCESS;
