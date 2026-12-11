@@ -127,7 +127,11 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
 
 ### Structures generation:
-1. Graves
+1. Grave
     ```
-        /place feature gravestone_extended:single_grave_manual
+        /place feature gravestone_extended:single_grave_manual ~ ~ ~
+    ```
+2. Opened grave
+    ```
+        /place feature gravestone_extended:opened_grave_manual ~ ~ ~
     ```

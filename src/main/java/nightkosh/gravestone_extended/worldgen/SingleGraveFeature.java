@@ -165,8 +165,7 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
                     .reloadableRegistries()
                     .getLootTable(key)
                     .getRandomItems(params, random);
-            var name = GraveNames.getRandomName(level.getLevel()
-                    .getServer(), graveTypeByEntity, random);
+            var name = GraveNames.getRandomName(level.getLevel().getServer(), graveTypeByEntity, random);
             var message = GraveDeathMessage.create(level.registryAccess(), random, name);
             state = state.setValue(BlockGraveStone.FLOWER, getRandomFlower(level.getBlockState(pos.below()), random));
             if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
@@ -175,11 +174,11 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
                         level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
                         return false;
                     }
-                    String json = ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, message)
-                            .getOrThrow()
-                            .toString();
                     grave.setOwner("");
-                    grave.setDeathMessageJson(json);
+                    grave.setDeathMessageJson(
+                            ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, message)
+                                    .getOrThrow()
+                                    .toString());
                     grave.setAge(0);
                     // setItems applies death-drop penalties and uses an unseeded shuffle; worldgen loot must bypass it.
                     grave.getInventory().setAdditionalItems(items);
