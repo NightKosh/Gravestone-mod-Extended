@@ -40,8 +40,8 @@ public class WitheredLandsCompatibility extends ACompatibility {
     public static final Identifier SKELETON_CAT = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton_cat");
     public static final Identifier ZOMBIE_CAT = fromNamespaceAndPath(WITHERED_LANDS_ID, "zombie_cat");
     // mobs - horses
-    public static final Identifier SKELETON_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton_horse");
-    public static final Identifier ZOMBIE_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "zombie_horse");
+    public static final Identifier SKELETON_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "horse_skeleton");
+    public static final Identifier ZOMBIE_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "horse_zombie");
     // mobs - other
     public static final Identifier SHIELD_SKELETON = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton");
     public static final Identifier MUMMY = fromNamespaceAndPath(WITHERED_LANDS_ID, "mummy");

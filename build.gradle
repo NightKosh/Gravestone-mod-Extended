@@ -147,7 +147,7 @@ dependencies {
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
      implementation files("libs/Gravestone-Mod-Graves-26.4-1.4.10.jar")
-     implementation files("libs/Withered-Lands-26.4-1.6.10.jar")
+     implementation files("libs/Withered-Lands-26.4-1.6.11.jar")
      implementation files("libs/Advanced-Fishing-26.4-1.6.5.jar")
 
     // Example project dependency using a sister or child project:

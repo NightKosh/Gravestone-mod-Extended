@@ -68,14 +68,28 @@
     "withered_lands:bat_volatile",
     "withered_lands:bat_chorus",
 
-    "withered_lands:desert_creeper",
-    "withered_lands:snowy_creeper",
-    "withered_lands:cave_creeper",
-    "withered_lands:deepslate_creeper",
+    "withered_lands:fish_minnow",
+    "withered_lands:fish_piranha",
+    "withered_lands:fish_snowy_walleye",
+    "withered_lands:fish_pike",
+    "withered_lands:jellyfish_white",
+    "withered_lands:jellyfish_blue",
+    "withered_lands:jellyfish_green",
+    "withered_lands:jellyfish_yellow",
+    "withered_lands:jellyfish_red",
+    "withered_lands:jellyfish_pink",
+    "withered_lands:jellyfish_purple",
+
+    "withered_lands:creeper_desert",
+    "withered_lands:creeper_snowy",
+    "withered_lands:creeper_cave",
+    "withered_lands:creeper_deepslate",
+
     "withered_lands:swamp_thing",
     "withered_lands:giant_frog",
     "withered_lands:mimic",
     "withered_lands:illusioner",
-    "withered_lands:killer_bunny"
+    "withered_lands:killer_bunny",
+    "withered_lands:spider_cave"
   ]
 }
