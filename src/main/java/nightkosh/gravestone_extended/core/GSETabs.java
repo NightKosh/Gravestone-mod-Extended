@@ -57,16 +57,16 @@ public class GSETabs {
                         output.accept(GSEItems.CORPSE_HORSE.get());
 
                         // skull candles
-                        output.accept(GSEItems.SKULL_CANDLE_SKELETON.get());
-                        output.accept(GSEItems.SKULL_CANDLE_STRAY.get());
-                        output.accept(GSEItems.SKULL_CANDLE_BOGGED.get());
-                        output.accept(GSEItems.SKULL_CANDLE_PARCHED.get());
-                        output.accept(GSEItems.SKULL_CANDLE_WITHER.get());
-                        output.accept(GSEItems.SKULL_CANDLE_ZOMBIE.get());
-                        output.accept(GSEItems.SKULL_HUSK.get());
-                        output.accept(GSEItems.SKULL_FROSTBITE.get());
-                        output.accept(GSEItems.SKULL_CANDLE_DROWNED.get());
-                        output.accept(GSEItems.SKULL_CANDLE_PIGLIN.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_SKELETON.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_STRAY.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_BOGGED.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_PARCHED.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_WITHER.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_ZOMBIE.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_HUSK.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_FROSTBITE.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_DROWNED.get());
+                        output.accept(GSEBlocks.SKULL_CANDLE_PIGLIN.get());
 
                         // haunted chests
                         output.accept(GSEBlocks.CHEST_WITH_BATS.get());

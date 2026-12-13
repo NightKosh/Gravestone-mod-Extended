@@ -2,7 +2,6 @@ package nightkosh.gravestone_extended.core;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -88,87 +87,6 @@ public class GSEItems {
                             .craftRemainder(Items.BUCKET)
                             .stacksTo(1)
                             .setId(BLIGHTWATER_BUCKET_RK)));
-
-    // skull candles
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_SKELETON = ITEMS_REGISTER.register(
-            "skull_candle_skeleton",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_SKELETON.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_SKELETON_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_ZOMBIE = ITEMS_REGISTER.register(
-            "skull_candle_zombie",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_ZOMBIE.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_ZOMBIE_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_WITHER = ITEMS_REGISTER.register(
-            "skull_candle_wither",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_WITHER.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_WITHER_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_HUSK = ITEMS_REGISTER.register(
-            "skull_candle_husk",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_HUSK.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_HUSK_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_FROSTBITE = ITEMS_REGISTER.register(
-            "skull_candle_frostbite",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_FROSTBITE.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_FROSTBITE_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_DROWNED = ITEMS_REGISTER.register(
-            "skull_candle_drowned",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_DROWNED.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_DROWNED_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_STRAY = ITEMS_REGISTER.register(
-            "skull_candle_stray",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_STRAY.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_STRAY_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_BOGGED = ITEMS_REGISTER.register(
-            "skull_candle_bogged",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_BOGGED.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_BOGGED_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_PARCHED = ITEMS_REGISTER.register(
-            "skull_candle_parched",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_PARCHED.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_PARCHED_RK))));
-
-    public static final DeferredHolder<Item, Item> SKULL_CANDLE_PIGLIN = ITEMS_REGISTER.register(
-            "skull_candle_piglin",
-            () -> new BlockItem(
-                    GSEBlocks.SKULL_CANDLE_PIGLIN.get(),
-                    new Item.Properties()
-                            .stacksTo(64)
-                            .setId(blockIdToItemId(GSEBlocks.SKULL_CANDLE_PIGLIN_RK))));
 
     // technical items for advancements
     public static final DeferredHolder<Item, Item> INFERNO = ITEMS_REGISTER.register(
