@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "Вівтар",
 
+  "item.gravestone_extended.chest_with_bats": "Скриня з кажанами",
+  "item.gravestone_extended.chest_with_skeleton": "Скриня зі скелетом",
+  "item.gravestone_extended.chest_with_ghost": "Скриня з привидами",
+
   "item.gravestone_extended.pile_of_bones": "Купка кісток",
   "item.gravestone_extended.pile_of_bones_skull": "Купка кісток з черепом",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

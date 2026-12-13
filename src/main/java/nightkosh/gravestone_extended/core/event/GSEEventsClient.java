@@ -7,6 +7,10 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
+import nightkosh.gravestone_extended.block_entity.HauntedChestBlockEntity;
+import nightkosh.gravestone_extended.renderer.block.HauntedChestRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
@@ -59,6 +63,8 @@ public class GSEEventsClient {
 
     @SubscribeEvent
     public static void entityRenderers(RegisterEvent event) {
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, GSEBlockEntities.HAUNTED_CHEST.getId(),
+                () -> (BlockEntityRendererProvider<HauntedChestBlockEntity, ChestRenderState>) HauntedChestRenderer::new);
         event.register(ClientRegistries.ENTITY_RENDERER, GSEEntities.BONE_FISH_HOOK.getId(), () -> (EntityRendererProvider<FishingHook>) BoneFishHookRenderer::new);
         event.register(ClientRegistries.ENTITY_RENDERER, GSEEntities.WITHERED_FISH_HOOK.getId(), () -> (EntityRendererProvider<FishingHook>) WitheredFishHookRenderer::new);
     }

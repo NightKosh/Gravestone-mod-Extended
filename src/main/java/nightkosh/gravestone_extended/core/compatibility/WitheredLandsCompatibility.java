@@ -33,6 +33,15 @@ public class WitheredLandsCompatibility extends ACompatibility {
     public static final Identifier FROSTBITE_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_frostbite");
     public static final Identifier DROWNED_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_drowned");
     public static final Identifier PIGLIN_CRAWLER = fromNamespaceAndPath(WITHERED_LANDS_ID, "skull_crawler_piglin");
+    // mobs - bats
+    public static final Identifier BAT_CAVE = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_cave");
+    public static final Identifier BAT_VAMPIRE = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_vampire");
+    public static final Identifier BAT_ICE = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_ice");
+    public static final Identifier BAT_FLYING_FOX = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_flying_fox");
+    public static final Identifier BAT_BLAZING = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_blazing");
+    public static final Identifier BAT_WITHERED = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_withered");
+    public static final Identifier BAT_VOLATILE = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_volatile");
+    public static final Identifier BAT_CHORUS = fromNamespaceAndPath(WITHERED_LANDS_ID, "bat_chorus");
     // mobs - dogs
     public static final Identifier SKELETON_DOG = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton_dog");
     public static final Identifier ZOMBIE_DOG = fromNamespaceAndPath(WITHERED_LANDS_ID, "zombie_dog");
@@ -42,11 +51,14 @@ public class WitheredLandsCompatibility extends ACompatibility {
     // mobs - horses
     public static final Identifier SKELETON_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "horse_skeleton");
     public static final Identifier ZOMBIE_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "horse_zombie");
+    //mobs - ghosts
+    public static final Identifier GHOST_LOST_SOUL = fromNamespaceAndPath(WITHERED_LANDS_ID, "ghost_lost_soul");
     // mobs - other
     public static final Identifier SHIELD_SKELETON = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton");
     public static final Identifier MUMMY = fromNamespaceAndPath(WITHERED_LANDS_ID, "mummy");
     public static final Identifier DROWNED_SAILOR = fromNamespaceAndPath(WITHERED_LANDS_ID, "drowned_sailor");
     public static final Identifier PHANTOM_DIVER = fromNamespaceAndPath(WITHERED_LANDS_ID, "phantom_diver");
+    public static final Identifier SKELETON = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton");
 
     // effects
     public static final Identifier BLEEDING_EFFECT = fromNamespaceAndPath(WITHERED_LANDS_ID, "bleeding");

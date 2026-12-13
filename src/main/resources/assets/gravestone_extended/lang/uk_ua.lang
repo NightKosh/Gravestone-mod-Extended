@@ -21,13 +21,6 @@ block.trap.night.name=Камінь темряви
 block.trap.thunder.name=Грозовий камінь
 block.trap.curse=Темрява наближається!
 
-## Chests
-block.haunted_chest.bats_chest.name=Скриня з кажанами
-block.haunted_chest.skeleton_chest.name=Скриня зі скелетом
-block.haunted_chest.raven_chest.name=Скриня з воронами
-block.haunted_chest.ghost_chest.name=Скриня з привидами
-
-
 # Items
 ## Hoe
 item.gravestone.bone_hoe.name=Кістяна мотика

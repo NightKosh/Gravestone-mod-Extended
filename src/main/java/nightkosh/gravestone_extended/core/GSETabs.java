@@ -68,6 +68,11 @@ public class GSETabs {
                         output.accept(GSEItems.SKULL_CANDLE_DROWNED.get());
                         output.accept(GSEItems.SKULL_CANDLE_PIGLIN.get());
 
+                        // haunted chests
+                        output.accept(GSEBlocks.CHEST_WITH_BATS.get());
+                        output.accept(GSEBlocks.CHEST_WITH_SKELETON.get());
+                        output.accept(GSEBlocks.CHEST_WITH_GHOST.get());
+
                         // spawners
                         output.accept(GSEBlocks.SPAWNER_SKELETON.get());
                         output.accept(GSEBlocks.SPAWNER_STRAY.get());

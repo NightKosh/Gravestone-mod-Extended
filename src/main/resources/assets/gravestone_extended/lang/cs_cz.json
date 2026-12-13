@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "Oltář",
 
+  "item.gravestone_extended.chest_with_bats": "Bedna s netopýry",
+  "item.gravestone_extended.chest_with_skeleton": "Bedna s kostlivcem",
+  "item.gravestone_extended.chest_with_ghost": "Bedna s duchem",
+
   "item.gravestone_extended.pile_of_bones": "Hromada kostí",
   "item.gravestone_extended.pile_of_bones_skull": "Hromada kostí s lebkou",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

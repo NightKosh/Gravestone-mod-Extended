@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "Altar",
 
+  "item.gravestone_extended.chest_with_bats": "Cofre con Murciélagos",
+  "item.gravestone_extended.chest_with_skeleton": "Cofre con Esqueletos",
+  "item.gravestone_extended.chest_with_ghost": "Cofre con Fantasmas",
+
   "item.gravestone_extended.pile_of_bones": "Montón de huesos",
   "item.gravestone_extended.pile_of_bones_skull": "Montón de huesos con cráneo",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

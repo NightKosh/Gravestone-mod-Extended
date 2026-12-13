@@ -27,12 +27,6 @@ block.trap.night.name=Камень тьмы
 block.trap.thunder.name=Грозовой камень
 block.trap.curse=Тьма приближается!
 
-## Chests
-block.haunted_chest.bats_chest.name=Сундук с летучими мышами
-block.haunted_chest.skeleton_chest.name=Сундук со скелетом
-block.haunted_chest.raven_chest.name=Сундук с воронами
-block.haunted_chest.ghost_chest.name=Сундук с привидениями
-
 # Items
 ## Shovel
 item.gravestone.bone_shovel.name=Костяная лопата

@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "Altar",
 
+  "item.gravestone_extended.chest_with_bats": "Baú com Morcegos",
+  "item.gravestone_extended.chest_with_skeleton": "Baú com Esqueleto",
+  "item.gravestone_extended.chest_with_ghost": "Baú com Fantasma",
+
   "item.gravestone_extended.pile_of_bones": "Pilha de Ossos",
   "item.gravestone_extended.pile_of_bones_skull": "Pilha de Ossos com Crânio",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

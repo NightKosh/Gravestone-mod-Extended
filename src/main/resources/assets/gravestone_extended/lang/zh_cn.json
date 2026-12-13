@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "祭坛",
 
+  "item.gravestone_extended.chest_with_bats": "带着蝙蝠的箱子",
+  "item.gravestone_extended.chest_with_skeleton": "带着骷髅的箱子",
+  "item.gravestone_extended.chest_with_ghost": "带着鬼魂的箱子",
+
   "item.gravestone_extended.pile_of_bones": "骨堆",
   "item.gravestone_extended.pile_of_bones_skull": "颅骨骨堆",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

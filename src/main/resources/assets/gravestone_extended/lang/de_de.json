@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "Altar",
 
+  "item.gravestone_extended.chest_with_bats": "Fledermauskiste",
+  "item.gravestone_extended.chest_with_skeleton": "Skelettkiste",
+  "item.gravestone_extended.chest_with_ghost": "Geisterkiste",
+
   "item.gravestone_extended.pile_of_bones": "Knochenhaufen",
   "item.gravestone_extended.pile_of_bones_skull": "Knochenhaufen mit Totenkopf",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

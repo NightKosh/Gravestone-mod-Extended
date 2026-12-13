@@ -77,6 +77,10 @@
 
   "item.gravestone_extended.altar": "Altar",
 
+  "item.gravestone_extended.chest_with_bats": "Chest with Bats",
+  "item.gravestone_extended.chest_with_skeleton": "Chest with Skeleton",
+  "item.gravestone_extended.chest_with_ghost": "Chest with Ghosts",
+
   "item.gravestone_extended.pile_of_bones": "Pile of Bones",
   "item.gravestone_extended.pile_of_bones_skull": "Pile of Bones with Skull",
   "item.gravestone_extended.pile_of_bones_skull_skeleton_crawler": "Pile of Bones with Skeleton Skull Crawler",

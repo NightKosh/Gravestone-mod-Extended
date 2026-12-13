@@ -36,6 +36,9 @@ public class GSEConfigs {
     public static ModConfigSpec.ConfigValue<Integer> GRAVE_MAX_SPAWN_DELAY;
     public static ModConfigSpec.ConfigValue<Boolean> SPAWN_MOB_AT_GRAVE_DESTRUCTION;
 
+    // haunted chests
+    public static ModConfigSpec.BooleanValue REPLACE_HAUNTED_CHEST;
+
     // village
     public static ModConfigSpec.ConfigValue<Boolean> GENERATE_UNDERTAKER_HOUSE;
 
@@ -84,6 +87,10 @@ public class GSEConfigs {
         SPAWN_MOBS_BY_GRAVES = BUILDER.define("GRAVES_SPAWN_MOBS", true);
         GRAVE_MAX_SPAWN_DELAY = BUILDER.defineInRange("GRAVE_MAX_SPAWN_DELAY", GraveStoneSpawn.MAX_DELAY, 600, 10000);
         SPAWN_MOB_AT_GRAVE_DESTRUCTION = BUILDER.define("SPAWN_MOB_AT_GRAVE_DESTRUCTION", true);
+
+        // haunted chests
+        REPLACE_HAUNTED_CHEST = BUILDER.comment("Replace a haunted chest with an ordinary chest after activation")
+                .define("REPLACE_HAUNTED_CHEST", true);
 
         // village
         GENERATE_UNDERTAKER_HOUSE = BUILDER.define("GENERATE_UNDERTAKER_HOUSE", true);
@@ -167,8 +174,6 @@ public class GSEConfigs {
     public static boolean enableNightStone;
     public static boolean enableThunderStone;
     public static boolean showNightStoneMessage;
-    // haunted chest
-    public static boolean replaceHauntedChest;
     //
 //    private static void otherConfigs() {
 //        // trap blocks
@@ -176,8 +181,6 @@ public class GSEConfigs {
 //        enableThunderStone = config.get(Configuration.CATEGORY_GENERAL, "EnableThunderStone", true).getBoolean();
 //        showNightStoneMessage = config.get(Configuration.CATEGORY_GENERAL, "ShowNightStoneMessage", true).getBoolean();
 //
-//        // haunted chest
-//        replaceHauntedChest = config.get(Configuration.CATEGORY_GENERAL, "ReplaceHauntedChest", false).getBoolean();
 //    }
 //
     // recipes

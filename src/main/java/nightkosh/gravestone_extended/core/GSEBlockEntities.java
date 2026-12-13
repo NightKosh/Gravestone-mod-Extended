@@ -6,6 +6,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.block_entity.AltarBlockEntity;
+import nightkosh.gravestone_extended.block_entity.HauntedChestBlockEntity;
 import nightkosh.gravestone_extended.block_entity.spawner.*;
 
 /**
@@ -95,6 +96,16 @@ public class GSEBlockEntities {
                     () -> new BlockEntityType<>(
                             SpiderSpawnerBlockEntity::new,
                             GSEBlocks.SPAWNER_SPIDER.get()));
+
+    // haunted chests
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HauntedChestBlockEntity>> HAUNTED_CHEST =
+            BLOCK_ENTITIES_REGISTER.register(
+                    "haunted_chest",
+                    () -> new BlockEntityType<>(
+                            HauntedChestBlockEntity::new,
+                            GSEBlocks.CHEST_WITH_BATS.get(),
+                            GSEBlocks.CHEST_WITH_SKELETON.get(),
+                            GSEBlocks.CHEST_WITH_GHOST.get()));
 
     // altar
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AltarBlockEntity>> ALTAR =

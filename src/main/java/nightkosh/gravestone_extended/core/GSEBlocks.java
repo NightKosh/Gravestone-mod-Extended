@@ -14,6 +14,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.block.*;
+import nightkosh.gravestone_extended.block.haunted_chest.*;
 import nightkosh.gravestone_extended.block.bone_block.*;
 import nightkosh.gravestone_extended.block.fluid.BlightwaterBlock;
 import nightkosh.gravestone_extended.block.pile_of_bones.*;
@@ -94,6 +95,35 @@ public class GSEBlocks {
             fromNamespaceAndPath(ModInfo.ID, "skull_candle_stray"));
     public static final DeferredHolder<Block, Block> SKULL_CANDLE_STRAY = registerBlock("skull_candle_stray",
             () -> new SkullCandle(SKULL_CANDLE_STRAY_RK));
+
+    // haunted chests
+    public static final ResourceKey CHEST_WITH_BATS_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "chest_with_bats"));
+    public static final DeferredHolder<Block, ABlockHauntedChest> CHEST_WITH_BATS =
+            registerBlock("chest_with_bats", CHEST_WITH_BATS_RK, HauntedChestBats::new);
+
+    public static final ResourceKey CHEST_WITH_SKELETON_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "chest_with_skeleton"));
+    public static final DeferredHolder<Block, ABlockHauntedChest> CHEST_WITH_SKELETON =
+            registerBlock("chest_with_skeleton", CHEST_WITH_SKELETON_RK, HauntedChestSkeleton::new);
+
+    public static final ResourceKey CHEST_WITH_GHOST_RK = ResourceKey.create(
+            Registries.BLOCK,
+            fromNamespaceAndPath(ModInfo.ID, "chest_with_ghost"));
+    public static final DeferredHolder<Block, ABlockHauntedChest> CHEST_WITH_GHOST =
+            registerBlock("chest_with_ghost", CHEST_WITH_GHOST_RK, HauntedChestGhost::new);
+
+    private static DeferredHolder<Block, ABlockHauntedChest> registerHauntedChest(
+            String type, ResourceKey rk, Supplier<ABlockHauntedChest> factory) {
+        var block = BLOCKS_REGISTER.register(type, factory);
+        GSEItems.ITEMS_REGISTER.register(type, () -> new BlockItem(block.get(),
+                new Item.Properties()
+                        .stacksTo(64)
+                        .setId(GSEItems.blockIdToItemId(rk))));
+        return block;
+    }
 
     // spawners
     public static final ResourceKey SPAWNER_SKELETON_RK = ResourceKey.create(
@@ -702,6 +732,16 @@ public class GSEBlocks {
         return BLOCKS_REGISTER.register(name, block);
     }
 
+    private static <T extends Block> DeferredHolder<Block, T> registerBlock(
+            String name, ResourceKey resourceKey, Supplier<T> factory) {
+        var block = BLOCKS_REGISTER.register(name, factory);
+        GSEItems.ITEMS_REGISTER.register(name, () -> new BlockItem(block.get(),
+                new Item.Properties()
+                        .stacksTo(64)
+                        .setId(GSEItems.blockIdToItemId(resourceKey))));
+        return block;
+    }
+
 //    public static final BlockMemorial MEMORIAL = new BlockMemorial();
 //    public static final ItemBlock MEMORIAL_IB = new IBMemorial(MEMORIAL);
 //
@@ -710,9 +750,6 @@ public class GSEBlocks {
 //
 //    public static final BlockTrap TRAP = new BlockTrap();
 //    public static final ItemBlock TRAP_IB = new IBTrap(TRAP);
-//
-//    public static final BlockHauntedChest HAUNTED_CHEST = new BlockHauntedChest();
-//    public static final ItemBlock HAUNTED_CHEST_IB = new IBHauntedChest(HAUNTED_CHEST);
 //
 //    public static final BlockInvisibleWall INVISIBLE_WALL = new BlockInvisibleWall();
 //

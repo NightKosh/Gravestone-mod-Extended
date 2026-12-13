@@ -27,12 +27,6 @@ block.trap.night.name=Piedra nocturna
 block.trap.thunder.name=Piedra del trueno
 block.trap.curse=¡La oscuridad se aproxima!
 
-## Chests
-block.haunted_chest.bats_chest.name=Cofre con Murciélagos
-block.haunted_chest.skeleton_chest.name=Cofre con Esqueletos
-block.haunted_chest.raven_chest.name=Cofre con Cuervos
-block.haunted_chest.ghost_chest.name=Cofre con Fantasmas
-
 # Items
 item.gravestone.cemetery_key.player=Llave del cementerio
 item.gravestone.cemetery_key.server=Llave del cementerio del servidor

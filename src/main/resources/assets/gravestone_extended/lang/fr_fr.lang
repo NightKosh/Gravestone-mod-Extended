@@ -18,12 +18,6 @@ block.trap.night.name=Pierre nocturne
 block.trap.thunder.name=Pierre de tonnerre
 block.trap.curse=Les ténèbres approchent !
 
-## Chests
-block.haunted_chest.bats_chest.name=Coffre à chauve-souris
-block.haunted_chest.skeleton_chest.name=Coffre à squelette
-block.haunted_chest.raven_chest.name=Coffre à corbeau
-block.haunted_chest.ghost_chest.name=Coffre à fantômes
-
 
 
 ## Corpses

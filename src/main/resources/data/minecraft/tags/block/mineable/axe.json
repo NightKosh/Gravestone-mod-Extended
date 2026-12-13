@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "gravestone_extended:chest_with_bats",
+    "gravestone_extended:chest_with_skeleton",
+    "gravestone_extended:chest_with_ghost"
+  ]
+}

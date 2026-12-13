@@ -25,12 +25,6 @@ block.trap.night.name=Noční kámen
 block.trap.thunder.name=Bleskový kámen
 block.trap.curse=Temnota přichází!
 
-## Chests
-block.haunted_chest.bats_chest.name=Bedna s netopýry
-block.haunted_chest.skeleton_chest.name=Bedna s kostlivcem
-block.haunted_chest.raven_chest.name=Bedna s havrany
-block.haunted_chest.ghost_chest.name=Bedna s duchem
-
 ## Corpses
 item.corpse.entity_name=Jméno
 
