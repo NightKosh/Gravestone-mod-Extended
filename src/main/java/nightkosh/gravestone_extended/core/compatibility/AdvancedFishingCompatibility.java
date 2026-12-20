@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootParams;
 import nightkosh.advanced_fishing.api.AdvancedFishingAPI;
 import nightkosh.advanced_fishing.core.CatchManager;
-import nightkosh.advanced_fishing.core.LootTables;
+import nightkosh.advanced_fishing.core.AFTLootTables;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSEParticles;
@@ -76,22 +76,22 @@ public class AdvancedFishingCompatibility extends ACompatibility {
             if (GSEConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Going to catch junk");
             }
-            return CatchManager.getCatch(lootBuilder, level, LootTables.FISHING_JUNK);
+            return CatchManager.getCatch(lootBuilder, level, AFTLootTables.FISHING_JUNK);
         } else if (chance < 95) {
             if (GSEConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("Fishing in " + CatchManager.getBiomeRes(biomeHolder));
             }
 
-            var list = CatchManager.getCatch(lootBuilder, level, LootTables.FISHING_DEAD);
+            var list = CatchManager.getCatch(lootBuilder, level, AFTLootTables.FISHING_DEAD);
             if (list.isEmpty()) {
                 if (GSEConfigs.DEBUG_MODE.get()) {
                     LOGGER.info("No specific catch! Trying to get default catch.");
                 }
-                list = CatchManager.getCatch(lootBuilder, level, LootTables.FISHING_JUNK);
+                list = CatchManager.getCatch(lootBuilder, level, AFTLootTables.FISHING_JUNK);
             }
             return list;
         } else {
-            return CatchManager.getCatch(lootBuilder, level, LootTables.FISHING_DEAD_TREASURE);
+            return CatchManager.getCatch(lootBuilder, level, AFTLootTables.FISHING_DEAD_TREASURE);
         }
     }
 
