@@ -41,6 +41,7 @@ public class GSEConfigs {
 
     // village
     public static ModConfigSpec.ConfigValue<Boolean> GENERATE_UNDERTAKER_HOUSE;
+    public static ModConfigSpec.ConfigValue<Boolean> GENERATE_VILLAGE_CEMETERIES;
 
     // fluid
     public static ModConfigSpec.ConfigValue<Boolean> BLIGHTWATER_CONVERT_BLOCKS;
@@ -94,6 +95,7 @@ public class GSEConfigs {
 
         // village
         GENERATE_UNDERTAKER_HOUSE = BUILDER.define("GENERATE_UNDERTAKER_HOUSE", true);
+        GENERATE_VILLAGE_CEMETERIES = BUILDER.define("GENERATE_VILLAGE_CEMETERIES", true);
 
         // fluid
         BLIGHTWATER_CONVERT_BLOCKS = BUILDER.define("BLIGHTWATER_CONVERT_BLOCKS", true);
@@ -133,7 +135,6 @@ public class GSEConfigs {
     public static double memorialsGenerationChance;
     public static boolean generateMemorials;
     // village
-    public static boolean generateCemeteries;
     public static boolean generateVillageMemorials;
 //
 //    private static void structures() {
@@ -166,7 +167,6 @@ public class GSEConfigs {
 //
 //        generateMemorials = config.get(CATEGORY_STRUCTURES_OTHER, "GenerateMemorials", true).getBoolean();
 //        // village
-//        generateCemeteries = config.get(CATEGORY_STRUCTURES_VILLAGE, "GenerateCemeteries", false).getBoolean();
 //        generateVillageMemorials = config.get(CATEGORY_STRUCTURES_VILLAGE, "GenerateVillageMemorials", true).getBoolean();
 //    }
 

@@ -33,6 +33,12 @@ import nightkosh.gravestone.block.FlowerType;
 import java.util.List;
 import java.util.function.Consumer;
 
+/**
+ * Gravestone mod - Extended
+ *
+ * @author NightKosh
+ * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
+ */
 /** Loaded only by the GameTest run with the test source set attached. */
 @Mod("gravestone_loot_tests")
 public class GraveLootIntegrationTest {
@@ -43,6 +49,7 @@ public class GraveLootIntegrationTest {
         functions.register("names", () -> GraveNamesIntegrationTest::check);
         functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
         functions.register("brewing", () -> BrewingIntegrationTest::check);
+        functions.register("cemetery", () -> VillageCemeteryTest::check);
         functions.register(bus);
     }
 

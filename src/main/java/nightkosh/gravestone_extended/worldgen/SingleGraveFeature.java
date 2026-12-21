@@ -1,15 +1,12 @@
 package nightkosh.gravestone_extended.worldgen;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.BiomeTags;
@@ -20,31 +17,16 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.phys.Vec3;
-import nightkosh.gravestone.api.grave.EnumGraveMaterial;
-import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block.BlockGraveStone;
-import nightkosh.gravestone.block.FlowerType;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone.core.GSBlocks;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.ModGravestoneExtended;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.ModInfo;
-import nightkosh.gravestone_extended.helper.GraveGenerationHelper;
-import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
-import nightkosh.gravestone_extended.loot.LootContextGrave;
-import nightkosh.gravestone_extended.core.GSEGraveLoot;
-import nightkosh.gravestone_extended.core.GSLootTables;
-
-import java.util.Arrays;
 
 /**
  * Gravestone mod - Extended
@@ -66,14 +48,6 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
     public SingleGraveFeature(boolean natural) {
         this(natural, GraveVariant.NORMAL);
     }
-
-    private static final EnumGraveType[] HUMAN_TYPES = {EnumGraveType.GRAVE_STONE,
-            EnumGraveType.GRAVE_PLATE, EnumGraveType.CROSS, EnumGraveType.OBELISK, EnumGraveType.CELTIC_CROSS};
-    // One in four eligible graves receives a flower, as in the old generation code.
-    private static final int FLOWER_CHANCE_DENOMINATOR = 4;
-    private static final FlowerType[] FLOWERS = Arrays.stream(FlowerType.values())
-            .filter(flower -> flower != FlowerType.NONE)
-            .toArray(FlowerType[]::new);
 
     @Override
     public MapCodec<SingleGraveFeature> codec() {
@@ -138,51 +112,22 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
         var entityPool = selectedVariant == GraveVariant.OPENED ?
                 EnumGraveTypeByEntity.HUMAN_GRAVES :
                 EnumGraveTypeByEntity.ALL_GRAVES;
-        var graveTypeByEntity = GraveGenerationHelper.resolveGraveType(entityPool, random);
-        var profile = GraveInventoryHelper.getRandomContentType(graveTypeByEntity, random);
-        var material = GraveInventoryHelper.getContentMaterial(graveTypeByEntity, profile, random);
-        if (material == EnumGraveMaterial.STONE && level.getBiome(pos).is(Biomes.DESERT)) {
-            material = EnumGraveMaterial.SANDSTONE;
-        }
-        var corpseType = GraveInventoryHelper.getRandomCorpseContentType(graveTypeByEntity, material, random);
-        var graveContext = new LootContextGrave(graveTypeByEntity, profile, material, corpseType);
-        var type = getGraveType(graveTypeByEntity, random);
-        var state = GSBlocks.getGraveBlock(type, material)
-                .defaultBlockState()
-                .setValue(BlockGraveStone.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random));
+        var generated = GeneratedGrave.create(level, random, pos, entityPool,
+                java.util.Optional.empty(), level.getBlockState(pos.below()));
+        var state = generated.state();
         var facing = state.getValue(BlockGraveStone.FACING);
         boolean opened = selectedVariant == GraveVariant.OPENED;
         if (state.canSurvive(level, pos) &&
                 (!opened || OpenedGravePlacement.canPlace(level, pos, facing, GRAVE_GROUND))) {
-            // Roll once using the worldgen random source. Graves persists the resulting inventory.
-            var key = ResourceKey.create(Registries.LOOT_TABLE, GSLootTables.GRAVE);
-            var params = new LootParams.Builder(level.getLevel())
-                    .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                    .withParameter(LootContextGrave.KEY, graveContext)
-                    .create(GSEGraveLoot.GRAVE.get());
-            var items = level.getLevel()
-                    .getServer()
-                    .reloadableRegistries()
-                    .getLootTable(key)
-                    .getRandomItems(params, random);
-            var name = GraveNames.getRandomName(level.getLevel().getServer(), graveTypeByEntity, random);
-            var message = GraveDeathMessage.create(level.registryAccess(), random, name);
-            state = state.setValue(BlockGraveStone.FLOWER, getRandomFlower(level.getBlockState(pos.below()), random));
             if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
                     if (opened && !OpenedGravePlacement.place(level, pos, facing)) {
                         level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
                         return false;
                     }
-                    grave.setOwner("");
-                    grave.setDeathMessageJson(
-                            ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, message)
-                                    .getOrThrow()
-                                    .toString());
-                    grave.setAge(0);
-                    // setItems applies death-drop penalties and uses an unseeded shuffle; worldgen loot must bypass it.
-                    grave.getInventory().setAdditionalItems(items);
-                    level.getChunk(pos).markUnsaved();
+                    generated.fill(grave);
+                    level.getChunk(pos)
+                            .markUnsaved();
                     if (level instanceof ServerLevel server) {
                         grave.setChanged();
                         server.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
@@ -197,26 +142,6 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
         return false;
     }
 
-    private FlowerType getRandomFlower(BlockState ground, RandomSource random) {
-        // Match Graves' flower ground rule using WorldGenLevel data, without requiring an existing block entity.
-        boolean suitableGround = ground.is(BlockTags.DIRT) || ground.getBlock() instanceof FarmlandBlock;
-        if (suitableGround && FLOWERS.length > 0 && random.nextInt(FLOWER_CHANCE_DENOMINATOR) == 0) {
-            return FLOWERS[random.nextInt(FLOWERS.length)];
-        } else {
-            return FlowerType.NONE;
-        }
-    }
-
-    private EnumGraveType getGraveType(EnumGraveTypeByEntity type, RandomSource random) {
-        return switch (type) {
-            case PLAYER_GRAVES -> HUMAN_TYPES[random.nextInt(HUMAN_TYPES.length)];
-            case VILLAGERS_GRAVES -> EnumGraveType.VILLAGER_GRAVE_STONE;
-            case DOGS_GRAVES -> EnumGraveType.DOG_GRAVE_STONE;
-            case CATS_GRAVES -> EnumGraveType.CAT_GRAVE_STONE;
-            case HORSE_GRAVES -> EnumGraveType.HORSE_GRAVE_STONE;
-            default -> EnumGraveType.GRAVE_STONE;
-        };
-    }
 // Old code
 //    protected static boolean noAnyInRange(int x, int z) {
 //        for (ChunkPos position : structuresList) {

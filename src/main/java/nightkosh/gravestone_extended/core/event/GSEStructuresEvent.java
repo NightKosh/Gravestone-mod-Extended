@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
+
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,6 +14,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.worldgen.CemeteryProcessor;
+import nightkosh.gravestone_extended.worldgen.GraveStructureProcessor;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+import java.util.List;
+import nightkosh.gravestone_extended.worldgen.VillageType;
 
 import java.util.ArrayList;
 
@@ -31,65 +38,62 @@ public class GSEStructuresEvent {
     private static final ResourceKey<StructureProcessorList> EMPTY_PROCESSOR_LIST_KEY =
             ResourceKey.create(Registries.PROCESSOR_LIST, withDefaultNamespace("empty"));
 
-    private static void addBuildingToPool(
-            Registry<StructureTemplatePool> templatePoolRegistry,
-            Registry<StructureProcessorList> processorListRegistry,
-            Identifier poolRL,
-            String nbtPieceRL,
-            int weight) {
-        var poolHolder = templatePoolRegistry.get(poolRL);
-        if (poolHolder.isPresent()) {
-            var pool = poolHolder.get().value();
-            var emptyProcessorList = processorListRegistry.get(EMPTY_PROCESSOR_LIST_KEY.identifier());
-            if (emptyProcessorList.isPresent()) {
-                var piece = SinglePoolElement.legacy(nbtPieceRL, emptyProcessorList.get())
-                        .apply(StructureTemplatePool.Projection.RIGID);
-
-                for (int i = 0; i < weight; i++) {
-                    pool.templates.add(piece);
-                }
-
-                var listOfPieceEntries = new ArrayList<>(pool.rawTemplates);
-                listOfPieceEntries.add(new Pair<>(piece, weight));
-                pool.rawTemplates = listOfPieceEntries;
-            }
-        }
-    }
+    private static final int CEMETERY_WEIGHT = 1;
+    private static final int UNDERTAKER_WEIGHT = 1;
 
     @SubscribeEvent
     public static void addNewVillageBuilding(final ServerAboutToStartEvent event) {
+        var registries = event.getServer().registryAccess();
+        var pools = registries.lookupOrThrow(Registries.TEMPLATE_POOL);
+        if (GSEConfigs.GENERATE_VILLAGE_CEMETERIES.get()) {
+            if (GSEConfigs.DEBUG_MODE.get()) {
+                LOGGER.info("ServerAboutToStartEvent event triggered. Going to add cemetery");
+            }
+            var graves = GraveStructureProcessor.INSTANCE;
+            var normal = Holder.direct(new StructureProcessorList(List.of(graves)));
+            for (var village : VillageType.values()) {
+                var abandoned = Holder.direct(new StructureProcessorList(List.of(
+                        new CemeteryProcessor(village == VillageType.DESERT), graves)));
+                var template = village.cemetery()
+                        .toString();
+                var cemetery = SinglePoolElement.single(template, normal)
+                        .apply(StructureTemplatePool.Projection.RIGID);
+                var zombieCemetery = SinglePoolElement.single(template, abandoned)
+                        .apply(StructureTemplatePool.Projection.RIGID);
+                addBuildingToPool(pools, village.houses(), cemetery, CEMETERY_WEIGHT);
+                addBuildingToPool(pools, village.zombieHouses(), zombieCemetery, CEMETERY_WEIGHT);
+            }
+        }
         if (GSEConfigs.GENERATE_UNDERTAKER_HOUSE.get()) {
             if (GSEConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("ServerAboutToStartEvent event triggered. Going to add undertaker house");
             }
-            var templatePoolRegistry = event.getServer()
-                    .registryAccess()
-                    .lookupOrThrow(Registries.TEMPLATE_POOL);
-
-            var processorListRegistry = event.getServer()
-                    .registryAccess()
-                    .lookupOrThrow(Registries.PROCESSOR_LIST);
-
-            addBuildingToPool(templatePoolRegistry, processorListRegistry,
-                    withDefaultNamespace("village/plains/houses"),
-                    ModInfo.ID + ":village/plains/houses/undertaker", 1);
-
-            addBuildingToPool(templatePoolRegistry, processorListRegistry,
-                    withDefaultNamespace("village/savanna/houses"),
-                    ModInfo.ID + ":village/savanna/houses/undertaker", 1);
-
-            addBuildingToPool(templatePoolRegistry, processorListRegistry,
-                    withDefaultNamespace("village/desert/houses"),
-                    ModInfo.ID + ":village/desert/houses/undertaker", 1);
-
-            addBuildingToPool(templatePoolRegistry, processorListRegistry,
-                    withDefaultNamespace("village/taiga/houses"),
-                    ModInfo.ID + ":village/taiga/houses/undertaker", 1);
-
-            addBuildingToPool(templatePoolRegistry, processorListRegistry,
-                    withDefaultNamespace("village/snowy/houses"),
-                    ModInfo.ID + ":village/snowy/houses/undertaker", 1);
+            var empty = registries.lookupOrThrow(Registries.PROCESSOR_LIST)
+                    .get(EMPTY_PROCESSOR_LIST_KEY);
+            if (empty.isPresent()) {
+                for (var village : VillageType.values()) {
+                    var template = village.undertaker()
+                            .toString();
+                    var house = SinglePoolElement.legacy(template, empty.get())
+                            .apply(StructureTemplatePool.Projection.RIGID);
+                    addBuildingToPool(pools, village.houses(), house, UNDERTAKER_WEIGHT);
+                }
+            }
         }
+    }
+
+    private static void addBuildingToPool(
+            Registry<StructureTemplatePool> pools, Identifier id, StructurePoolElement piece, int weight) {
+        pools.get(id).ifPresent(holder -> {
+            var pool = holder.value();
+            var entries = new ArrayList<>(pool.rawTemplates);
+            entries.add(Pair.of(piece, weight));
+            pool.rawTemplates = entries;
+            // Jigsaw shuffles the expanded list, just like StructureTemplatePool's constructor.
+            for (int i = 0; i < weight; i++) {
+                pool.templates.add(piece);
+            }
+        });
     }
 
 }

@@ -139,3 +139,29 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
         /place feature gravestone_extended:opened_grave_manual ~ ~ ~
     ```
+
+### Village structures generation:
+1. Cemetery
+    ```
+        /place jigsaw gravestone_extended:cemetery/plains minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:cemetery/plains/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:cemetery/desert minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:cemetery/desert/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:cemetery/savanna minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:cemetery/savanna/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:cemetery/taiga minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:cemetery/taiga/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:cemetery/snowy minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:cemetery/snowy/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+2. Undertaker house
+    ```
+    ```
