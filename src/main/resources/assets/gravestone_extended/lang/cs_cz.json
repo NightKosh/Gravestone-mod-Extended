@@ -1,5 +1,17 @@
 {
-  "itemGroup.gravestone_extended": "Gravestone mod - Extended",
+  "tab.gravestone_extended.memorials": "Památníky",
+  "tab.gravestone_extended.skulls": "Enchanted Skulls",
+  "tab.gravestone_extended.items": "Gravestone mod - Extended",
+
+  "block.gravestone_extended.memorial_cross": "Křížový památník",
+  "block.gravestone_extended.memorial_obelisk": "Memorial Obelisk",
+  "block.gravestone_extended.memorial_celtic_cross": "Keltský kříž",
+  "block.gravestone_extended.memorial_steve": "Socha Steva",
+  "block.gravestone_extended.memorial_villager": "Socha vesničana",
+  "block.gravestone_extended.memorial_angel": "Socha anděla",
+  "block.gravestone_extended.memorial_creeper": "Socha Syčáka",
+  "block.gravestone_extended.memorial_cat": "Socha kočky",
+  "block.gravestone_extended.memorial_dog": "Socha psa",
 
   "item.gravestone_extended.skull_candle_skeleton": "Lebka se svíčkou",
   "item.gravestone_extended.skull_candle_zombie": "Zombie Skull Candle",

@@ -1,20 +1,4 @@
-# Tabs
-itemGroup.tabGSMemorials=Památníky
-itemGroup.tabGSOther=Předměty módu Gravestone
-
-
 # Blocks
-## Memorials
-block.memorial.cross.name=Křížový památník
-block.memorial.obelisk.name=Obelisk
-block.memorial.steve_statue.name=Socha Steva
-block.memorial.villager_statue.name=Socha vesničana
-block.memorial.angel_statue.name=Socha anděla
-block.memorial.dog_statue.name=Socha psa
-block.memorial.cat_statue.name=Socha kočky
-block.memorial.creeper_statue.name=Socha Syčáka
-block.memorial.celtic_cross.name=Keltský kříž
-
 ## Executions
 block.execution.gibbet.name=Šibenice
 block.execution.stocks.name=Pranýř

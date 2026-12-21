@@ -1,15 +1,4 @@
 # Blocks
-## Memorials
-block.memorial.cross.name=十字纪念碑
-block.memorial.obelisk.name=方尖碑
-block.memorial.steve_statue.name=玩家纪念碑
-block.memorial.villager_statue.name=村民纪念碑
-block.memorial.angel_statue.name=天使纪念碑
-block.memorial.dog_statue.name=狗纪念碑
-block.memorial.cat_statue.name=猫纪念碑
-block.memorial.creeper_statue.name=爬行者纪念碑
-block.memorial.celtic_cross.name=凯尔特十字架
-
 ## Executions
 block.execution.gibbet.name=绞刑架
 block.execution.stocks.name=足枷

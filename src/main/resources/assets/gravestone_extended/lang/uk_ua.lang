@@ -1,15 +1,4 @@
 # Blocks
-## Memorials
-block.memorial.cross.name=Меморіальний хрест
-block.memorial.obelisk.name=Обеліск
-block.memorial.steve_statue.name=Статуя Стіва
-block.memorial.villager_statue.name=Cтатуя жителя
-block.memorial.angel_statue.name=Cтатуя ангела
-block.memorial.dog_statue.name=Статуя собаки
-block.memorial.cat_statue.name=Cтатуя кішки
-block.memorial.creeper_statue.name=Cтатуя кріпера
-block.memorial.celtic_cross.name=Кельтський хрест
-
 ## Executions
 block.execution.gallows.name=Шибениця
 block.execution.gibbet.name=Шибениця

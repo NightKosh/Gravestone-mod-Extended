@@ -1,21 +1,7 @@
 # Tabs
-itemGroup.tabGSMemorials=Gedenkstätten
 itemGroup.tabGSCorpse=Leichen
-itemGroup.tabGSOther=Gravestone Mod-Gegenstände
-
 
 # Blocks
-## Memorials
-block.memorial.cross.name=Kreuz
-block.memorial.obelisk.name=Obelisk
-block.memorial.steve_statue.name=Stevestatue
-block.memorial.villager_statue.name=Dorfbewohner-Statue
-block.memorial.angel_statue.name=Engelstatue
-block.memorial.dog_statue.name=Hundestatue
-block.memorial.cat_statue.name=Katzenstatue
-block.memorial.creeper_statue.name=Creeperstatue
-block.memorial.celtic_cross.name=Keltenkreuz
-
 ## Executions
 block.execution.gallows.name=Galgen
 block.execution.gibbet.name=Käfig

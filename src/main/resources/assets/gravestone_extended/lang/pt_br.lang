@@ -1,21 +1,7 @@
 # Tabs
-itemGroup.tabGSMemorials=Memoriais
 itemGroup.tabGSCorpse=Cadáveres
-itemGroup.tabGSOther=Itens do mod Gravestone
-
 
 # Blocks
-## Memorials
-block.memorial.cross.name=Cruz Memorial
-block.memorial.obelisk.name=Obelisco
-block.memorial.steve_statue.name=Estátua de Steve
-block.memorial.villager_statue.name=Estátua de Aldeão
-block.memorial.angel_statue.name=Estátua de Anjo
-block.memorial.dog_statue.name=Estátua de Cachorro
-block.memorial.cat_statue.name=Estátua de Gato
-block.memorial.creeper_statue.name=Estátua de Creeper
-block.memorial.celtic_cross.name=Cruz Celta
-
 ## Executions
 block.execution.gallows.name=Forca
 block.execution.gibbet.name=Candafalso

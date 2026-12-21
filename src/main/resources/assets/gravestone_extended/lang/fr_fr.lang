@@ -1,18 +1,6 @@
 
 
 # Blocks
-## Memorials
-block.memorial.cross.name=Croix mémoriale
-block.memorial.obelisk.name=Obélisque
-block.memorial.steve_statue.name=Statue de Steve
-block.memorial.villager_statue.name=Statue de villageois
-block.memorial.angel_statue.name=Statue d'ange
-block.memorial.dog_statue.name=Statue de chien
-block.memorial.cat_statue.name=Statue de chat
-block.memorial.creeper_statue.name=Statue de creeper
-block.memorial.celtic_cross.name=Croix celtique
-
-
 ## Traps
 block.trap.night.name=Pierre nocturne
 block.trap.thunder.name=Pierre de tonnerre

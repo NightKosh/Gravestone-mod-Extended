@@ -1,21 +1,7 @@
 # Tabs
-itemGroup.tabGSMemorials=Memorials
 itemGroup.tabGSCorpse=Corpses
-itemGroup.tabGSOther=Gravestone mod Items
-
 
 # Blocks
-## Memorials
-block.memorial.cross.name=Cross Memorial
-block.memorial.obelisk.name=Obelisk
-block.memorial.steve_statue.name=Steve Statue
-block.memorial.villager_statue.name=Villager Statue
-block.memorial.angel_statue.name=Angel Statue
-block.memorial.dog_statue.name=Dog Statue
-block.memorial.cat_statue.name=Cat Statue
-block.memorial.creeper_statue.name=Creeper Statue
-block.memorial.celtic_cross.name=Celtic Cross
-
 ## Executions
 block.execution.gallows.name=Gallows
 block.execution.gibbet.name=Gibbet

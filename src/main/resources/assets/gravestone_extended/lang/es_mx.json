@@ -1,5 +1,17 @@
 {
-  "itemGroup.gravestone_extended": "Gravestone mod - Extended",
+  "tab.gravestone_extended.memorials": "Memoriales",
+  "tab.gravestone_extended.skulls": "Enchanted Skulls",
+  "tab.gravestone_extended.items": "Gravestone mod - Extended",
+
+  "block.gravestone_extended.memorial_cross": "Cruz Memorial",
+  "block.gravestone_extended.memorial_obelisk": "Obelisco",
+  "block.gravestone_extended.memorial_celtic_cross": "Cruz céltica",
+  "block.gravestone_extended.memorial_steve": "Estatua de Steve",
+  "block.gravestone_extended.memorial_villager": "Estatua de aldeano",
+  "block.gravestone_extended.memorial_angel": "Estatua de ángel",
+  "block.gravestone_extended.memorial_creeper": "Estatua de creeper",
+  "block.gravestone_extended.memorial_cat": "Estatua de gato",
+  "block.gravestone_extended.memorial_dog": "Estatua de perro",
 
   "item.gravestone_extended.skull_candle_skeleton": "Vela en Cráneo",
   "item.gravestone_extended.skull_candle_zombie": "Vela en Cráneo de Zombi",

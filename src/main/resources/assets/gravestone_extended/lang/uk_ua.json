@@ -1,5 +1,17 @@
 {
-  "itemGroup.gravestone_extended": "Gravestone mod - Extended",
+  "tab.gravestone_extended.memorials": "Memorials",
+  "tab.gravestone_extended.skulls": "Enchanted Skulls",
+  "tab.gravestone_extended.items": "Gravestone mod - Extended",
+
+  "block.gravestone_extended.memorial_cross": "Меморіальний хрест",
+  "block.gravestone_extended.memorial_obelisk": "Обеліск",
+  "block.gravestone_extended.memorial_celtic_cross": "Кельтський хрест",
+  "block.gravestone_extended.memorial_steve": "Статуя Стіва",
+  "block.gravestone_extended.memorial_villager": "Cтатуя жителя",
+  "block.gravestone_extended.memorial_angel": "Cтатуя ангела",
+  "block.gravestone_extended.memorial_creeper": "Cтатуя кріпера",
+  "block.gravestone_extended.memorial_cat": "Cтатуя кішки",
+  "block.gravestone_extended.memorial_dog": "Статуя собаки",
 
   "item.gravestone_extended.skull_candle_skeleton": "Череп скелета зі свічкою",
   "item.gravestone_extended.skull_candle_zombie": "Череп зомбі зі свічкою",

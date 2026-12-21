@@ -1,21 +1,8 @@
 # Tabs
-itemGroup.tabGSMemorials=Мемориалы
 itemGroup.tabGSCorpse=Трупы
-itemGroup.tabGSOther=Gravestone mod: Предметы
 
 
 # Blocks
-## Memorials
-block.memorial.cross.name=Мемориальный крест
-block.memorial.obelisk.name=Обелиск
-block.memorial.steve_statue.name=Статуя Стива
-block.memorial.villager_statue.name=Статуя жителя
-block.memorial.angel_statue.name=Статуя ангела
-block.memorial.dog_statue.name=Статуя собаки
-block.memorial.cat_statue.name=Статуя кошки
-block.memorial.creeper_statue.name=Статуя крипера
-block.memorial.celtic_cross.name=Кельтский крест
-
 ## Executions
 block.execution.gallows.name=Виселица
 block.execution.gibbet.name=Виселица
