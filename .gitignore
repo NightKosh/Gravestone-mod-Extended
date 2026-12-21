@@ -14,3 +14,4 @@ libs
 *.jar
 *.war
 *.ear
+/logs/
