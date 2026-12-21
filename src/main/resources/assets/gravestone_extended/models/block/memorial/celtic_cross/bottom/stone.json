@@ -1,0 +1,6 @@
+{
+  "parent": "gravestone_extended:block/memorial/celtic_cross/bottom/base",
+  "textures": {
+    "texture": "minecraft:block/stone"
+  }
+}
