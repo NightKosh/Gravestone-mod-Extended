@@ -17,9 +17,17 @@ import nightkosh.gravestone_extended.block.*;
 import nightkosh.gravestone_extended.block.haunted_chest.*;
 import nightkosh.gravestone_extended.block.bone_block.*;
 import nightkosh.gravestone_extended.block.fluid.BlightwaterBlock;
+import nightkosh.gravestone_extended.block.memorial.Memorial;
+import nightkosh.gravestone_extended.block.memorial.MemorialPartBlock;
 import nightkosh.gravestone_extended.block.pile_of_bones.*;
 import nightkosh.gravestone_extended.block.spawner.*;
 
+import nightkosh.gravestone.api.grave.EnumGraveMaterial;
+import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block_item.MemorialBlockItem;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
@@ -466,8 +474,25 @@ public class GSEBlocks {
         return block;
     }
 
-//    public static final BlockMemorial MEMORIAL = new BlockMemorial();
-//    public static final ItemBlock MEMORIAL_IB = new IBMemorial(MEMORIAL);
+    public static final DeferredHolder<Block, MemorialPartBlock> MEMORIAL_PART =
+            registerBlock("memorial_part", () -> new MemorialPartBlock(ResourceKey.create(
+                    Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "memorial_part"))));
+    public static final List<DeferredHolder<Block, Memorial>> MEMORIALS = registerMemorials();
+
+    private static List<DeferredHolder<Block, Memorial>> registerMemorials() {
+        var memorials = new ArrayList<DeferredHolder<Block, Memorial>>();
+        for (var type : EnumMemorialType.values()) {
+            for (var material : EnumGraveMaterial.values()) {
+                var name = type.path + "_" + material.getSerializedName();
+                var id = ResourceKey.create(Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, name));
+                var block = registerBlock(name, () -> new Memorial(id, type, material));
+                GSEItems.ITEMS_REGISTER.register(name, () -> new MemorialBlockItem(block.get(), GSEItems.blockIdToItemId(id)));
+                memorials.add(block);
+            }
+        }
+        return List.copyOf(memorials);
+    }
+
 //
 //    public static final BlockExecution EXECUTION = new BlockExecution();
 //    public static final ItemBlock EXECUTION_IB = new IBExecution(EXECUTION);

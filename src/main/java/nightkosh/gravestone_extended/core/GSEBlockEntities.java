@@ -1,6 +1,8 @@
 package nightkosh.gravestone_extended.core;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.Block;
+import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -114,6 +116,12 @@ public class GSEBlockEntities {
                     () -> new BlockEntityType<>(
                             AltarBlockEntity::new,
                             GSEBlocks.ALTAR.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MemorialBlockEntity>> MEMORIAL =
+            BLOCK_ENTITIES_REGISTER.register("memorial", () -> new BlockEntityType<>(
+                    MemorialBlockEntity::new, GSEBlocks.MEMORIALS.stream()
+                            .map(DeferredHolder::get)
+                            .toArray(Block[]::new)));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES_REGISTER.register(eventBus);

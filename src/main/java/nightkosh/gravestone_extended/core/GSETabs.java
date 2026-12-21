@@ -23,6 +23,15 @@ public class GSETabs {
     public static final DeferredRegister<CreativeModeTab> GSE_TAB =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ModInfo.ID);
 
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MEMORIALS =
+            GSE_TAB.register("gravestone_extended_enchanted_memorials", () -> CreativeModeTab.builder()
+                    .icon(() -> new ItemStack(GSEBlocks.MEMORIALS.getFirst().get()))
+                    .title(Component.translatable("itemGroup." + ModInfo.ID))
+                    .displayItems((parameters, output) ->
+                            GSEBlocks.MEMORIALS.forEach(block -> output.accept(block.get())))
+                    .build()
+            );
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> GRAVESTONE_EXTENDED =
             GSE_TAB.register("gravestone_extended_items_and_blocks", () -> CreativeModeTab.builder()
                     .icon(() -> new ItemStack(GSEItems.IMP_SKULL.get()))
