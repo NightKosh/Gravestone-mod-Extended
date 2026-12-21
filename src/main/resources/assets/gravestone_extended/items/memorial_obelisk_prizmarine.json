@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/obelisk/bottom/prizmarine",
+        "transformation": {
+          "translation": [0.40625, 0.03125, 0.40625],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.1875, 0.1875, 0.1875],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/obelisk/top/prizmarine",
+        "transformation": {
+          "translation": [0.40625, 0.59375, 0.40625],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.1875, 0.1875, 0.1875],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}
