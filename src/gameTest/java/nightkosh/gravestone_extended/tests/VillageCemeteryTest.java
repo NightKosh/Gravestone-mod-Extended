@@ -61,6 +61,7 @@ public final class VillageCemeteryTest {
                         && undertaker.equals(single.getTemplateLocation());
                 if (house) {
                     housesFound++;
+                    checkUndertakerCommand(helper, village, building);
                 }
                 if (cemetery || house) {
                     long actual = shuffled.stream()
@@ -70,10 +71,7 @@ public final class VillageCemeteryTest {
                             + " expected weight " + entry.getSecond() + ", got " + actual);
                 }
             }
-            int expectedHouses = village.endsWith("/zombie") ?
-                    0 :
-                    1;
-            helper.assertTrue(housesFound == expectedHouses, village + " unexpected undertaker count");
+            helper.assertTrue(housesFound == 1, village + " unexpected undertaker count");
             var ops = level.registryAccess()
                     .createSerializationContext(NbtOps.INSTANCE);
             var saved = StructurePoolElement.CODEC.encodeStart(ops, pieces.getFirst())
@@ -182,6 +180,33 @@ public final class VillageCemeteryTest {
             }
         }
         helper.succeed();
+    }
+
+    private static void checkUndertakerCommand(GameTestHelper helper, String village, StructurePoolElement house) {
+        var level = helper.getLevel();
+        var id = Identifier.fromNamespaceAndPath("gravestone_extended", "undertaker/" + village);
+        var pool = level.registryAccess()
+                .lookupOrThrow(Registries.TEMPLATE_POOL)
+                .get(id)
+                .orElseThrow();
+        var templates = pool.value()
+                .getTemplates();
+        helper.assertTrue(templates.size() == 1, id + " expected one house");
+        var ops = level.registryAccess()
+                .createSerializationContext(NbtOps.INSTANCE);
+        var expected = StructurePoolElement.CODEC.encodeStart(ops, house)
+                .getOrThrow();
+        var piece = templates.getFirst()
+                .getFirst();
+        var actual = StructurePoolElement.CODEC.encodeStart(ops, piece)
+                .getOrThrow();
+        helper.assertTrue(expected.equals(actual), id + " differs from the village house");
+
+        // Keep the house above both cemetery test sites.
+        var entrance = helper.absolutePos(new BlockPos(0, 60, 0));
+        helper.assertTrue(JigsawPlacement.generateJigsaw(level, pool,
+                Identifier.withDefaultNamespace("building_entrance"), 1, entrance.above(), false),
+                "Could not place " + id);
     }
 
 }

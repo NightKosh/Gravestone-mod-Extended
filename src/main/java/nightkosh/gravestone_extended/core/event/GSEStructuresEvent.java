@@ -54,8 +54,7 @@ public class GSEStructuresEvent {
             for (var village : VillageType.values()) {
                 var abandoned = Holder.direct(new StructureProcessorList(List.of(
                         new CemeteryProcessor(village == VillageType.DESERT), graves)));
-                var template = village.cemetery()
-                        .toString();
+                var template = village.cemetery().toString();
                 var cemetery = SinglePoolElement.single(template, normal)
                         .apply(StructureTemplatePool.Projection.RIGID);
                 var zombieCemetery = SinglePoolElement.single(template, abandoned)
@@ -68,18 +67,23 @@ public class GSEStructuresEvent {
             if (GSEConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("ServerAboutToStartEvent event triggered. Going to add undertaker house");
             }
-            var empty = registries.lookupOrThrow(Registries.PROCESSOR_LIST)
-                    .get(EMPTY_PROCESSOR_LIST_KEY);
-            if (empty.isPresent()) {
-                for (var village : VillageType.values()) {
-                    var template = village.undertaker()
-                            .toString();
-                    var house = SinglePoolElement.legacy(template, empty.get())
-                            .apply(StructureTemplatePool.Projection.RIGID);
-                    addBuildingToPool(pools, village.houses(), house, UNDERTAKER_WEIGHT);
-                }
+            var processors = registries.lookupOrThrow(Registries.PROCESSOR_LIST);
+            for (var village : VillageType.values()) {
+                var template = village.undertaker().toString();
+                addUndertaker(pools, processors, village.houses(), template, EMPTY_PROCESSOR_LIST_KEY);
+                addUndertaker(pools, processors, village.zombieHouses(), template, village.zombieProcessors());
             }
         }
+    }
+
+    private static void addUndertaker(Registry<StructureTemplatePool> pools,
+            Registry<StructureProcessorList> processors, Identifier houses, String template,
+            ResourceKey<StructureProcessorList> key) {
+        processors.get(key).ifPresent(list -> {
+            var house = SinglePoolElement.legacy(template, list)
+                    .apply(StructureTemplatePool.Projection.RIGID);
+            addBuildingToPool(pools, houses, house, UNDERTAKER_WEIGHT);
+        });
     }
 
     private static void addBuildingToPool(

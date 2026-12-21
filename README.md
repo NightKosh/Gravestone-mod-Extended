@@ -164,4 +164,22 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
 2. Undertaker house
     ```
+        /place jigsaw gravestone_extended:undertaker/plains minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:undertaker/plains/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:undertaker/desert minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:undertaker/desert/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:undertaker/savanna minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:undertaker/savanna/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:undertaker/taiga minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:undertaker/taiga/zombie minecraft:building_entrance 1 ~ ~1 ~
+    ```
+    ```
+        /place jigsaw gravestone_extended:undertaker/snowy minecraft:building_entrance 1 ~ ~1 ~
+        /place jigsaw gravestone_extended:undertaker/snowy/zombie minecraft:building_entrance 1 ~ ~1 ~
     ```
