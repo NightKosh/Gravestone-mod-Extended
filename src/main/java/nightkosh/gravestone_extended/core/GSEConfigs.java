@@ -42,6 +42,7 @@ public class GSEConfigs {
     // village
     public static ModConfigSpec.ConfigValue<Boolean> GENERATE_UNDERTAKER_HOUSE;
     public static ModConfigSpec.ConfigValue<Boolean> GENERATE_VILLAGE_CEMETERIES;
+    public static ModConfigSpec.ConfigValue<Boolean> GENERATE_VILLAGE_MEMORIALS;
 
     // fluid
     public static ModConfigSpec.ConfigValue<Boolean> BLIGHTWATER_CONVERT_BLOCKS;
@@ -96,6 +97,7 @@ public class GSEConfigs {
         // village
         GENERATE_UNDERTAKER_HOUSE = BUILDER.define("GENERATE_UNDERTAKER_HOUSE", true);
         GENERATE_VILLAGE_CEMETERIES = BUILDER.define("GENERATE_VILLAGE_CEMETERIES", true);
+        GENERATE_VILLAGE_MEMORIALS = BUILDER.define("GENERATE_VILLAGE_MEMORIALS", true);
 
         // fluid
         BLIGHTWATER_CONVERT_BLOCKS = BUILDER.define("BLIGHTWATER_CONVERT_BLOCKS", true);
@@ -131,8 +133,6 @@ public class GSEConfigs {
     public static int catacombsMaxRoomsCountAt4Level;
     public static boolean generatePilesOfBones;
     public static int catacombsDimensionId;
-    // village
-    public static boolean generateVillageMemorials;
 //
 //    private static void structures() {
 //        // catacombs
@@ -159,8 +159,6 @@ public class GSEConfigs {
 //        catacombsMinRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMinRoomsCountAt4Level", CatacombsLevel.DEFAULT_MIN_ROOMS_COUNT_AT_4_LEVEL).getInt();
 //        catacombsMaxRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt4Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_4_LEVEL).getInt();
 //
-//        // village
-//        generateVillageMemorials = config.get(CATEGORY_STRUCTURES_VILLAGE, "GenerateVillageMemorials", true).getBoolean();
 //    }
 
     // disable/enable time changing by night stone

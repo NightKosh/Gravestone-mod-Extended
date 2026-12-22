@@ -11,6 +11,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import nightkosh.gravestone_extended.block.memorial.Memorial;
+import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
@@ -113,6 +116,49 @@ public final class VillageCemeteryTest {
                             .stream())
                     .toList();
             boolean attaches = false;
+            var memorialId = Identifier.fromNamespaceAndPath("gravestone_extended",
+                    "memorial/" + village.replace("/zombie", ""));
+            var memorial = pools.getValue(memorialId)
+                    .getTemplates()
+                    .getFirst()
+                    .getFirst();
+            var entries = houses.getTemplates()
+                    .stream()
+                    .filter(entry -> entry.getFirst() == memorial)
+                    .toList();
+            helper.assertTrue(entries.size() == 1, village + " missing or duplicate memorial entry");
+            long weight = shuffled.stream()
+                    .filter(candidate -> candidate == memorial)
+                    .count();
+            helper.assertTrue(weight > 0 && weight == entries.getFirst().getSecond(), village + " memorial weight");
+            boolean memorialAttaches = false;
+            for (var rotation : Rotation.values()) {
+                var connection = memorial.getShuffledJigsawBlocks(manager, BlockPos.ZERO, rotation, random)
+                        .getFirst();
+                memorialAttaches = memorialAttaches || entrances.stream()
+                        .anyMatch(road -> JigsawBlock.canAttach(road, connection));
+            }
+            helper.assertTrue(memorialAttaches, village + " memorial entrance");
+            var restored = StructurePoolElement.CODEC.encodeStart(ops, memorial)
+                    .flatMap(data -> StructurePoolElement.CODEC.parse(ops, data))
+                    .getOrThrow();
+            checkMemorial(helper, restored, origin.above(20), random);
+            if (!village.endsWith("/zombie")) {
+                var command = pools.get(memorialId)
+                        .orElseThrow();
+                var start = origin.above(20);
+                helper.assertTrue(JigsawPlacement.generateJigsaw(level, command,
+                        Identifier.withDefaultNamespace("building_entrance"), 1, start.above(), false),
+                        "Could not place " + memorialId);
+                int found = 0;
+                for (var pos : BlockPos.betweenClosed(start.offset(-2, 0, -2), start.offset(2, 0, 2))) {
+                    if (level.getBlockEntity(pos) instanceof MemorialBlockEntity) {
+                        found++;
+                        level.removeBlock(pos, false);
+                    }
+                }
+                helper.assertTrue(found == 1, memorialId + " expected one memorial");
+            }
             boolean abandoned = village.endsWith("/zombie");
             int webs = 0;
             int plants = 0;
@@ -180,6 +226,45 @@ public final class VillageCemeteryTest {
             }
         }
         helper.succeed();
+    }
+
+    private static void checkMemorial(GameTestHelper helper, StructurePoolElement piece, BlockPos origin,
+            RandomSource random) {
+        var level = helper.getLevel();
+        var manager = level.getServer()
+                .getStructureTemplateManager();
+        var generator = level.getChunkSource()
+                .getGenerator();
+        for (var rotation : Rotation.values()) {
+            var box = piece.getBoundingBox(manager, origin, rotation);
+            var entrance = piece.getShuffledJigsawBlocks(manager, origin, rotation, random)
+                    .getFirst()
+                    .pos();
+            var base = box.getCenter()
+                    .atY(entrance.getY());
+            int split = base.getX();
+            for (var section : List.of(
+                    new BoundingBox(box.minX(), box.minY(), box.minZ(), split, box.maxY(), box.maxZ()),
+                    new BoundingBox(split + 1, box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()))) {
+                piece.place(manager, level, level.structureManager(), generator, origin, origin, rotation,
+                        section, random, LiquidSettings.IGNORE_WATERLOGGING, false);
+            }
+            var state = level.getBlockState(base);
+            var facing = rotation.rotate(Direction.NORTH);
+            helper.assertTrue(state.getBlock() instanceof Memorial, "Missing memorial at " + base);
+            var memorial = (Memorial) state.getBlock();
+            helper.assertTrue(state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing, "Memorial facing");
+            helper.assertTrue(level.getBlockEntity(base) instanceof MemorialBlockEntity, "Missing memorial entity");
+            var entity = (MemorialBlockEntity) level.getBlockEntity(base);
+            var message = entity.getDeathMessageJson();
+            helper.assertTrue(message == null || message.isBlank(), "Expected an empty inscription");
+            for (var part : memorial.type.parts) {
+                var pos = base.offset(part.offset(facing));
+                helper.assertTrue(level.getBlockState(pos) == memorial.partState(part, facing),
+                        "Incorrect memorial part " + part + " at " + pos);
+            }
+            level.removeBlock(base, false);
+        }
     }
 
     private static void checkUndertakerCommand(GameTestHelper helper, String village, StructurePoolElement house) {

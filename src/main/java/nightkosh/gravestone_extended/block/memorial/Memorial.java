@@ -80,7 +80,7 @@ public class Memorial extends AMemorialBlock implements EntityBlock {
                 .setValue(FACING, facing);
     }
 
-    private BlockState partState(MemorialPart part, Direction facing) {
+    public BlockState partState(MemorialPart part, Direction facing) {
         return GSEBlocks.MEMORIAL_PART.get()
                 .defaultBlockState()
                 .setValue(FACING, facing)
