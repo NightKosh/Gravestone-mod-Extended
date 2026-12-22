@@ -41,9 +41,9 @@ public class Memorial extends AMemorialBlock implements EntityBlock {
         this.type = type;
         this.material = material;
         shape = switch (type) {
-            case CROSS, OBELISK -> Shapes.or(box(0, 0, 0, 16, 12, 16), box(3, 12, 3, 13, 16, 13));
-            case DOG, CAT -> Shapes.or(box(0, 0, 0, 16, 8, 16), box(3, 8, 3, 13, 16, 13));
-            case CELTIC_CROSS -> Shapes.or(box(0, 0, 0, 16, 6, 16), box(5, 6, 5, 11, 16, 11));
+            case OBELISK -> Shapes.block();
+            case CROSS -> Shapes.or(box(0, 0, 0, 16, 12, 16), box(3, 12, 3, 13, 16, 13));
+            case CELTIC_CROSS -> MemorialPart.CelticCross.BASE;
             default -> Shapes.or(box(0, 0, 0, 16, 2, 16), box(2, 2, 2, 14, 14, 14),
                     box(0, 14, 0, 16, 16, 16));
         };

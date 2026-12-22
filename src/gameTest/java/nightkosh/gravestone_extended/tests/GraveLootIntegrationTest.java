@@ -35,11 +35,11 @@ import java.util.function.Consumer;
 
 /**
  * Gravestone mod - Extended
+ * Loaded only by the GameTest run with the test source set attached.
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-/** Loaded only by the GameTest run with the test source set attached. */
 @Mod("gravestone_loot_tests")
 public class GraveLootIntegrationTest {
     public GraveLootIntegrationTest(IEventBus bus) {
@@ -50,6 +50,7 @@ public class GraveLootIntegrationTest {
         functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
         functions.register("brewing", () -> BrewingIntegrationTest::check);
         functions.register("cemetery", () -> VillageCemeteryTest::check);
+        functions.register("memorial", () -> MemorialIntegrationTest::check);
         functions.register(bus);
     }
 

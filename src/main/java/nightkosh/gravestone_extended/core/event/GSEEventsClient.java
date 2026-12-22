@@ -23,6 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -32,6 +33,7 @@ import nightkosh.gravestone_extended.core.*;
 import nightkosh.gravestone_extended.helper.FogHandler;
 import nightkosh.gravestone_extended.models.armor.phantom_diver_costume.DivingHelmetModel;
 import nightkosh.gravestone_extended.particle.*;
+import nightkosh.gravestone_extended.renderer.block.MemorialPartModel;
 import nightkosh.gravestone_extended.renderer.entity.projectile.BoneFishHookRenderer;
 import nightkosh.gravestone_extended.renderer.entity.projectile.WitheredFishHookRenderer;
 import org.jspecify.annotations.Nullable;
@@ -50,6 +52,10 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
 @EventBusSubscriber(modid = ModInfo.ID, value = Dist.CLIENT)
 public class GSEEventsClient {
 
+    @SubscribeEvent
+    public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        MemorialPartModel.applyParticleMaterials(event.getBakingResult());
+    }
 
     @SubscribeEvent
     public static void onRenderFog(ViewportEvent.RenderFog event) {
