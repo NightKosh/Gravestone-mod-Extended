@@ -7,7 +7,7 @@
     "bsb"
   ],
   "key": {
-    "b": "minecraft:bone",
+    "b": "gravestone_extended:pile_of_bones",
     "s": "withered_lands:slime_gel_chunk",
     "c": "minecraft:compass"
   },

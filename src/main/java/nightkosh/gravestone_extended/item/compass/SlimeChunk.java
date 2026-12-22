@@ -2,10 +2,18 @@ package nightkosh.gravestone_extended.item.compass;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import nightkosh.gravestone_extended.core.GSEItems;
 import nightkosh.gravestone_extended.core.ModInfo;
+import org.jspecify.annotations.Nullable;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 
@@ -17,6 +25,10 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
  */
 public class SlimeChunk extends Item {
 
+    // Same salt and probability as Slime.checkSlimeSpawnRules.
+    private static final long SLIME_CHUNK_SALT = 987234911L;
+    private static final int SLIME_CHUNK_CHANCE = 10;
+
     private static final ResourceKey<Item> RK = ResourceKey.create(
             Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "slime_chunk"));
 
@@ -27,60 +39,18 @@ public class SlimeChunk extends Item {
                 .equippable(EquipmentSlot.HEAD)
                 .setId(RK));
     }
-//
-//    @Override
-//    protected String getPropertyName() {
-//        return "size";
-//    }
-//
-//    protected IItemPropertyGetter getPropertyGetter() {
-//        return new IItemPropertyGetter() {
-//            long lastUpdateTick;
-//            byte tick = 0;
-//            byte size = 0;
-//
-//            @SideOnly(Side.CLIENT)
-//            public float apply(ItemStack stack, @Nullable World world, @Nullable EntityLivingBase entity) {
-//                if (entity == null || stack.isOnItemFrame()) {
-//                    return 0;
-//                } else {
-//                    if (world == null) {
-//                        world = entity.world;
-//                    }
-//
-//                    if (!world.getWorldInfo().getTerrainType().handleSlimeSpawnReduction(world.rand, world)) {
-//                        if (VanillaStructuresPosition.SEEDS.containsKey(world.getWorldInfo().getWorldName())) {
-//                            long seed = VanillaStructuresPosition.SEEDS.get(world.getWorldInfo().getWorldName());
-//                            int x = MathHelper.floor(entity.posX / 16D);
-//                            int z = MathHelper.floor(entity.posZ / 16D);
-//                            Random r = new Random(seed + x * x * 4987142 + x * 5947611 + z * z * 4392871L + z * 389711 ^ 987234911L);
-//                            if (world.provider.isSurfaceWorld() && r.nextInt(10) == 0) {
-//                                if (world.getTotalWorldTime() != this.lastUpdateTick) {
-//                                    this.lastUpdateTick = world.getTotalWorldTime();
-//                                    tick++;
-//                                    if (tick == 2) {
-//                                        tick = 0;
-//                                        size++;
-//                                        if (size == 8) {
-//                                            size = 0;
-//                                            if (entity.getHeldItemMainhand().getItem() == GSItem.SLIME_CHUNK || entity.getHeldItemOffhand().getItem() == GSItem.SLIME_CHUNK) {
-//                                                entity.playSound(SoundEvents.ENTITY_SLIME_JUMP, 0.2F, (entity.getRNG().nextFloat() - entity.getRNG().nextFloat()) * 0.2F + 1);
-//                                            }
-//                                        }
-//                                    }
-//                                }
-//                            } else {
-//                                tick = 0;
-//                                size = 0;
-//                            }
-//                        } else {
-//                            MessageHandler.networkWrapper.sendToServer(new SeedMessageToServer());
-//                        }
-//                    }
-//
-//                    return size;
-//                }
-//            }
-//        };
-//    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
+        if (entity instanceof Player player) {
+            var chunk = player.chunkPosition();
+            boolean active = level.dimension() == Level.OVERWORLD &&
+                    WorldgenRandom.seedSlimeChunk(chunk.x(), chunk.z(), level.getSeed(), SLIME_CHUNK_SALT)
+                            .nextInt(SLIME_CHUNK_CHANCE) == 0;
+            if (player.getData(GSEItems.IN_SLIME_CHUNK) != active) {
+                player.setData(GSEItems.IN_SLIME_CHUNK, active);
+            }
+        }
+    }
+
 }
