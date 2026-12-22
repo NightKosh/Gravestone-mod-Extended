@@ -22,6 +22,7 @@ public enum VillageType {
     private final Identifier houses;
     private final Identifier zombieHouses;
     private final Identifier cemetery;
+    private final Identifier memorialPool;
     private final Identifier undertaker;
 
     private final ResourceKey<StructureProcessorList> zombieProcessors;
@@ -32,6 +33,7 @@ public enum VillageType {
         houses = Identifier.withDefaultNamespace(root + "/houses");
         zombieHouses = Identifier.withDefaultNamespace(root + "/zombie/houses");
         cemetery = Identifier.fromNamespaceAndPath(ModInfo.ID, root + "/houses/cemetery");
+        memorialPool = Identifier.fromNamespaceAndPath(ModInfo.ID, "memorial/" + name);
         undertaker = Identifier.fromNamespaceAndPath(ModInfo.ID, root + "/houses/undertaker");
     }
 
@@ -49,6 +51,10 @@ public enum VillageType {
 
     public Identifier cemetery() {
         return cemetery;
+    }
+
+    public Identifier memorialPool() {
+        return memorialPool;
     }
 
     public Identifier undertaker() {

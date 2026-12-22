@@ -19,23 +19,9 @@ public class GSStructures {
     }
 
     public static void preInit() {
-        // register memorials
-        if (GSEConfigs.generateVillageMemorials) {
-            try {
-//                MapGenStructureIO.registerStructureComponent(ComponentVillageMemorial.class, "GSVillageMemorial");
-            } catch (Throwable e) {
-//                GSLogger.logError("Can not register ComponentGSVillageMemorial");
-                e.printStackTrace();
-            }
-        }
     }
 
     public static void registration() {
-        // register memorials
-        if (GSEConfigs.generateVillageMemorials) {
-//            VillagerRegistry.instance().registerVillageCreationHandler(villageMemorialHandler);
-        }
-
         // structure generator
 //        GameRegistry.registerWorldGenerator(new GraveStoneWorldGenerator(), 50);
     }

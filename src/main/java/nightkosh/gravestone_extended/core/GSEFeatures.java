@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.worldgen.SingleGraveFeature;
 import nightkosh.gravestone_extended.worldgen.GraveStructureProcessor;
 import nightkosh.gravestone_extended.worldgen.CemeteryProcessor;
+import nightkosh.gravestone_extended.worldgen.MemorialStructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 
 /**
@@ -25,6 +26,7 @@ public final class GSEFeatures {
 
     static {
         PROCESSORS.register("grave", () -> GraveStructureProcessor.CODEC);
+        PROCESSORS.register("memorial", () -> MemorialStructureProcessor.CODEC);
         PROCESSORS.register("abandoned_cemetery", () -> CemeteryProcessor.CODEC);
         FEATURE_TYPES.register("single_grave", () -> SingleGraveFeature.CODEC);
     }

@@ -39,12 +39,25 @@ public class GSEStructuresEvent {
             ResourceKey.create(Registries.PROCESSOR_LIST, withDefaultNamespace("empty"));
 
     private static final int CEMETERY_WEIGHT = 1;
+    private static final int MEMORIAL_WEIGHT = 1;
     private static final int UNDERTAKER_WEIGHT = 1;
 
     @SubscribeEvent
     public static void addNewVillageBuilding(final ServerAboutToStartEvent event) {
         var registries = event.getServer().registryAccess();
         var pools = registries.lookupOrThrow(Registries.TEMPLATE_POOL);
+        if (GSEConfigs.GENERATE_VILLAGE_MEMORIALS.get()) {
+            for (var village : VillageType.values()) {
+                var pool = pools.getValue(village.memorialPool());
+                if (pool != null && !pool.getTemplates().isEmpty()) {
+                    var memorial = pool.getTemplates()
+                            .getFirst()
+                            .getFirst();
+                    addBuildingToPool(pools, village.houses(), memorial, MEMORIAL_WEIGHT);
+                    addBuildingToPool(pools, village.zombieHouses(), memorial, MEMORIAL_WEIGHT);
+                }
+            }
+        }
         if (GSEConfigs.GENERATE_VILLAGE_CEMETERIES.get()) {
             if (GSEConfigs.DEBUG_MODE.get()) {
                 LOGGER.info("ServerAboutToStartEvent event triggered. Going to add cemetery");
