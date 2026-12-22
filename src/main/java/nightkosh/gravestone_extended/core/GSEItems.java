@@ -6,7 +6,10 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.item.Corpse;
@@ -33,6 +36,13 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class GSEItems {
+
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModInfo.ID);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> IN_SLIME_CHUNK =
+            ATTACHMENTS.register("in_slime_chunk", () -> AttachmentType.builder(() -> false)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build());
 
     public static final DeferredRegister<Item> ITEMS_REGISTER =
             DeferredRegister.create(Registries.ITEM, ModInfo.ID);
@@ -144,6 +154,7 @@ public class GSEItems {
 //    public static final Item CEMETERY_KEY = new ItemCemeteryKey();
 
     public static void register(IEventBus eventBus) {
+        ATTACHMENTS.register(eventBus);
         ITEMS_REGISTER.register(eventBus);
     }
 

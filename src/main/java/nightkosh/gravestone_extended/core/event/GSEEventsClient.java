@@ -33,6 +33,7 @@ import nightkosh.gravestone_extended.core.*;
 import nightkosh.gravestone_extended.helper.FogHandler;
 import nightkosh.gravestone_extended.models.armor.phantom_diver_costume.DivingHelmetModel;
 import nightkosh.gravestone_extended.particle.*;
+import nightkosh.gravestone_extended.renderer.item.SlimeChunkPulse;
 import nightkosh.gravestone_extended.renderer.block.MemorialPartModel;
 import nightkosh.gravestone_extended.renderer.entity.projectile.BoneFishHookRenderer;
 import nightkosh.gravestone_extended.renderer.entity.projectile.WitheredFishHookRenderer;
@@ -51,6 +52,12 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  */
 @EventBusSubscriber(modid = ModInfo.ID, value = Dist.CLIENT)
 public class GSEEventsClient {
+
+    @SubscribeEvent
+    public static void registerSlimeChunkPulse(RegisterEvent event) {
+        event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                fromNamespaceAndPath(ModInfo.ID, "slime_chunk_pulse"), () -> SlimeChunkPulse.MAP_CODEC);
+    }
 
     @SubscribeEvent
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
