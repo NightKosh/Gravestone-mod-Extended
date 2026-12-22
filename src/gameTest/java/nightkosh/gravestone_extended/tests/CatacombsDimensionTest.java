@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -12,8 +13,6 @@ import net.minecraft.world.level.block.DispenserBlock;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.dimension.catacombs.ChunkGeneratorCatacombs;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
 
 final class CatacombsDimensionTest {
@@ -61,18 +60,41 @@ final class CatacombsDimensionTest {
 
     private static void checkArchitecture(GameTestHelper helper, ServerLevel level) {
         // Separate test rooms from the maze and space them by more than the longest hall.
-        int x = 2048;
+        var source = level.getServer()
+                .createCommandSourceStack(level);
+        var commands = level.getServer()
+                .getCommands();
+        // Stack eight independent rooms per column to limit chunk loading.
+        int index = 0;
+        final int stackSize = 8;
+        final int horizontalSpacing = 48;
+        final int verticalSpacing = 30;
         for (var direction : Direction.Plane.HORIZONTAL) {
             for (var type : RoomType.values()) {
-                if (type == RoomType.PORTAL || type == RoomType.STAIRS) {
-                    continue;
+                var origin = new BlockPos(2048 + index / stackSize * horizontalSpacing,
+                        16 + index % stackSize * verticalSpacing, 2048);
+                index++;
+                var chunk = ChunkPos.containing(origin);
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        level.getChunk(chunk.x() + dx, chunk.z() + dz);
+                    }
                 }
-                var origin = new BlockPos(x, 120, 2048);
-                x += 32;
-                var room = new Room(type, 3, origin, direction);
-                new RoomBuilder(level, room).build();
+                String id = type.getSerializedName();
+                String feature = direction == Direction.SOUTH
+                        ? "gravestone_extended:catacombs/" + id
+                        : "{type:\"gravestone_extended:catacombs_room\",room:\"" + id +
+                                "\",level:3,facing:\"" + direction.getSerializedName() + "\"}";
+                commands.performPrefixedCommand(source, "place feature " + feature + " " + origin.getX() + " " +
+                        origin.getY() + " " + origin.getZ());
+                expect(helper, level, origin.relative(direction, -1)
+                        .above(), Blocks.BEDROCK);
                 var right = direction.getClockWise();
                 switch (type) {
+                    case PORTAL -> expect(helper, level, origin.relative(direction)
+                            .above(), GSEBlocks.PORTAL_CATACOMBS.get());
+                    case STAIRS -> expect(helper, level, origin.relative(direction, 2)
+                            .below(2), Blocks.NETHER_BRICK_STAIRS);
                     case CORRIDOR -> expect(helper, level, origin, GSEBlocks.NIGHT_STONE.get());
                     case GRAVE_CORRIDOR -> expect(helper, level, origin.relative(direction, 2)
                             .relative(right, 2), Blocks.NETHER_BRICKS);

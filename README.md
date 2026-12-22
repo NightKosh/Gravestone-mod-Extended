@@ -139,6 +139,23 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
         /place feature gravestone_extended:opened_grave_manual ~ ~ ~
     ```
+3. Catacombs
+    ```
+        /place feature gravestone_extended:catacombs/portal
+        /place feature gravestone_extended:catacombs/corridor
+        /place feature gravestone_extended:catacombs/grave_corridor
+        /place feature gravestone_extended:catacombs/trap_corridor
+        /place feature gravestone_extended:catacombs/spiders_corridor
+        /place feature gravestone_extended:catacombs/crossing
+        /place feature gravestone_extended:catacombs/stairs
+        /place feature gravestone_extended:catacombs/creeper_room
+        /place feature gravestone_extended:catacombs/ender_hall
+        /place feature gravestone_extended:catacombs/grave_hall
+        /place feature gravestone_extended:catacombs/statues_hall
+        /place feature gravestone_extended:catacombs/bridge
+        /place feature gravestone_extended:catacombs/treasury
+        /place feature gravestone_extended:catacombs/wither_hall
+    ```
 
 ### Village structures generation:
 1. Cemetery
