@@ -1,0 +1,843 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "name": "Legs",
+      "from": [5, 0, 8],
+      "to": [11, 11, 11],
+      "faces": {
+        "east": {
+          "uv": [0, 0, 3, 11],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3, 11],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 6, 11],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 6, 11],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 6, 3],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 6, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "Body",
+      "from": [4, 11, 7.5],
+      "to": [12, 23, 11.5],
+      "faces": {
+        "east": {
+          "uv": [0, 0, 4, 12],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 4, 12],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 8, 12],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 8, 12],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 8, 4],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 8, 4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "Head",
+      "from": [4, 24, 9],
+      "to": [12, 32, 17],
+      "rotation": {
+        "x": 60,
+        "y": 0,
+        "z": 0,
+        "origin": [4, 32, 9]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 8, 8],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 8, 8],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 8, 8],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 8, 8],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 8, 8],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 8, 8],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightArm",
+      "from": [1.5, 15.5, 9],
+      "to": [4.5, 22.5, 12],
+      "rotation": {
+        "x": 48,
+        "y": -23,
+        "z": 0,
+        "origin": [1.5, 22.5, 9]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightArm2",
+      "from": [5, 16, 3.5],
+      "to": [8, 23, 6.5],
+      "rotation": {
+        "x": -7,
+        "y": -25,
+        "z": -13,
+        "origin": [5, 23, 3.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftArm",
+      "from": [11.5, 15.5, 10],
+      "to": [14.5, 22.5, 13],
+      "rotation": {
+        "x": 48,
+        "y": 23,
+        "z": 0,
+        "origin": [11.5, 22.5, 10]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftArm2",
+      "from": [8.2, 15, 4],
+      "to": [11.2, 22, 7],
+      "rotation": {
+        "x": -17,
+        "y": 26,
+        "z": 9,
+        "origin": [8.2, 22, 4]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3, 7],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 3, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing_0",
+      "from": [7, 20, 10.5],
+      "to": [7, 22, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": -29,
+        "z": 5,
+        "origin": [7, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 7, 2],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 0, 0, 2],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing_2",
+      "from": [7, 19, 11.5],
+      "to": [7, 20, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": -29,
+        "z": 5,
+        "origin": [7, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [1, 2, 7, 3],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 2, 1, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing_3",
+      "from": [7, 18, 12.5],
+      "to": [7, 19, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": -29,
+        "z": 5,
+        "origin": [7, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [2, 3, 7, 4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 3, 2, 4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing_4",
+      "from": [7, 17, 13.5],
+      "to": [7, 18, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": -29,
+        "z": 5,
+        "origin": [7, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [3, 4, 7, 5],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 4, 3, 5],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing_5",
+      "from": [7, 16, 14.5],
+      "to": [7, 17, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": -29,
+        "z": 5,
+        "origin": [7, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [4, 5, 7, 6],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 5, 4, 6],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing_6",
+      "from": [7, 15, 15.5],
+      "to": [7, 16, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": -29,
+        "z": 5,
+        "origin": [7, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [5, 6, 7, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 6, 5, 7],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_0",
+      "from": [4, 25, 15.3],
+      "to": [4, 26, 23.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 8, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [8, 0, 0, 1],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_1",
+      "from": [4, 22, 15.3],
+      "to": [4, 25, 24.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 1, 9, 4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [9, 1, 0, 4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_4",
+      "from": [4, 19, 15.3],
+      "to": [4, 22, 25.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 4, 10, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [10, 4, 0, 7],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_7",
+      "from": [4, 17, 15.3],
+      "to": [4, 19, 24.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 7, 9, 9],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [9, 7, 0, 9],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_9",
+      "from": [4, 15, 15.3],
+      "to": [4, 17, 23.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 9, 8, 11],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [8, 9, 0, 11],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_11",
+      "from": [4, 14, 15.3],
+      "to": [4, 15, 22.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 11, 7, 12],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 11, 0, 12],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_12",
+      "from": [4, 13, 15.3],
+      "to": [4, 14, 21.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 12, 6, 13],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [6, 12, 0, 13],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "RightWing2_13",
+      "from": [4, 12, 15.3],
+      "to": [4, 13, 19.3],
+      "rotation": {
+        "x": 61,
+        "y": 12,
+        "z": -22,
+        "origin": [4, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 13, 4, 14],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [4, 13, 0, 14],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing_0",
+      "from": [9, 20, 10.5],
+      "to": [9, 22, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": 29,
+        "z": -5,
+        "origin": [9, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 7, 2],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 0, 0, 2],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing_2",
+      "from": [9, 19, 11.5],
+      "to": [9, 20, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": 29,
+        "z": -5,
+        "origin": [9, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [1, 2, 7, 3],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 2, 1, 3],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing_3",
+      "from": [9, 18, 12.5],
+      "to": [9, 19, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": 29,
+        "z": -5,
+        "origin": [9, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [2, 3, 7, 4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 3, 2, 4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing_4",
+      "from": [9, 17, 13.5],
+      "to": [9, 18, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": 29,
+        "z": -5,
+        "origin": [9, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [3, 4, 7, 5],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 4, 3, 5],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing_5",
+      "from": [9, 16, 14.5],
+      "to": [9, 17, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": 29,
+        "z": -5,
+        "origin": [9, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [4, 5, 7, 6],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 5, 4, 6],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing_6",
+      "from": [9, 15, 15.5],
+      "to": [9, 16, 17.5],
+      "rotation": {
+        "x": -35,
+        "y": 29,
+        "z": -5,
+        "origin": [9, 22, 10.5]
+      },
+      "faces": {
+        "east": {
+          "uv": [5, 6, 7, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 6, 5, 7],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_0",
+      "from": [12, 25, 15.3],
+      "to": [12, 26, 23.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 0, 8, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [8, 0, 0, 1],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_1",
+      "from": [12, 22, 15.3],
+      "to": [12, 25, 24.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 1, 9, 4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [9, 1, 0, 4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_4",
+      "from": [12, 19, 15.3],
+      "to": [12, 22, 25.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 4, 10, 7],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [10, 4, 0, 7],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_7",
+      "from": [12, 17, 15.3],
+      "to": [12, 19, 24.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 7, 9, 9],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [9, 7, 0, 9],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_9",
+      "from": [12, 15, 15.3],
+      "to": [12, 17, 23.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 9, 8, 11],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [8, 9, 0, 11],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_11",
+      "from": [12, 14, 15.3],
+      "to": [12, 15, 22.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 11, 7, 12],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [7, 11, 0, 12],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_12",
+      "from": [12, 13, 15.3],
+      "to": [12, 14, 21.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 12, 6, 13],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [6, 12, 0, 13],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "LeftWing2_13",
+      "from": [12, 12, 15.3],
+      "to": [12, 13, 19.3],
+      "rotation": {
+        "x": 62,
+        "y": -10,
+        "z": 22,
+        "origin": [12, 26, 15.3]
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 13, 4, 14],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [4, 13, 0, 14],
+          "texture": "#texture"
+        }
+      }
+    }
+  ]
+}
