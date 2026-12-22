@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.helper.TimeHelper;
 import org.jetbrains.annotations.NotNull;
 
@@ -69,9 +70,7 @@ public class GraveStoneSpawn extends MobSpawner {
 //                }
 //            } else
             if (GSEConfigs.SPAWN_MOBS_BY_GRAVES.get() &&
-                    //TODO
-//                    (this.grave.getLevel().dimension().equals(GSDimensions.CATACOMBS) || TimeHelper.isGraveSpawnTime())) {
-                    TimeHelper.isGraveSpawnTime()) {
+                    (serverLevel.dimension() == GSDimensions.CATACOMBS || TimeHelper.isGraveSpawnTime())) {
                 super.serverTick(serverLevel, pos);
             }
         }

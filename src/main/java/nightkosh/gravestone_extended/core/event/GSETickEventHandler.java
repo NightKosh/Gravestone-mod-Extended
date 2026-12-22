@@ -9,6 +9,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
 import nightkosh.gravestone_extended.core.GSEEnchantments;
 import nightkosh.gravestone_extended.core.ModInfo;
 import nightkosh.gravestone_extended.helper.FogHandler;
@@ -31,6 +33,9 @@ public class GSETickEventHandler {
     @SubscribeEvent
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level) {
+            if (level.dimension() == GSDimensions.CATACOMBS) {
+                CatacombsUnderground.tick(level);
+            }
             ticCount++;
 
             if (ticCount >= TimeHelper.SECONDS_25) {

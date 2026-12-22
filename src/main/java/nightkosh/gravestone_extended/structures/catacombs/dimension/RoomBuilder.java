@@ -1,0 +1,216 @@
+package nightkosh.gravestone_extended.structures.catacombs.dimension;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+import nightkosh.gravestone_extended.core.GSEBlocks;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
+
+/**
+ * Gravestone mod - Extended
+ *
+ * @author NightKosh
+ * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
+ */
+public final class RoomBuilder {
+    static final int DOOR_HEIGHT = 3;
+    static final int BONE_LEVEL = 3;
+    private static final int SKULL_FREQUENCY = 5;
+    private static final int CRAWLER_PERCENT = 60;
+    private static final float EXTRA_SPIDER_WEBS = 0.3F;
+    private static final Block[] VALUABLES = {
+            Blocks.GOLD_BLOCK, Blocks.LAPIS_BLOCK, Blocks.REDSTONE_BLOCK,
+            Blocks.GOLD_BLOCK, Blocks.LAPIS_BLOCK, Blocks.REDSTONE_BLOCK,
+            Blocks.DIAMOND_BLOCK, Blocks.EMERALD_BLOCK
+    };
+    static final BlockState NIGHT_STONE = GSEBlocks.NIGHT_STONE.get()
+            .defaultBlockState();
+    static final BlockState BLIGHTWATER = GSEBlocks.BLIGHTWATER.get()
+            .defaultBlockState();
+    static final BlockState BRICK = Blocks.NETHER_BRICKS.defaultBlockState();
+    static final BlockState AIR = Blocks.AIR.defaultBlockState();
+    private final ServerLevel level;
+    private final Room room;
+    private final RoomType type;
+    private final RandomSource random;
+    private final Direction right;
+    private final int radius;
+
+    public RoomBuilder(ServerLevel level, Room room) {
+        this.level = level;
+        this.room = room;
+        type = room.type();
+        random = RandomSource.create(level.getSeed() + Mth.getSeed(room.entrance()));
+        right = room.forward()
+                .getClockWise();
+        radius = type.width / 2;
+    }
+
+    public boolean untouched() {
+        var box = room.bounds();
+        var border = level.getWorldBorder();
+        if (!border.isWithinBounds(box.minX(), box.minZ()) || !border.isWithinBounds(box.maxX(), box.maxZ()) ||
+                !level.isInsideBuildHeight(box.minY()) || !level.isInsideBuildHeight(box.maxY())) {
+            return false;
+        }
+        for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(),
+                box.maxX(), box.maxY(), box.maxZ())) {
+            if (!level.getBlockState(pos)
+                    .is(Blocks.BEDROCK)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Local x is measured from the passage center, y from the entrance floor.
+    void set(int x, int y, int z, BlockState state) {
+        level.setBlock(position(x, y, z), state, Block.UPDATE_CLIENTS);
+    }
+
+    private BlockPos position(int x, int y, int z) {
+        return room.entrance()
+                .relative(room.forward(), z)
+                .relative(right, x)
+                .above(y);
+    }
+
+    public void build() {
+        switch (type) {
+            case PORTAL -> {
+                return;
+            }
+            case CORRIDOR -> Corridor.build(this);
+            case GRAVE_CORRIDOR -> GraveCorridor.build(this);
+            case TRAP_CORRIDOR -> TrapCorridor.build(this);
+            case SPIDERS_CORRIDOR -> SpidersCorridor.build(this);
+            case CROSSING -> Crossing.build(this);
+            case CREEPER_ROOM -> CreeperRoom.build(this);
+            case ENDER_HALL -> EnderHall.build(this);
+            case GRAVE_HALL -> GraveHall.build(this);
+            case STATUES_HALL -> StatuesHall.build(this);
+            case BRIDGE -> Bridge.build(this);
+            case TREASURY -> Treasury.build(this);
+            case WITHER_HALL -> WitherHall.build(this);
+            case STAIRS -> Stairs.build(this, room);
+        }
+        // Open only the selected doorway, including the two-block-thick portal hall wall.
+        for (int x = -1; x <= 1; x++) {
+            for (int y = 1; y <= DOOR_HEIGHT; y++) {
+                set(x, y, -1, AIR);
+                // The treasury is a dead end hidden behind a single breakable wall.
+                if (type != RoomType.TREASURY) {
+                    set(x, y, 0, AIR);
+                }
+                var inner = room.entrance()
+                        .relative(room.forward(), -2)
+                        .relative(right, x)
+                        .above(y);
+                if (level.getBlockState(inner)
+                        .is(Blocks.IRON_BARS)) {
+                    level.setBlock(inner, AIR, Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+    }
+
+    // Legacy plans measure from the left edge and the lowest layer of the room.
+    void place(BlockState state, int x, int y, int z) {
+        set(x - radius, y - type.belowFloor, z, state);
+    }
+
+    void fill(int x0, int y0, int z0, int x1, int y1, int z1, BlockState state) {
+        for (int y = y0; y <= y1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                for (int z = z0; z <= z1; z++) {
+                    place(state, x, y, z);
+                }
+            }
+        }
+    }
+
+    void masonry(int x0, int y0, int z0, int x1, int y1, int z1) {
+        for (int y = y0; y <= y1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                for (int z = z0; z <= z1; z++) {
+                    place(masonry(), x, y, z);
+                }
+            }
+        }
+    }
+
+    void webs(int x0, int y0, int z0, int x1, int y1, int z1) {
+        float chance = CatacombsBaseComponent.WEB_GENERATION_CHANCE;
+        if (type == RoomType.SPIDERS_CORRIDOR) {
+            chance += EXTRA_SPIDER_WEBS;
+        }
+        for (int y = y0; y <= y1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                for (int z = z0; z <= z1; z++) {
+                    if (random.nextFloat() < chance && level.isEmptyBlock(position(x - radius, y - type.belowFloor, z))) {
+                        place(Blocks.COBWEB.defaultBlockState(), x, y, z);
+                    }
+                }
+            }
+        }
+    }
+
+    Direction forward() {
+        return room.forward();
+    }
+
+    Direction right() {
+        return right;
+    }
+
+    BlockState stair(Direction facing, Half half) {
+        return Blocks.NETHER_BRICK_STAIRS.defaultBlockState()
+                .setValue(StairBlock.FACING, facing)
+                .setValue(StairBlock.HALF, half);
+    }
+
+    void trim(int x, int y, int z, Half half) {
+        for (int dx = -1; dx <= 1; dx++) {
+            place(stair(forward(), half), x + dx, y, z - 1);
+            place(stair(forward().getOpposite(), half), x + dx, y, z + 1);
+        }
+        place(stair(right, half), x - 1, y, z);
+        place(stair(right.getOpposite(), half), x + 1, y, z);
+    }
+
+    BlockState valuable() {
+        return VALUABLES[random.nextInt(VALUABLES.length)].defaultBlockState();
+    }
+
+    boolean roll(int percent) {
+        return random.nextInt(100) < percent;
+    }
+
+    BlockState masonry() {
+        if (room.level() < BONE_LEVEL) {
+            return CatacombsPiece.stoneBrick(random);
+        }
+        boolean skull = random.nextInt(SKULL_FREQUENCY) == 0;
+        boolean crawler = random.nextInt(100) < CRAWLER_PERCENT;
+        if (skull) {
+            return crawler
+                    ? GSEBlocks.BONE_BLOCK_SKULL_SKELETON_CRAWLER.get()
+                            .defaultBlockState()
+                    : GSEBlocks.BONE_BLOCK_SKULL.get()
+                            .defaultBlockState();
+        }
+        return crawler
+                ? GSEBlocks.BONE_BLOCK_SKELETON_CRAWLER.get()
+                        .defaultBlockState()
+                : GSEBlocks.BONE_BLOCK.get()
+                        .defaultBlockState();
+    }
+}

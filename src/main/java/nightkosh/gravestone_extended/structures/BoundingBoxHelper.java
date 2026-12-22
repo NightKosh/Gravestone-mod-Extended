@@ -1,6 +1,6 @@
 package nightkosh.gravestone_extended.structures;
 
-import nightkosh.gravestone_extended.structures.catacombs.components.CatacombsBaseComponent;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
 /**
  * Gravestone mod - Extended
