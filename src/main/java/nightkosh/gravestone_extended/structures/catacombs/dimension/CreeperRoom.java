@@ -89,7 +89,9 @@ final class CreeperRoom {
         b.masonry(10, yStart + 1, 4, 10, yStart + 3, 6);
         b.fill(4, yStart + 1, 0, 6, yStart + 3, 0, AIR);
         b.place(BRICK, 5, yStart, 5);
-        // TODO Replace the central support with the spawner and creeper statue.
+        // TODO Replace the central support with the creeper spawner.
+        b.statue(5, yStart + 1, 5, b.forward()
+                .getOpposite());
         b.fill(1, 1, 1, 9, 2, 9, BLIGHTWATER);
     }
 }

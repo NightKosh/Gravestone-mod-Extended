@@ -35,7 +35,10 @@ public final class GraveDeathMessage {
     // Store message keys and static entity types, not holders or references to a world's registry.
     private static volatile CauseCache causeCache;
 
-    private record Cause(String translationKey, List<EntityType<?>> attackers) {
+    record Inscription(Component message, boolean burned) {
+    }
+
+    private record Cause(String translationKey, List<EntityType<?>> attackers, boolean burned) {
     }
 
     private record CauseCache(List<Cause> mobCauses, List<Cause> otherCauses) {
@@ -75,6 +78,12 @@ public final class GraveDeathMessage {
     }
 
     public static Component create(HolderLookup.Provider registries, RandomSource random, Component victimName) {
+        return inscription(registries, random, victimName)
+                .message();
+    }
+
+    static Inscription inscription(HolderLookup.Provider registries, RandomSource random, Component victimName) {
+        boolean burned = false;
         var candidates = getCauseCache(registries);
         Component message;
         if (candidates.mobCauses()
@@ -84,6 +93,7 @@ public final class GraveDeathMessage {
             message = Component.translatable(GENERIC_DEATH, victimName);
         } else {
             var selected = selectCause(candidates, random);
+            burned = selected.burned();
             String translationKey = selected.translationKey();
             var attackers = selected.attackers();
             if (attackers.isEmpty()) {
@@ -95,7 +105,7 @@ public final class GraveDeathMessage {
         }
         // Base DamageSource message variants only: no CombatTracker history or named-weapon .item variants.
         // Store untranslated components; every client renders them in its own language.
-        return message;
+        return new Inscription(message, burned);
     }
 
     private static CauseCache getCauseCache(HolderLookup.Provider registries) {
@@ -111,7 +121,9 @@ public final class GraveDeathMessage {
                             .sorted(Comparator.comparing(GraveDeathMessage::identifier))
                             .map(holder -> new Cause("death.attack." + holder.value()
                                     .msgId(),
-                                    ATTACKERS.getOrDefault(holder.key(), List.of())))
+                                    ATTACKERS.getOrDefault(holder.key(), List.of()),
+                                    holder.is(DamageTypes.IN_FIRE) || holder.is(DamageTypes.ON_FIRE) ||
+                                            holder.is(DamageTypes.LAVA)))
                             .collect(Collectors.partitioningBy(cause -> !cause.attackers()
                                     .isEmpty()));
                     cached = new CauseCache(List.copyOf(groups.get(true)), List.copyOf(groups.get(false)));

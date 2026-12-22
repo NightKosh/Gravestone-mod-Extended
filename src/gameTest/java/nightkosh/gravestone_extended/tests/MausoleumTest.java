@@ -131,6 +131,7 @@ final class MausoleumTest {
     private static void verifyMaze(GameTestHelper helper, ServerLevel caves, Construction job) {
         for (var room : job.rooms()) {
             CatacombsDimensionTest.checkGraves(helper, caves, room);
+            CatacombsDimensionTest.checkStatues(helper, caves, room);
             if (room.type() != RoomType.PORTAL) {
                 var axis = room.forward()
                         .getClockWise();

@@ -55,10 +55,7 @@ public final class MemorialStructureProcessor implements StructureProcessor {
                         .forkPositional()
                         .at(pos);
                 var type = selectType(random);
-                var memorial = GSEBlocks.MEMORIALS.stream()
-                        .map(holder -> holder.get())
-                        .filter(candidate -> candidate.type == type && candidate.material == marker.material)
-                        .findFirst()
+                var memorial = GSEBlocks.findMemorial(type, marker.material)
                         .orElse(marker);
                 var facing = block.state()
                         .getValue(BlockStateProperties.HORIZONTAL_FACING);

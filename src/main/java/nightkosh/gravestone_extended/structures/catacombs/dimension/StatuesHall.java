@@ -44,6 +44,12 @@ final class StatuesHall {
         b.fill(3, 4, 18, 7, 4, 18, BRICK);
         b.masonry(4, 1, 18, 6, 3, 18);
         b.webs(1, 1, 1, 9, 4, 17);
-        // TODO Statues at x=3 and x=7 over alternating spawners and chests.
+        var right = b.right();
+        var left = right.getOpposite();
+        // TODO Alternate spawners and chests beneath each row.
+        for (int z = 3; z <= 15; z += 3) {
+            b.statue(3, 1, z, right);
+            b.statue(7, 1, z, left);
+        }
     }
 }
