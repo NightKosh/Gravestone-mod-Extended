@@ -1,8 +1,11 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.properties.Half;
+
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.NIGHT_STONE;
 
 /**
  * Gravestone mod - Extended
@@ -14,27 +17,62 @@ final class Crossing {
     private Crossing() {
     }
 
-    static void decorate(RoomBuilder builder, Direction forward) {
-        var stairs = Blocks.NETHER_BRICK_STAIRS.defaultBlockState();
-        for (int side : new int[]{-1, 1}) {
-            var inward = side < 0
-                    ? forward.getClockWise()
-                    : forward.getCounterClockWise();
-            for (int end : new int[]{-1, 1}) {
-                int z = 6 + 5 * end;
-                for (int y = 1; y <= 4; y++) {
-                    builder.set(2 * side, y, 6 + 2 * end, builder.masonry());
+    static void build(RoomBuilder b) {
+        b.fill(1, 1, 1, 11, 4, 11, AIR);
+        for (int y : new int[]{0, 5}) {
+            var grid = y == 0
+                    ? NIGHT_STONE
+                    : BRICK;
+            for (int line = 0; line <= 12; line += 4) {
+                b.fill(line, y, 0, line, y, 12, grid);
+                b.fill(1, y, line, 11, y, line, grid);
+            }
+            for (int x = 1; x <= 9; x += 4) {
+                for (int z = 1; z <= 9; z += 4) {
+                    if (x == 5 && z == 5) {
+                        b.fill(x, y, z, x + 2, y, z + 2, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+                    } else {
+                        b.masonry(x, y, z, x + 2, y, z + 2);
+                    }
                 }
-                builder.set(5 * side, 1, z, Blocks.NETHERRACK.defaultBlockState());
-                builder.set(5 * side, 2, z, Blocks.FIRE.defaultBlockState());
-                var along = end < 0
-                        ? forward
-                        : forward.getOpposite();
-                builder.set(5 * side, 1, z - end, stairs.setValue(StairBlock.FACING, along));
-                builder.set(4 * side, 1, z, stairs.setValue(StairBlock.FACING, inward));
-                builder.set(4 * side, 1, z - end, stairs.setValue(StairBlock.FACING, inward));
             }
         }
-        // TODO Restore the central spawner with the other room contents.
+        b.fill(0, 1, 0, 0, 4, 12, BRICK);
+        b.fill(12, 1, 0, 12, 4, 12, BRICK);
+        b.fill(1, 1, 12, 11, 4, 12, BRICK);
+        b.fill(1, 1, 0, 11, 4, 0, BRICK);
+        b.masonry(4, 1, 8, 4, 4, 8);
+        b.masonry(4, 1, 4, 4, 4, 4);
+        b.masonry(8, 1, 8, 8, 4, 8);
+        b.masonry(8, 1, 4, 8, 4, 4);
+        b.place(Blocks.NETHERRACK.defaultBlockState(), 1, 1, 11);
+        b.place(Blocks.NETHERRACK.defaultBlockState(), 1, 1, 1);
+        b.place(Blocks.NETHERRACK.defaultBlockState(), 11, 1, 11);
+        b.place(Blocks.NETHERRACK.defaultBlockState(), 11, 1, 1);
+        b.place(Blocks.FIRE.defaultBlockState(), 1, 2, 11);
+        b.place(Blocks.FIRE.defaultBlockState(), 1, 2, 1);
+        b.place(Blocks.FIRE.defaultBlockState(), 11, 2, 11);
+        b.place(Blocks.FIRE.defaultBlockState(), 11, 2, 1);
+        var back = b.stair(b.forward().getOpposite(), Half.BOTTOM);
+        var front = b.stair(b.forward(), Half.BOTTOM);
+        var left = b.stair(b.right(), Half.BOTTOM);
+        var right = b.stair(b.right().getOpposite(), Half.BOTTOM);
+        b.place(back, 1, 1, 2);
+        b.place(right, 2, 1, 2);
+        b.place(right, 2, 1, 1);
+        b.place(back, 11, 1, 2);
+        b.place(left, 10, 1, 2);
+        b.place(left, 10, 1, 1);
+        b.place(front, 1, 1, 10);
+        b.place(right, 2, 1, 10);
+        b.place(right, 2, 1, 11);
+        b.place(front, 11, 1, 10);
+        b.place(left, 10, 1, 10);
+        b.place(left, 10, 1, 11);
+        b.masonry(5, 1, 12, 7, 3, 12);
+        b.masonry(0, 1, 5, 0, 3, 7);
+        b.masonry(12, 1, 5, 12, 3, 7);
+        b.fill(5, 1, 0, 7, 3, 0, AIR);
+        b.webs(1, 1, 1, 11, 4, 11);
     }
 }

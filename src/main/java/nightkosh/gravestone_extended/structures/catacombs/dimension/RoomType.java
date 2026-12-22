@@ -25,7 +25,7 @@ public enum RoomType implements StringRepresentable {
     BRIDGE(13, 14, 8, 8),
     TREASURY(7, 5, 8, 0),
     STAIRS(5, 17, 13, 12),
-    WITHER_HALL(23, 10, 24, 0);
+    WITHER_HALL(23, 11, 24, 0);
 
     public final int width;
     public final int height;

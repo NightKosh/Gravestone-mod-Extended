@@ -139,7 +139,13 @@ final class MausoleumTest {
                     for (int z = -1; z <= 0; z++) {
                         var floor = doorway.relative(room.forward(), z);
                         for (int y = 1; y <= 3; y++) {
-                            helper.assertTrue(caves.isEmptyBlock(floor.above(y)), "Blocked passage at " + floor);
+                            if (room.type() == RoomType.TREASURY && z == 0) {
+                                var state = caves.getBlockState(floor.above(y));
+                                helper.assertTrue(state.isSolidRender() && !state.is(Blocks.BEDROCK),
+                                        "Missing breakable treasury wall at " + floor);
+                            } else {
+                                helper.assertTrue(caves.isEmptyBlock(floor.above(y)), "Blocked passage at " + floor);
+                            }
                         }
                     }
                 }
