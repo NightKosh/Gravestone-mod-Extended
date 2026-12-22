@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/pedestal/diorite",
+        "transformation": {
+          "translation": [0.2617913292, 0.03125, 0.2617913292],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.4764173416, 0.4764173416, 0.4764173416],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/cat/diorite",
+        "transformation": {
+          "translation": [0.2617913292, 0.5076673416, 0.2617913292],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.4764173416, 0.4764173416, 0.4764173416],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}
