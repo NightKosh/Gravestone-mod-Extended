@@ -9,9 +9,7 @@ block.execution.stocks.name=Stocks
 block.execution.burning_stake.name=Burning Stake
 
 ## Traps
-block.trap.night.name=Night Stone
 block.trap.thunder.name=Thunder Stone
-block.trap.curse=Darkness is coming!
 
 # Items
 ## Shovel

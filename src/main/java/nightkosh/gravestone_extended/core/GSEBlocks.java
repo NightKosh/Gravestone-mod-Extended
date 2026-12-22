@@ -445,6 +445,12 @@ public class GSEBlocks {
                             .mapColor(MapColor.STONE)
                             .setId(BLIGHTWATER_CAULDRON_RK)));
 
+    // traps
+    public static final ResourceKey<Block> NIGHT_STONE_RK = ResourceKey.create(
+            Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "night_stone"));
+    public static final DeferredHolder<Block, NightStoneBlock> NIGHT_STONE =
+            registerBlock("night_stone", NIGHT_STONE_RK, NightStoneBlock::new);
+
     // portal
     public static final ResourceKey PORTAL_CATACOMBS_RK = ResourceKey.create(
             Registries.BLOCK,

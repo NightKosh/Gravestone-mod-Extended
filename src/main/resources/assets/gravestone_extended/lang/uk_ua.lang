@@ -6,9 +6,7 @@ block.execution.stocks.name=Колодки
 block.execution.burning_stake.name=Багаття інквізиції
 
 ## Traps
-block.trap.night.name=Камінь темряви
 block.trap.thunder.name=Грозовий камінь
-block.trap.curse=Темрява наближається!
 
 # Items
 ## Hoe

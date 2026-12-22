@@ -1,12 +1,6 @@
-
-
 # Blocks
 ## Traps
-block.trap.night.name=Pierre nocturne
 block.trap.thunder.name=Pierre de tonnerre
-block.trap.curse=Les ténèbres approchent !
-
-
 
 ## Corpses
 item.corpse.entity_name=Nom

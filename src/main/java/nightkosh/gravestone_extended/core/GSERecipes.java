@@ -1,12 +1,40 @@
 package nightkosh.gravestone_extended.core;
 
+import com.mojang.serialization.MapCodec;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
 /**
  * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GSRecipes {
+public class GSERecipes {
+
+    private static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, ModInfo.ID);
+
+    public static void register(IEventBus bus) {
+        CONDITIONS.register("craftable_night_stone", () -> NightStoneRecipe.CODEC);
+        CONDITIONS.register(bus);
+    }
+
+    private record NightStoneRecipe() implements ICondition {
+        private static final MapCodec<NightStoneRecipe> CODEC = MapCodec.unit(new NightStoneRecipe());
+
+        @Override
+        public boolean test(IContext context) {
+            return GSEConfigs.CRAFTABLE_NIGHT_STONE.get();
+        }
+
+        @Override
+        public MapCodec<? extends ICondition> codec() {
+            return CODEC;
+        }
+    }
 
 //    public static void registration() {
 //        if (ExtendedConfig.craftableWitherSpawner) {
@@ -30,15 +58,6 @@ public class GSRecipes {
 //                    "www", "ses", "www",
 //                    'w', Blocks.WEB, 's', Items.SPIDER_EYE, 'e', Items.ENDER_EYE);
 //        }
-//
-//        if (ExtendedConfig.craftableNightStone) {
-//            GameRegistry.addShapedRecipe(new ResourceLocation(ModInfo.ID, "nightstone"), GROUP, new ItemStack(GSBlock.TRAP, 1, 0),
-//                    " p ", "rnr", " s ",
-//                    'n', Blocks.NETHER_BRICK,
-//                    'p', Blocks.STONE_PRESSURE_PLATE,
-//                    'r', Items.REDSTONE,
-//                    's', Blocks.SOUL_SAND);
-//        }
 //        if (ExtendedConfig.craftableThunderStone) {
 //            GameRegistry.addShapedRecipe(new ResourceLocation(ModInfo.ID, "thunderstone"), GROUP, new ItemStack(GSBlock.TRAP, 1, 1),
 //                    " p ", "rnr", " s ",
@@ -49,6 +68,4 @@ public class GSRecipes {
 //        }
 //    }
 
-    public static void smeltingRecipesRegistration() {
-    }
 }

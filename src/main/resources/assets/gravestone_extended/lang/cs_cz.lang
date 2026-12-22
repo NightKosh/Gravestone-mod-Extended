@@ -5,9 +5,7 @@ block.execution.stocks.name=Pranýř
 block.execution.burning_stake.name=Upalovací hranice
 
 ## Traps
-block.trap.night.name=Noční kámen
 block.trap.thunder.name=Bleskový kámen
-block.trap.curse=Temnota přichází!
 
 ## Corpses
 item.corpse.entity_name=Jméno

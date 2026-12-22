@@ -10,9 +10,7 @@ block.execution.stocks.name=Колодки
 block.execution.burning_stake.name=Костёр инквизиции
 
 ## Traps
-block.trap.night.name=Камень тьмы
 block.trap.thunder.name=Грозовой камень
-block.trap.curse=Тьма приближается!
 
 # Items
 ## Shovel
