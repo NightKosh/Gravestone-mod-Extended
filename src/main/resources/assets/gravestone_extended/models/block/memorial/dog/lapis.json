@@ -1,0 +1,6 @@
+{
+  "parent": "gravestone_extended:block/memorial/dog/base",
+  "textures": {
+    "texture": "minecraft:block/lapis_block"
+  }
+}

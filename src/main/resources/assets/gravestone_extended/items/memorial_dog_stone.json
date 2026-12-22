@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/pedestal/stone",
+        "transformation": {
+          "translation": [0.2857142857, 0.03125, 0.2857142857],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.4285714286, 0.4285714286, 0.4285714286],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/dog/stone",
+        "transformation": {
+          "translation": [0.2857142857, 0.4598214286, 0.2857142857],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.4285714286, 0.4285714286, 0.4285714286],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}
