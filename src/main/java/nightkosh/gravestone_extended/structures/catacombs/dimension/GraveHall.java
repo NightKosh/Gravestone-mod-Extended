@@ -2,6 +2,8 @@ package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
 import net.minecraft.world.level.block.state.properties.Half;
 
+import static nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity.HUMAN_GRAVES;
+import static nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType.RANDOM;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.NIGHT_STONE;
@@ -93,6 +95,19 @@ final class GraveHall {
             }
         }
         b.webs(3, 1, 3, 13, 5, 15);
-        // TODO Graves on both tiers at y=1 and y=4.
+        var right = b.right();
+        var left = right.getOpposite();
+        var forward = b.forward();
+        var back = forward.getOpposite();
+        for (int y : new int[]{1, 4}) {
+            for (int z : new int[]{2, 5, 8, 10, 13, 16}) {
+                b.grave(1, y, z, right, HUMAN_GRAVES, RANDOM);
+                b.grave(15, y, z, left, HUMAN_GRAVES, RANDOM);
+            }
+            for (int x : new int[]{3, 13}) {
+                b.grave(x, y, 1, forward, HUMAN_GRAVES, RANDOM);
+                b.grave(x, y, 17, back, HUMAN_GRAVES, RANDOM);
+            }
+        }
     }
 }

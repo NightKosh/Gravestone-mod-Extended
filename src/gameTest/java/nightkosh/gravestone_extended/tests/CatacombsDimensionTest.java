@@ -10,6 +10,10 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
+import nightkosh.gravestone.api.grave.EnumGraveType;
+import nightkosh.gravestone.block.BlockGraveStone;
+import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.dimension.catacombs.ChunkGeneratorCatacombs;
@@ -89,6 +93,7 @@ final class CatacombsDimensionTest {
                         origin.getY() + " " + origin.getZ());
                 expect(helper, level, origin.relative(direction, -1)
                         .above(), Blocks.BEDROCK);
+                checkGraves(helper, level, new Room(type, 1, origin, direction));
                 var right = direction.getClockWise();
                 switch (type) {
                     case PORTAL -> expect(helper, level, origin.relative(direction)
@@ -141,6 +146,46 @@ final class CatacombsDimensionTest {
                 }
             }
         }
+    }
+
+    static void checkGraves(GameTestHelper helper, ServerLevel level, Room room) {
+        int expected = switch (room.type()) {
+            case GRAVE_CORRIDOR, TREASURY -> 6;
+            case BRIDGE -> 12;
+            case GRAVE_HALL -> 32;
+            default -> 0;
+        };
+        if (expected == 0) {
+            return;
+        }
+        var bounds = room.bounds();
+        var center = room.entrance()
+                .relative(room.forward(), room.type().length / 2);
+        int count = 0;
+        for (var pos : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
+                bounds.maxX(), bounds.maxY(), bounds.maxZ())) {
+            var state = level.getBlockState(pos);
+            if (state.getBlock() instanceof BlockGraveStone grave) {
+                count++;
+                var facing = state.getValue(BlockGraveStone.FACING);
+                helper.assertTrue(pos.relative(facing)
+                        .distManhattan(center) < pos.distManhattan(center), "Outward grave at " + pos);
+                if (room.type() != RoomType.GRAVE_CORRIDOR) {
+                    helper.assertTrue(grave.graveType != EnumGraveType.DOG_GRAVE_STONE &&
+                            grave.graveType != EnumGraveType.CAT_GRAVE_STONE &&
+                            grave.graveType != EnumGraveType.HORSE_GRAVE_STONE, "Unexpected pet grave at " + pos);
+                }
+                if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
+                    helper.assertTrue(!entity.getDeathMessageJson()
+                            .isBlank(), "Missing inscription at " + pos);
+                    helper.assertTrue(!entity.getInventory()
+                            .isEmpty(), "Missing loot at " + pos);
+                } else {
+                    helper.fail("Missing grave entity at " + pos);
+                }
+            }
+        }
+        helper.assertTrue(count == expected, room.type() + " expected " + expected + " graves, got " + count);
     }
 
     private static void expect(GameTestHelper helper, ServerLevel level, BlockPos pos, Block block) {
