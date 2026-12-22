@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/pedestal/iron",
+        "transformation": {
+          "translation": [0.3214285714, 0.03125, 0.3214285714],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.3571428571, 0.3571428571, 0.3571428571],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/creeper/iron",
+        "transformation": {
+          "translation": [0.3214285714, 0.3883928571, 0.3214285714],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.3571428571, 0.3571428571, 0.3571428571],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}

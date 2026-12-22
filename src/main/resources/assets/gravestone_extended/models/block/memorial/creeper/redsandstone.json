@@ -1,0 +1,6 @@
+{
+  "parent": "gravestone_extended:block/memorial/creeper/base",
+  "textures": {
+    "texture": "minecraft:block/red_sandstone"
+  }
+}
