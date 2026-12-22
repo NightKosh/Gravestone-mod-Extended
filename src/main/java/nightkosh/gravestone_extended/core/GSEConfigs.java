@@ -131,9 +131,6 @@ public class GSEConfigs {
     public static int catacombsMaxRoomsCountAt4Level;
     public static boolean generatePilesOfBones;
     public static int catacombsDimensionId;
-    // other structures
-    public static double memorialsGenerationChance;
-    public static boolean generateMemorials;
     // village
     public static boolean generateVillageMemorials;
 //
@@ -162,10 +159,6 @@ public class GSEConfigs {
 //        catacombsMinRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMinRoomsCountAt4Level", CatacombsLevel.DEFAULT_MIN_ROOMS_COUNT_AT_4_LEVEL).getInt();
 //        catacombsMaxRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt4Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_4_LEVEL).getInt();
 //
-//        // other
-//        memorialsGenerationChance = config.get(CATEGORY_STRUCTURES_OTHER, "MemorialsGenerationChance", MemorialGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
-//
-//        generateMemorials = config.get(CATEGORY_STRUCTURES_OTHER, "GenerateMemorials", true).getBoolean();
 //        // village
 //        generateVillageMemorials = config.get(CATEGORY_STRUCTURES_VILLAGE, "GenerateVillageMemorials", true).getBoolean();
 //    }
@@ -190,13 +183,6 @@ public class GSEConfigs {
 //    private static void recipesConfigs() {
 //        craftableNightStone = config.get(CATEGORY_RECIPES, "CraftableNightStone", true).getBoolean();
 //        craftableThunderStone = config.get(CATEGORY_RECIPES, "CraftableThunderStone", true).getBoolean();
-//    }
-//
-    // COMPATIBILITY
-    public static boolean enableAntiqueAtlasDeathMarkers;//TODO ????
-//
-//    private static void compatibilityConfigs() {
-//        enableAntiqueAtlasDeathMarkers = config.get(Config.CATEGORY_COMPATIBILITY, "EnableAntiqueAtlasDeathMarkers", true).getBoolean();
 //    }
 //
 

@@ -2,7 +2,6 @@ package nightkosh.gravestone_extended.core.commands;
 
 import nightkosh.gravestone_extended.structures.GSStructureGenerator;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsGenerator;
-import nightkosh.gravestone_extended.structures.memorials.MemorialGenerator;
 
 /**
  * Gravestone mod - Extended
@@ -57,9 +56,6 @@ public class SubCommandStructuresGenerator {//TODO implements ISubCommand {
 //            switch (structureName) {
 //                case "catacombs":
 //                    generateStructure(sender, sender.getEntityWorld(), x, z, facing, CatacombsGenerator.INSTANCE);
-//                    break;
-//                case "memorial":
-//                    generateStructure(sender, sender.getEntityWorld(), x, z, facing, MemorialGenerator.INSTANCE);
 //                    break;
 //                case "grave":
 //                    generateStructure(sender, sender.getEntityWorld(), x, z, facing, SingleGraveGenerator.INSTANCE);
