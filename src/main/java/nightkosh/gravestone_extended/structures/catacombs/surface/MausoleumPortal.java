@@ -16,6 +16,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEFeatures;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -23,7 +24,7 @@ import nightkosh.gravestone_extended.core.GSEFeatures;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class MausoleumPortal extends MausoleumPiece {
+public final class MausoleumPortal extends CatacombsPiece {
     private static final int WIDTH = 22;
     private static final int HEIGHT = 14;
     private static final int DEPTH = 15;
@@ -55,6 +56,11 @@ public final class MausoleumPortal extends MausoleumPiece {
 
     int bridgeY() {
         return getWorldY(BRIDGE_Y);
+    }
+
+    BlockPos portalCorner() {
+        return getWorldPos(10, BRIDGE_Y + 1, 13)
+                .immutable();
     }
 
     @Override

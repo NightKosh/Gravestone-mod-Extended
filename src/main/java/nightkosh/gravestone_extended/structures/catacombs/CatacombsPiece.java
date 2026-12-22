@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.structures.catacombs.surface;
+package nightkosh.gravestone_extended.structures.catacombs;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -11,7 +11,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.ScatteredFeaturePiece;
 import net.minecraft.world.level.WorldGenLevel;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
 /**
  * Gravestone mod - Extended
@@ -19,16 +18,16 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-abstract class MausoleumPiece extends ScatteredFeaturePiece {
+public abstract class CatacombsPiece extends ScatteredFeaturePiece {
     protected static final BlockState NETHER_BRICK = Blocks.NETHER_BRICKS.defaultBlockState();
     protected static final BlockState NETHERBRICK_SLAB_BOTTOM = Blocks.NETHER_BRICK_SLAB.defaultBlockState();
     protected static final BlockState NETHERBRICK_SLAB_TOP = NETHERBRICK_SLAB_BOTTOM.setValue(SlabBlock.TYPE, SlabType.TOP);
 
-    protected MausoleumPiece(StructurePieceType type, BoundingBox box, int width, int depth, Direction direction) {
+    protected CatacombsPiece(StructurePieceType type, BoundingBox box, int width, int depth, Direction direction) {
         super(type, box.minX(), box.minY(), box.minZ(), width, box.getYSpan(), depth, direction);
     }
 
-    protected MausoleumPiece(StructurePieceType type, CompoundTag tag) {
+    protected CatacombsPiece(StructurePieceType type, CompoundTag tag) {
         super(type, tag);
     }
 
@@ -49,7 +48,22 @@ abstract class MausoleumPiece extends ScatteredFeaturePiece {
         generateBox(level, bounds, x, y, z, endX, endY, endZ, state, state, false);
     }
 
+    public static BlockState stoneBrick(RandomSource random) {
+        float roll = random.nextFloat();
+        if (roll < StoneBricks.CRACKED) {
+            return Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
+        } else if (roll < StoneBricks.MOSSY) {
+            return Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
+        } else if (roll < StoneBricks.INFESTED) {
+            return Blocks.INFESTED_STONE_BRICKS.defaultBlockState();
+        }
+        return Blocks.STONE_BRICKS.defaultBlockState();
+    }
+
     protected static final class StoneBricks extends BlockSelector {
+        public StoneBricks() {
+        }
+
         // Original cumulative probabilities for the upper levels.
         private static final float CRACKED = 0.20F;
         private static final float MOSSY = 0.40F;
@@ -57,16 +71,7 @@ abstract class MausoleumPiece extends ScatteredFeaturePiece {
 
         @Override
         public void next(RandomSource random, int x, int y, int z, boolean edge) {
-            float roll = random.nextFloat();
-            if (roll < CRACKED) {
-                next = Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
-            } else if (roll < MOSSY) {
-                next = Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
-            } else if (roll < INFESTED) {
-                next = Blocks.INFESTED_STONE_BRICKS.defaultBlockState();
-            } else {
-                next = Blocks.STONE_BRICKS.defaultBlockState();
-            }
+            next = stoneBrick(random);
         }
     }
 }

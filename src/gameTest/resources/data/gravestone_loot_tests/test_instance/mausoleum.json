@@ -3,5 +3,5 @@
   "function": "gravestone_loot_tests:mausoleum",
   "environment": "minecraft:default",
   "structure": "gravestone_loot_tests:empty",
-  "max_ticks": 100
+  "max_ticks": 1200
 }

@@ -1,5 +1,6 @@
 package nightkosh.gravestone_extended.block;
 
+import javax.annotation.Nonnull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -8,22 +9,22 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.level.ScheduledTickAccess;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEParticles;
+import nightkosh.gravestone_extended.teleporter.TeleporterCatacombs;
 import org.jspecify.annotations.Nullable;
-
-import javax.annotation.Nonnull;
 
 /**
  * Gravestone mod - Extended
@@ -56,7 +57,14 @@ public class PortalCatacombsBlock extends NetherPortalBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
                                 InsideBlockEffectApplier effects, boolean precise) {
-        // TODO Start portal transitions when the catacombs dimension is available.
+        if (entity instanceof Player && !entity.isVehicle() && TeleporterCatacombs.supports(level)) {
+            super.entityInside(state, level, pos, entity, effects, precise);
+        }
+    }
+
+    @Override
+    public int getPortalTransitionTime(ServerLevel level, Entity entity) {
+        return 0;
     }
 
     @Override
@@ -68,30 +76,7 @@ public class PortalCatacombsBlock extends NetherPortalBlock {
     @Override
     public @Nullable TeleportTransition getPortalDestination(
             @Nonnull ServerLevel level, @Nonnull Entity entity, @Nonnull BlockPos pos) {
-        //TODO
-//        if (!entity.isRiding() && !entity.isBeingRidden() && entity.isNonBoss()) {
-//            if (!entity.world.isRemote && entity instanceof EntityPlayerMP) {
-//                EntityPlayerMP player = (EntityPlayerMP) entity;
-//                MinecraftServer minecraftServer = player.getServer();
-//                int dimensionId = world.provider.getDimension();
-//                int dimensionIn;
-//
-//                if (player.timeUntilPortal > 0) {
-//                    player.timeUntilPortal = 10;
-//                } else {
-//                    player.invulnerableDimensionChange = true;
-//                    if (dimensionId == GSDimensions.CATACOMBS.getId()) {
-//                        dimensionIn = 0;
-//                    } else {
-//                        dimensionIn = GSDimensions.CATACOMBS.getId();
-//                    }
-//
-//                    player.timeUntilPortal = 10;
-//                    minecraftServer.getPlayerList().transferPlayerToDimension(player, dimensionIn, new TeleporterCatacombs(minecraftServer.getWorld(dimensionIn)));
-//                }
-//            }
-//        }
-        return null;//TODO
+        return TeleporterCatacombs.destination(level, entity, pos);
     }
 
     @Override

@@ -9,6 +9,7 @@ import nightkosh.gravestone_extended.structures.catacombs.surface.Mausoleum;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntrance;
 import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsEntrance;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumPortal;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.IEventBus;
@@ -41,6 +42,8 @@ public final class GSEFeatures {
             PIECES.register("catacombs_entrance", () -> (context, tag) -> new CatacombsEntrance(tag));
     public static final Supplier<StructurePieceType> MAUSOLEUM_PORTAL =
             PIECES.register("mausoleum_portal", () -> (context, tag) -> new MausoleumPortal(tag));
+    public static final Supplier<StructurePieceType> CATACOMBS_PORTAL =
+            PIECES.register("catacombs_portal", () -> (context, tag) -> new CatacombsPortal(tag));
 
     private static final DeferredRegister<MapCodec<? extends StructureProcessor>> PROCESSORS =
             DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, ModInfo.ID);

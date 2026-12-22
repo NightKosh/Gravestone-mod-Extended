@@ -5,6 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.server.level.ServerLevel;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground.Construction;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.PlaceCommand;
@@ -17,6 +22,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import nightkosh.gravestone_extended.core.GSEBlocks;
+import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.surface.Mausoleum;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntrance;
 
@@ -71,7 +77,6 @@ final class MausoleumTest {
             y -= 44;
         }
         checkCommand(helper, target.east(128));
-        helper.succeed();
     }
 
     private static void checkCommand(GameTestHelper helper, BlockPos target) {
@@ -92,7 +97,72 @@ final class MausoleumTest {
         } catch (CommandSyntaxException e) {
             helper.fail(e.getMessage());
         }
-        // A successful command alone does not guarantee that the hall fit above the build limit.
+        var caves = level.getServer()
+                .getLevel(GSDimensions.CATACOMBS);
+        var jobs = caves.getData(GSDimensions.CATACOMBS_QUEUE.get());
+        helper.assertTrue(jobs.size() == 1, "Expected one queued complex");
+        var job = jobs.getFirst();
+        CatacombsUnderground.build(level, job.entrance(), job.rooms()
+                .getFirst()
+                .forward());
+        helper.assertTrue(caves.getData(GSDimensions.CATACOMBS_QUEUE.get())
+                .size() == 1, "Duplicate construction");
+        helper.assertTrue(caves.getChunkAt(job.entrance())
+                .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get()) == null, "Portal activated before completion");
+        helper.runAfterDelay(2, () -> {
+            var type = GSDimensions.CATACOMBS_QUEUE.get();
+            var active = caves.getData(type);
+            var codec = Construction.CODEC.listOf();
+            var saved = codec.encodeStart(NbtOps.INSTANCE, active)
+                    .getOrThrow();
+            var restored = codec.parse(NbtOps.INSTANCE, saved)
+                    .getOrThrow();
+            helper.assertTrue(restored.equals(active), "Construction changed on reload");
+            caves.setData(type, restored);
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(caves.getData(GSDimensions.CATACOMBS_QUEUE.get())
+                    .isEmpty(), "Waiting for construction");
+            verifyCommand(helper, chunk);
+            verifyMaze(helper, caves, job);
+        });
+    }
+
+    private static void verifyMaze(GameTestHelper helper, ServerLevel caves, Construction job) {
+        for (var room : job.rooms()) {
+            if (room.type() != RoomType.PORTAL) {
+                var axis = room.forward()
+                        .getClockWise();
+                for (int lane = -1; lane <= 1; lane++) {
+                    var doorway = room.entrance()
+                            .relative(axis, lane);
+                    for (int z = -1; z <= 0; z++) {
+                        var floor = doorway.relative(room.forward(), z);
+                        for (int y = 1; y <= 3; y++) {
+                            helper.assertTrue(caves.isEmptyBlock(floor.above(y)), "Blocked passage at " + floor);
+                        }
+                    }
+                }
+                if (room.type() == RoomType.STAIRS) {
+                    for (int step = 0; step < 12; step++) {
+                        var pos = room.entrance()
+                                .relative(room.forward(), step)
+                                .below(step);
+                        var state = caves.getBlockState(pos);
+                        helper.assertTrue(state.is(Blocks.NETHER_BRICK_STAIRS) &&
+                                state.getValue(StairBlock.FACING) == room.forward().getOpposite() &&
+                                caves.isEmptyBlock(pos.above()) && caves.isEmptyBlock(pos.above(2)),
+                                "Broken descent at " + pos);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void verifyCommand(GameTestHelper helper, ChunkPos chunk) {
+        var level = helper.getLevel();
+        var caves = level.getServer()
+                .getLevel(GSDimensions.CATACOMBS);
         int portalBlocks = 0;
         var center = new BlockPos(chunk.getMiddleBlockX(), level.getMinY(), chunk.getMiddleBlockZ());
         for (var direction : Direction.Plane.HORIZONTAL) {
@@ -108,6 +178,14 @@ final class MausoleumTest {
                         if (level.getBlockState(pos)
                                 .is(GSEBlocks.PORTAL_CATACOMBS.get())) {
                             portalBlocks++;
+                            helper.assertTrue(caves.getBlockState(pos.atY(220))
+                                    .is(GSEBlocks.PORTAL_CATACOMBS.get()), "Missing paired portal after /place");
+                            if (lane == 1 && !level.getBlockState(pos.below())
+                                    .is(GSEBlocks.PORTAL_CATACOMBS.get())) {
+                                var links = caves.getChunkAt(pos)
+                                        .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
+                                helper.assertTrue(links != null && links.contains(pos), "Missing return link after /place");
+                            }
                         }
                     }
                 }

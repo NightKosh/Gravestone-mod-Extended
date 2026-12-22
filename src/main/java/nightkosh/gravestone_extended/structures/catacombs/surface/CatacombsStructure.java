@@ -4,6 +4,14 @@ import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -53,6 +61,20 @@ public final class CatacombsStructure extends Structure {
             builder.addPiece(hall);
             builder.addPiece(approach);
         }));
+    }
+
+    @Override
+    public void afterPlace(WorldGenLevel level, StructureManager manager, ChunkGenerator generator,
+                           RandomSource random, BoundingBox bounds, ChunkPos chunk, PiecesContainer pieces) {
+        // Only the chunk containing the portal's lower corner owns the underground complex.
+        for (var piece : pieces.pieces()) {
+            if (piece instanceof MausoleumPortal hall) {
+                var corner = hall.portalCorner();
+                if (bounds.isInside(corner) && hall.getOrientation() != null) {
+                    CatacombsUnderground.build(level.getLevel(), corner, hall.getOrientation());
+                }
+            }
+        }
     }
 
     // TODO Revisit slopes and flooding when the full 90 x 90 graveyard is restored.

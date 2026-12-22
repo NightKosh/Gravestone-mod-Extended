@@ -15,6 +15,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEFeatures;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -22,7 +23,7 @@ import nightkosh.gravestone_extended.core.GSEFeatures;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class CatacombsEntrance extends MausoleumPiece {
+public final class CatacombsEntrance extends CatacombsPiece {
     private static final int WIDTH = 4;
     private static final int FLIGHT = 3;
     private static final int MIN_FLIGHTS = 4;

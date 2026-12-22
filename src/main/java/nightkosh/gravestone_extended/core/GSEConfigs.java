@@ -1,5 +1,6 @@
 package nightkosh.gravestone_extended.core;
 
+import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import nightkosh.gravestone_extended.block_entity.GraveStoneSpawn;
 
@@ -12,6 +13,26 @@ import java.util.List;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class GSEConfigs {
+
+    public static final List<LevelSize> CATACOMBS_SIZES;
+
+    public record LevelSize(ModConfigSpec.IntValue minimum, ModConfigSpec.IntValue maximum) {
+        private static final int MAX_COMPONENTS = 1024;
+
+        private LevelSize(int level, int min, int max) {
+            this(BUILDER.defineInRange("CATACOMBS_MIN_ROOMS_" + level, min, 1, MAX_COMPONENTS),
+                    BUILDER.defineInRange("CATACOMBS_MAX_ROOMS_" + level, max, 1, MAX_COMPONENTS));
+        }
+
+        public int sample(RandomSource random) {
+            int min = minimum.get();
+            int max = maximum.get();
+            // Legacy upper bound is exclusive. Equal bounds request a fixed size.
+            return max > min
+                    ? min + random.nextInt(max - min)
+                    : min;
+        }
+    }
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -122,6 +143,12 @@ public class GSEConfigs {
         DEBUG_MODE = BUILDER.comment("Enable additional dev logs")
                 .define("Debug Mode", false);
 
+        CATACOMBS_SIZES = List.of(
+                new LevelSize(1, 30, 60),
+                new LevelSize(2, 60, 120),
+                new LevelSize(3, 90, 180),
+                new LevelSize(4, 160, 320));
+
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
@@ -133,16 +160,7 @@ public class GSEConfigs {
     public static int maxCatacombsHeight;
     public static double catacombsGenerationChance;
     public static boolean generateCatacombsGraveyard;
-    public static int catacombsMinRoomsCountAt1Level;
-    public static int catacombsMaxRoomsCountAt1Level;
-    public static int catacombsMinRoomsCountAt2Level;
-    public static int catacombsMaxRoomsCountAt2Level;
-    public static int catacombsMinRoomsCountAt3Level;
-    public static int catacombsMaxRoomsCountAt3Level;
-    public static int catacombsMinRoomsCountAt4Level;
-    public static int catacombsMaxRoomsCountAt4Level;
     public static boolean generatePilesOfBones;
-    public static int catacombsDimensionId;
 //
 //    private static void structures() {
 //        // catacombs
@@ -154,21 +172,6 @@ public class GSEConfigs {
 //        catacombsGenerationChance = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsGenerationChance", CatacombsGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
 //        generateCatacombsGraveyard = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GenerateCatacombsGraveyard", true).getBoolean();
 //        generatePilesOfBones = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GeneratePilesOfBones", true).getBoolean();
-//
-//        catacombsDimensionId = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsDimensionId", GSDimensions.CATACOMBS_DEFAULT_DIMENSION_ID).getInt();
-//
-//        catacombsMinRoomsCountAt1Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMinRoomsCountAt1Level", CatacombsLevel.DEFAULT_MIN_ROOMS_COUNT_AT_1_LEVEL).getInt();
-//        catacombsMaxRoomsCountAt1Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt1Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_1_LEVEL).getInt();
-//
-//        catacombsMinRoomsCountAt2Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMinRoomsCountAt2Level", CatacombsLevel.DEFAULT_MIN_ROOMS_COUNT_AT_2_LEVEL).getInt();
-//        catacombsMaxRoomsCountAt2Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt2Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_2_LEVEL).getInt();
-//
-//        catacombsMinRoomsCountAt3Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMinRoomsCountAt3Level", CatacombsLevel.DEFAULT_MIN_ROOMS_COUNT_AT_3_LEVEL).getInt();
-//        catacombsMaxRoomsCountAt3Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt3Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_3_LEVEL).getInt();
-//
-//        catacombsMinRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMinRoomsCountAt4Level", CatacombsLevel.DEFAULT_MIN_ROOMS_COUNT_AT_4_LEVEL).getInt();
-//        catacombsMaxRoomsCountAt4Level = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsMaxRoomsCountAt4Level", CatacombsLevel.DEFAULT_MAX_ROOMS_COUNT_AT_4_LEVEL).getInt();
-//
 //    }
 
     public static boolean enableThunderStone;
