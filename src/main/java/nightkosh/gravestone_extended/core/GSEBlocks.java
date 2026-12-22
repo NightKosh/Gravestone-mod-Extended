@@ -28,6 +28,7 @@ import nightkosh.gravestone_extended.block_item.MemorialBlockItem;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
@@ -484,6 +485,13 @@ public class GSEBlocks {
             registerBlock("memorial_part", () -> new MemorialPartBlock(ResourceKey.create(
                     Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "memorial_part"))));
     public static final List<DeferredHolder<Block, Memorial>> MEMORIALS = registerMemorials();
+
+    public static Optional<Memorial> findMemorial(EnumMemorialType type, EnumGraveMaterial material) {
+        return MEMORIALS.stream()
+                .map(holder -> holder.get())
+                .filter(candidate -> candidate.type == type && candidate.material == material)
+                .findFirst();
+    }
 
     private static List<DeferredHolder<Block, Memorial>> registerMemorials() {
         var memorials = new ArrayList<DeferredHolder<Block, Memorial>>();

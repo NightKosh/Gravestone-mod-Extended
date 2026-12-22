@@ -10,6 +10,10 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.Memorial;
+import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
@@ -93,7 +97,9 @@ final class CatacombsDimensionTest {
                         origin.getY() + " " + origin.getZ());
                 expect(helper, level, origin.relative(direction, -1)
                         .above(), Blocks.BEDROCK);
-                checkGraves(helper, level, new Room(type, 1, origin, direction));
+                var room = new Room(type, 1, origin, direction);
+                checkGraves(helper, level, room);
+                checkStatues(helper, level, room);
                 var right = direction.getClockWise();
                 switch (type) {
                     case PORTAL -> expect(helper, level, origin.relative(direction)
@@ -145,6 +151,48 @@ final class CatacombsDimensionTest {
                     }
                 }
             }
+        }
+    }
+
+    static void checkStatues(GameTestHelper helper, ServerLevel level, Room room) {
+        var forward = room.forward();
+        if (room.type() == RoomType.CREEPER_ROOM) {
+            var pos = room.entrance()
+                    .relative(forward, 5)
+                    .above();
+            checkStatue(helper, level, pos, forward.getOpposite(), true);
+        } else if (room.type() == RoomType.STATUES_HALL) {
+            var right = forward.getClockWise();
+            for (int z = 3; z <= 15; z += 3) {
+                var center = room.entrance()
+                        .relative(forward, z)
+                        .above();
+                checkStatue(helper, level, center.relative(right, -2), right, false);
+                checkStatue(helper, level, center.relative(right, 2), right.getOpposite(), false);
+            }
+        }
+    }
+
+    private static void checkStatue(GameTestHelper helper, ServerLevel level, BlockPos pos, Direction facing,
+            boolean creeper) {
+        var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof Memorial statue) {
+            boolean valid = creeper
+                    ? statue.type == EnumMemorialType.CREEPER
+                    : statue.type == EnumMemorialType.STEVE || statue.type == EnumMemorialType.VILLAGER ||
+                            statue.type == EnumMemorialType.ANGEL;
+            helper.assertTrue(valid && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing,
+                    "Wrong statue or facing at " + pos);
+            helper.assertTrue(level.getBlockEntity(pos) instanceof MemorialBlockEntity entity &&
+                    entity.getDeathMessageJson() != null && !entity.getDeathMessageJson()
+                            .isBlank(), "Missing inscription at " + pos);
+            for (var part : statue.type.parts) {
+                var target = pos.offset(part.offset(facing));
+                helper.assertTrue(level.getBlockState(target) == statue.partState(part, facing),
+                        "Missing " + part + " at " + target);
+            }
+        } else {
+            helper.fail("Missing statue at " + pos);
         }
     }
 
