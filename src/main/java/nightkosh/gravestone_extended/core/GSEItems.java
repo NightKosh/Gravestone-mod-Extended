@@ -12,6 +12,10 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import java.util.Map;
+import nightkosh.gravestone_extended.item.CemeteryKey;
 import nightkosh.gravestone_extended.item.Corpse;
 import nightkosh.gravestone_extended.item.EnchantedSkeletonSkull;
 import nightkosh.gravestone_extended.item.EnchantedWitherSkull;
@@ -86,6 +90,12 @@ public class GSEItems {
     public static final DeferredHolder<Item, Item> CORPSE_HORSE = ITEMS_REGISTER.register(
             "corpse_horse", () -> new Corpse(CORPSE_HORSE_RK));
 
+    // cemetery keys
+    public static final DeferredHolder<Item, Item> CEMETERY_KEY = ITEMS_REGISTER.register("cemetery_key",
+            id -> new CemeteryKey(ResourceKey.create(Registries.ITEM, id), false));
+    public static final DeferredHolder<Item, Item> CEMETERY_KEY_SERVER = ITEMS_REGISTER.register("cemetery_key_server",
+            id -> new CemeteryKey(ResourceKey.create(Registries.ITEM, id), true));
+
     // fluids
     private static final ResourceKey<Item> BLIGHTWATER_BUCKET_RK = ResourceKey.create(
             Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "blightwater_bucket"));
@@ -151,7 +161,18 @@ public class GSEItems {
 //    public static final Item MUMMY_LEGGINGS = new ItemMummyLeggings();
 //    public static final Item MUMMY_BOOTS = new ItemMummyBoots();
 //
-//    public static final Item CEMETERY_KEY = new ItemCemeteryKey();
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PLAYER_CEMETERIES =
+            ATTACHMENTS.register("player_cemeteries", GSEItems::cemeteries);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PET_CEMETERIES =
+            ATTACHMENTS.register("pet_cemeteries", GSEItems::cemeteries);
+
+    private static AttachmentType<Map<String, BlockPos>> cemeteries() {
+        return AttachmentType.<Map<String, BlockPos>>builder(() -> Map.of())
+                .serialize(Codec.unboundedMap(Codec.STRING, BlockPos.CODEC)
+                        .fieldOf("bindings"))
+                .build();
+    }
 
     public static void register(IEventBus eventBus) {
         ATTACHMENTS.register(eventBus);

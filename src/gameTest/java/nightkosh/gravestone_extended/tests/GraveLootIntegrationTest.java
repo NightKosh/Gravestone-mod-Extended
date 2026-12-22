@@ -51,6 +51,7 @@ public class GraveLootIntegrationTest {
         functions.register("brewing", () -> BrewingIntegrationTest::check);
         functions.register("cemetery", () -> VillageCemeteryTest::check);
         functions.register("memorial", () -> MemorialIntegrationTest::check);
+        functions.register("unloaded_cemetery", () -> UnloadedCemeteryTest::check);
         functions.register(bus);
     }
 

@@ -13,6 +13,9 @@
   "block.gravestone_extended.memorial_cat": "Статуя кошки",
   "block.gravestone_extended.memorial_dog": "Статуя собаки",
 
+  "item.gravestone_extended.cemetery_key": "Кладбищенский ключ",
+  "item.gravestone_extended.cemetery_key_server": "Серверный кладбищенский ключ",
+
   "item.gravestone_extended.skull_candle_skeleton": "Череп скелета со свечой",
   "item.gravestone_extended.skull_candle_zombie": "Череп зомби со свечой",
   "item.gravestone_extended.skull_candle_wither": "Череп иссушителя со свечой",
@@ -139,6 +142,14 @@
   "block.gravestone_extended.blightwater": "Гнилостная вода",
   "item.gravestone_extended.blightwater_bucket": "Ведро гнилостной воды",
   "item.gravestone_extended.blightwater_cauldron": "Котёл с гнилостной водой",
+
+  "message.gravestone_extended.cemetery_key.owner": "Владелец — %s",
+  "message.gravestone_extended.cemetery_key.admin": "Нужны права администратора",
+  "message.gravestone_extended.cemetery_key.denied": "Этот ключ принадлежит другому игроку",
+  "message.gravestone_extended.cemetery_key.player": "Твоя душа привязана к этому кладбищу!",
+  "message.gravestone_extended.cemetery_key.player.pet": "Души твоих питомцев привязаны к этому кладбищу!",
+  "message.gravestone_extended.cemetery_key.server": "Души всех игроков на сервере привязаны к этому кладбищу!",
+  "message.gravestone_extended.cemetery_key.server.pet": "Души всех питомцев на сервере привязаны к этому кладбищу!",
 
   "enchantment.gravestone_extended.bone_rain": "Костяной дождь",
   "enchantment.gravestone_extended.crimson_copy": "Кровавая копия",

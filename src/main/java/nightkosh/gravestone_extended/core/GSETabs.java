@@ -68,6 +68,10 @@ public class GSETabs {
                         output.accept(GSEItems.DIVING_BOOTS.get());
 
                         output.accept(GSEItems.SLIME_CHUNK.get());
+                        output.accept(GSEItems.CEMETERY_KEY.get());
+                        if (parameters.hasPermissions()) {
+                            output.accept(GSEItems.CEMETERY_KEY_SERVER.get());
+                        }
                         output.accept(GSEItems.IMP_SKULL.get());
                         output.accept(GSEItems.ENDER_SKULL.get());
                         output.accept(GSEItems.FROZEN_MIRROR.get());
