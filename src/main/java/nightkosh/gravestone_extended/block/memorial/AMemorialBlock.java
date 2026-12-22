@@ -1,6 +1,8 @@
 package nightkosh.gravestone_extended.block.memorial;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import nightkosh.gravestone_extended.item.CemeteryKey;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -71,6 +73,12 @@ public abstract class AMemorialBlock extends Block {
     protected InteractionResult useItemOn(
             ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof CemeteryKey key) {
+            if (level instanceof ServerLevel serverLevel) {
+                return key.bind(stack, serverLevel, base(state, pos), player);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (stack.is(GSItems.CHISEL.get()) &&
                 level.getBlockEntity(base(state, pos)) instanceof MemorialBlockEntity memorial &&
                 (memorial.getDeathMessageJson() == null || memorial.getDeathMessageJson().isBlank())) {

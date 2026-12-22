@@ -13,6 +13,9 @@
   "block.gravestone_extended.memorial_cat": "Socha kočky",
   "block.gravestone_extended.memorial_dog": "Socha psa",
 
+  "item.gravestone_extended.cemetery_key": "Cemetery Key",
+  "item.gravestone_extended.cemetery_key_server": "Server Cemetery Key",
+
   "item.gravestone_extended.skull_candle_skeleton": "Lebka se svíčkou",
   "item.gravestone_extended.skull_candle_zombie": "Zombie Skull Candle",
   "item.gravestone_extended.skull_candle_wither": "Wither Skull Candle",
@@ -139,6 +142,14 @@
   "block.gravestone_extended.blightwater": "Blightwater",
   "item.gravestone_extended.blightwater_bucket": "Blightwater Bucket",
   "item.gravestone_extended.blightwater_cauldron": "Blightwater Cauldron",
+
+  "message.gravestone_extended.cemetery_key.owner": "Owner — %s",
+  "message.gravestone_extended.cemetery_key.admin": "Administrator permissions required",
+  "message.gravestone_extended.cemetery_key.denied": "This key belongs to another player",
+  "message.gravestone_extended.cemetery_key.player": "Your soul is bound to this cemetery!",
+  "message.gravestone_extended.cemetery_key.player.pet": "Your pets' souls are bound to this cemetery!",
+  "message.gravestone_extended.cemetery_key.server": "The souls of all players are bound to this cemetery!",
+  "message.gravestone_extended.cemetery_key.server.pet": "The souls of all tamed pets are bound to this cemetery!",
 
   "enchantment.gravestone_extended.bone_rain": "Bone Rain",
   "enchantment.gravestone_extended.crimson_copy": "Crimson Copy",

@@ -58,10 +58,6 @@ item.gravestone.bone_chestplate.name=Bone Chestplate
 item.gravestone.bone_leggings.name=Bone Leggings
 item.gravestone.bone_boots.name=Bone Boots
 
-## Other Items
-item.gravestone.cemetery_key.player=Cemetery Key
-item.gravestone.cemetery_key.server=Server Cemetery Key
-
 ## Corpses
 item.corpse.steve=Steve Corpse
 item.corpse.player=Player Corpse
@@ -82,15 +78,6 @@ item.corpse.horse_variant=Horse Variant
 item.corpse.health=Max Health
 item.corpse.speed=Speed
 item.corpse.jump_strength=Jump Strength
-
-
-# Console messages
-message.cemetery_key.activated=This key was activated by
-message.cemetery_key.cant_use=You can't use this key!
-message.cemetery_key.bounded=Your soul is bounded to this cemetery!
-message.cemetery_key.bounded.pet=Your pet's souls are bounded to this cemetery!
-message.cemetery_key.bounded_server=Souls of all players are bounded to this cemetery!
-message.cemetery_key.bounded_server.pet=Souls of all tamed pets are bounded to this cemetery!
 
 ## Console commands
 commands.direction_error=Direction error!
