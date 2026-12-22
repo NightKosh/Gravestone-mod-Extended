@@ -183,3 +183,11 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
         /place jigsaw gravestone_extended:undertaker/snowy minecraft:building_entrance 1 ~ ~1 ~
         /place jigsaw gravestone_extended:undertaker/snowy/zombie minecraft:building_entrance 1 ~ ~1 ~
     ```
+3. Memorials
+    ```
+       /place jigsaw gravestone_extended:memorial/plains minecraft:building_entrance 1 ~ ~1 ~
+       /place jigsaw gravestone_extended:memorial/desert minecraft:building_entrance 1 ~ ~1 ~
+       /place jigsaw gravestone_extended:memorial/savanna minecraft:building_entrance 1 ~ ~1 ~
+       /place jigsaw gravestone_extended:memorial/snowy minecraft:building_entrance 1 ~ ~1 ~
+       /place jigsaw gravestone_extended:memorial/taiga minecraft:building_entrance 1 ~ ~1 ~
+    ```
