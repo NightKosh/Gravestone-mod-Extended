@@ -1,6 +1,6 @@
 package nightkosh.gravestone_extended.structures.catacombs;
 
-import nightkosh.gravestone_extended.structures.catacombs.components.*;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.*;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;

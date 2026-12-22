@@ -1,4 +1,6 @@
-package nightkosh.gravestone_extended.structures.catacombs.components;
+package nightkosh.gravestone_extended.structures.catacombs.surface;
+
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
 import nightkosh.gravestone_extended.entity.helper.EntityGroupOfGravesMobSpawnerHelper;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper;

@@ -47,6 +47,8 @@ public class GraveLootIntegrationTest {
                 DeferredRegister.create(Registries.TEST_FUNCTION, "gravestone_loot_tests");
         functions.register("composition", () -> GraveLootIntegrationTest::checkComposition);
         functions.register("names", () -> GraveNamesIntegrationTest::check);
+        functions.register("mausoleum", () -> MausoleumTest::check);
+        functions.register("night_stone", () -> NightStoneTest::check);
         functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
         functions.register("brewing", () -> BrewingIntegrationTest::check);
         functions.register("cemetery", () -> VillageCemeteryTest::check);

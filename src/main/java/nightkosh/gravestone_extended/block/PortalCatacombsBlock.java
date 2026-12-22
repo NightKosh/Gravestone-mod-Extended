@@ -1,12 +1,16 @@
 package nightkosh.gravestone_extended.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -39,6 +43,20 @@ public class PortalCatacombsBlock extends NetherPortalBlock {
                 .lightLevel(state -> 11)
                 .pushReaction(PushReaction.IMMOVEABLE)
                 .setId(GSEBlocks.PORTAL_CATACOMBS_RK));
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks,
+                                     BlockPos pos, Direction direction, BlockPos neighborPos,
+                                     BlockState neighbor, RandomSource random) {
+        // The mausoleum frame is nether brick, so vanilla obsidian validation does not apply.
+        return state;
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+                                InsideBlockEffectApplier effects, boolean precise) {
+        // TODO Start portal transitions when the catacombs dimension is available.
     }
 
     @Override

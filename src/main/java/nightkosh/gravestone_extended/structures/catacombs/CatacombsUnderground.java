@@ -2,8 +2,8 @@ package nightkosh.gravestone_extended.structures.catacombs;
 
 import net.minecraft.server.MinecraftServer;
 import nightkosh.gravestone_extended.core.GSDimensions;
-import nightkosh.gravestone_extended.structures.catacombs.components.CatacombsBaseComponent;
-import nightkosh.gravestone_extended.structures.catacombs.components.CatacombsPortal;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
 
 import java.util.ArrayList;
 import java.util.List;

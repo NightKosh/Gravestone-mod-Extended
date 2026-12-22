@@ -1,4 +1,6 @@
-package nightkosh.gravestone_extended.structures.catacombs.components;
+package nightkosh.gravestone_extended.structures.catacombs.dimension;
+
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
 import nightkosh.gravestone_extended.helper.StateHelper;
 import nightkosh.gravestone_extended.structures.BoundingBoxHelper;

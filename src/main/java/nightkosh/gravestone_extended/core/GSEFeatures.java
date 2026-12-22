@@ -1,6 +1,14 @@
 package nightkosh.gravestone_extended.core;
 
 import com.mojang.serialization.MapCodec;
+import java.util.function.Supplier;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsStructure;
+import nightkosh.gravestone_extended.structures.catacombs.surface.Mausoleum;
+import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntrance;
+import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsEntrance;
+import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumPortal;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.IEventBus;
@@ -18,6 +26,22 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public final class GSEFeatures {
+    private static final DeferredRegister<StructureType<?>> STRUCTURES =
+            DeferredRegister.create(Registries.STRUCTURE_TYPE, ModInfo.ID);
+    private static final DeferredRegister<StructurePieceType> PIECES =
+            DeferredRegister.create(Registries.STRUCTURE_PIECE, ModInfo.ID);
+
+    public static final Supplier<StructureType<CatacombsStructure>> CATACOMBS =
+            STRUCTURES.register("catacombs", () -> () -> CatacombsStructure.CODEC);
+    public static final Supplier<StructurePieceType> MAUSOLEUM =
+            PIECES.register("mausoleum", () -> (context, tag) -> new Mausoleum(tag));
+    public static final Supplier<StructurePieceType> MAUSOLEUM_ENTRANCE =
+            PIECES.register("mausoleum_entrance", () -> (context, tag) -> new MausoleumEntrance(tag));
+    public static final Supplier<StructurePieceType> CATACOMBS_ENTRANCE =
+            PIECES.register("catacombs_entrance", () -> (context, tag) -> new CatacombsEntrance(tag));
+    public static final Supplier<StructurePieceType> MAUSOLEUM_PORTAL =
+            PIECES.register("mausoleum_portal", () -> (context, tag) -> new MausoleumPortal(tag));
+
     private static final DeferredRegister<MapCodec<? extends StructureProcessor>> PROCESSORS =
             DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, ModInfo.ID);
 
@@ -32,6 +56,8 @@ public final class GSEFeatures {
     }
 
     public static void register(IEventBus bus) {
+        STRUCTURES.register(bus);
+        PIECES.register(bus);
         FEATURE_TYPES.register(bus);
         PROCESSORS.register(bus);
     }

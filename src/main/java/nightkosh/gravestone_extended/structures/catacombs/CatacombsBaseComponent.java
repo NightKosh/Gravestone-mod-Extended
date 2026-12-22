@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.structures.catacombs.components;
+package nightkosh.gravestone_extended.structures.catacombs;
 
 import nightkosh.gravestone_extended.structures.ComponentGraveStone;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPileOfBonesSelector;
