@@ -24,6 +24,7 @@ import nightkosh.gravestone.core.GSBlocks;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.helper.GraveGenerationHelper;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 import nightkosh.gravestone_extended.core.GSEGraveLoot;
 import nightkosh.gravestone_extended.core.GSLootTables;
@@ -51,11 +52,18 @@ record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> item
 
     static GeneratedGrave create(WorldGenLevel level, RandomSource random, BlockPos pos,
             EnumGraveTypeByEntity entityPool, Optional<Direction> fixedFacing, BlockState ground) {
+        return create(level, random, pos, entityPool, fixedFacing, ground, GraveContentType.RANDOM);
+    }
+
+    static GeneratedGrave create(WorldGenLevel level, RandomSource random, BlockPos pos,
+            EnumGraveTypeByEntity entityPool, Optional<Direction> fixedFacing, BlockState ground,
+            GraveContentType content) {
         var graveTypeByEntity = GraveGenerationHelper.resolveGraveType(entityPool, random);
-        var profile = GraveInventoryHelper.getRandomContentType(graveTypeByEntity, random);
+        var profile = content == GraveContentType.RANDOM ?
+                GraveInventoryHelper.getRandomContentType(graveTypeByEntity, random) :
+                content;
         var material = GraveInventoryHelper.getContentMaterial(graveTypeByEntity, profile, random);
-        if (material == EnumGraveMaterial.STONE && level.getBiome(pos)
-                .is(Biomes.DESERT)) {
+        if (material == EnumGraveMaterial.STONE && level.getBiome(pos).is(Biomes.DESERT)) {
             material = EnumGraveMaterial.SANDSTONE;
         }
         var corpseType = GraveInventoryHelper.getRandomCorpseContentType(graveTypeByEntity, material, random);
@@ -90,8 +98,7 @@ record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> item
         grave.setDeathMessageJson(messageJson);
         grave.setAge(0);
         // Bypass death-drop penalties and the unseeded shuffle in setItems.
-        grave.getInventory()
-                .setAdditionalItems(items);
+        grave.getInventory().setAdditionalItems(items);
     }
 
     private static FlowerType getRandomFlower(BlockState ground, RandomSource random) {

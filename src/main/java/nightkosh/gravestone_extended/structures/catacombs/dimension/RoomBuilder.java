@@ -10,6 +10,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
+import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
+import nightkosh.gravestone_extended.worldgen.SingleGraveFeature;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
@@ -135,6 +138,11 @@ public final class RoomBuilder {
     }
 
     // Legacy plans measure from the left edge and the lowest layer of the room.
+    void grave(int x, int y, int z, Direction facing, EnumGraveTypeByEntity pool, GraveContentType content) {
+        var pos = position(x - radius, y - type.belowFloor, z);
+        SingleGraveFeature.placeInStructure(level, pos, facing, pool, content);
+    }
+
     void place(BlockState state, int x, int y, int z) {
         set(x - radius, y - type.belowFloor, z, state);
     }

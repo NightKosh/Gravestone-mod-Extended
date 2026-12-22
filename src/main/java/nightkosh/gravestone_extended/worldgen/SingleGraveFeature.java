@@ -27,6 +27,9 @@ import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.ModGravestoneExtended;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
+
+import java.util.Optional;
 
 /**
  * Gravestone mod - Extended
@@ -113,36 +116,64 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
                 EnumGraveTypeByEntity.HUMAN_GRAVES :
                 EnumGraveTypeByEntity.ALL_GRAVES;
         var generated = GeneratedGrave.create(level, random, pos, entityPool,
-                java.util.Optional.empty(), level.getBlockState(pos.below()));
+                Optional.empty(), level.getBlockState(pos.below()));
         var state = generated.state();
         var facing = state.getValue(BlockGraveStone.FACING);
         boolean opened = selectedVariant == GraveVariant.OPENED;
         if (state.canSurvive(level, pos) &&
                 (!opened || OpenedGravePlacement.canPlace(level, pos, facing, GRAVE_GROUND))) {
-            if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
-                if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
-                    if (opened && !OpenedGravePlacement.place(level, pos, facing)) {
-                        level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
-                        return false;
-                    }
-                    generated.fill(grave);
-                    level.getChunk(pos)
-                            .markUnsaved();
-                    if (level instanceof ServerLevel server) {
-                        grave.setChanged();
-                        server.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-                    }
-                    ModGravestoneExtended.LOGGER.info("Grave pos {}", pos.toShortString());
-                    return true;
-                } else {
+            return placeGenerated(level, pos, previous, generated, opened);
+        }
+        return false;
+    }
+
+    public static boolean placeInStructure(ServerLevel level, BlockPos pos, Direction facing,
+            EnumGraveTypeByEntity pool, GraveContentType content) {
+        var previous = level.getBlockState(pos);
+        if (!previous.isAir() && !previous.is(Blocks.COBWEB)) {
+            return false;
+        }
+        // Graves normally requires shovel terrain. Catacombs use solid stone and brick shelves.
+        var below = pos.below();
+        var ground = level.getBlockState(below);
+        if (!ground.isFaceSturdy(level, below, Direction.UP)) {
+            return false;
+        }
+        // Match the structure processor without consuming the room's layout or decoration random stream.
+        var random = RandomSource.create(level.getSeed())
+                .forkPositional()
+                .at(pos);
+        var generated = GeneratedGrave.create(level, random, pos, pool, Optional.of(facing),
+                ground, content);
+        return placeGenerated(level, pos, previous, generated, false);
+    }
+
+    private static boolean placeGenerated(WorldGenLevel level, BlockPos pos, BlockState previous,
+            GeneratedGrave generated, boolean opened) {
+        var state = generated.state();
+        var facing = state.getValue(BlockGraveStone.FACING);
+        if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
+            if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
+                if (opened && !OpenedGravePlacement.place(level, pos, facing)) {
                     level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
+                    return false;
                 }
+                generated.fill(grave);
+                level.getChunk(pos).markUnsaved();
+                if (level instanceof ServerLevel server) {
+                    grave.setChanged();
+                    server.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+                }
+                ModGravestoneExtended.LOGGER.info("Grave pos {}", pos.toShortString());
+                return true;
+            } else {
+                level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
             }
         }
         return false;
     }
 
-// Old code
+//TODO Old code
 //    protected static boolean noAnyInRange(int x, int z) {
 //        for (ChunkPos position : structuresList) {
 //            if (position.x > x - RANGE && position.x < x + RANGE

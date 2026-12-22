@@ -1,5 +1,7 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import static nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity.ALL_GRAVES;
+import static nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType.RANDOM;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.NIGHT_STONE;
@@ -31,6 +33,12 @@ final class GraveCorridor {
         b.fill(5, 1, 0, 5, 3, 0, BRICK);
         b.fill(5, 1, 4, 5, 3, 4, BRICK);
         b.webs(2, 1, 2, 5, 3, 3);
-        // TODO Place graves along x=1 and x=5 and the optional central chest.
+        var right = b.right();
+        var left = right.getOpposite();
+        for (int z : new int[]{1, 2, 3}) {
+            b.grave(1, 1, z, right, ALL_GRAVES, RANDOM);
+            b.grave(5, 1, z, left, ALL_GRAVES, RANDOM);
+        }
+        // TODO Place the optional central chest.
     }
 }

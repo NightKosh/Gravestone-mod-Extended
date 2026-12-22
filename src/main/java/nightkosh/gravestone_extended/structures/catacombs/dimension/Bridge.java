@@ -4,6 +4,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
+import static nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity.HUMAN_GRAVES;
+import static nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType.RANDOM;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BLIGHTWATER;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
@@ -50,6 +52,11 @@ final class Bridge {
             b.place(AIR, 6, 8, 5);
         }
         b.masonry(5, 9, 7, 7, 11, 7);
-        // TODO Graves on both side ledges.
+        var right = b.right();
+        var left = right.getOpposite();
+        for (int z : new int[]{1, 2, 3, 4, 5, 6}) {
+            b.grave(1, 9, z, right, HUMAN_GRAVES, RANDOM);
+            b.grave(11, 9, z, left, HUMAN_GRAVES, RANDOM);
+        }
     }
 }
