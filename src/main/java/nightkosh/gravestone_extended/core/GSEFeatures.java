@@ -10,6 +10,7 @@ import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntra
 import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsEntrance;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumPortal;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsRoomFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.IEventBus;
@@ -55,6 +56,7 @@ public final class GSEFeatures {
         PROCESSORS.register("grave", () -> GraveStructureProcessor.CODEC);
         PROCESSORS.register("memorial", () -> MemorialStructureProcessor.CODEC);
         PROCESSORS.register("abandoned_cemetery", () -> CemeteryProcessor.CODEC);
+        FEATURE_TYPES.register("catacombs_room", () -> CatacombsRoomFeature.CODEC);
         FEATURE_TYPES.register("single_grave", () -> SingleGraveFeature.CODEC);
     }
 

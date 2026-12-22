@@ -54,11 +54,16 @@ public final class RoomBuilder {
         radius = type.width / 2;
     }
 
-    public boolean untouched() {
+    boolean fits() {
         var box = room.bounds();
         var border = level.getWorldBorder();
-        if (!border.isWithinBounds(box.minX(), box.minZ()) || !border.isWithinBounds(box.maxX(), box.maxZ()) ||
-                !level.isInsideBuildHeight(box.minY()) || !level.isInsideBuildHeight(box.maxY())) {
+        return border.isWithinBounds(box.minX(), box.minZ()) && border.isWithinBounds(box.maxX(), box.maxZ()) &&
+                level.isInsideBuildHeight(box.minY()) && level.isInsideBuildHeight(box.maxY());
+    }
+
+    public boolean untouched() {
+        var box = room.bounds();
+        if (!fits()) {
             return false;
         }
         for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(),
@@ -84,6 +89,10 @@ public final class RoomBuilder {
     }
 
     public void build() {
+        build(true);
+    }
+
+    void build(boolean connectToPrevious) {
         switch (type) {
             case PORTAL -> {
                 return;
@@ -105,11 +114,14 @@ public final class RoomBuilder {
         // Open only the selected doorway, including the two-block-thick portal hall wall.
         for (int x = -1; x <= 1; x++) {
             for (int y = 1; y <= DOOR_HEIGHT; y++) {
-                set(x, y, -1, AIR);
                 // The treasury is a dead end hidden behind a single breakable wall.
                 if (type != RoomType.TREASURY) {
                     set(x, y, 0, AIR);
                 }
+                if (!connectToPrevious) {
+                    continue;
+                }
+                set(x, y, -1, AIR);
                 var inner = room.entrance()
                         .relative(room.forward(), -2)
                         .relative(right, x)

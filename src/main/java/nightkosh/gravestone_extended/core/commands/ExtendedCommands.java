@@ -27,8 +27,5 @@ public class ExtendedCommands {
 //        Command.addCommand(new SubCommandStructuresGenerator());
 //        Command.addCommand(new SubCommandCorpses());
 //        Command.addCommand(new SubCommandStatue());
-//        if (ExtendedConfig.debugMode) {
-//            Command.addCommand(new SubCommandCatacombsPartsGrenerator());
-//        }
 //    }
 }

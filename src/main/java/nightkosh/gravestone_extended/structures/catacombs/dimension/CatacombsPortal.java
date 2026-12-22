@@ -67,11 +67,15 @@ public final class CatacombsPortal extends CatacombsPiece {
                 return false;
             }
         }
+        place(level, portal, direction, box);
+        return true;
+    }
+
+    static void place(ServerLevel level, BlockPos portal, Direction direction, BoundingBox box) {
         var hall = new CatacombsPortal(box, direction);
         var random = RandomSource.create(level.getSeed() + Mth.getSeed(portal));
         hall.postProcess(level, level.structureManager(), level.getChunkSource()
                 .getGenerator(), random, box, ChunkPos.containing(portal), portal);
-        return true;
     }
 
     @Override
