@@ -1,0 +1,6 @@
+{
+  "parent": "gravestone_extended:block/memorial/empty/base",
+  "textures": {
+    "texture": "minecraft:block/stone"
+  }
+}
