@@ -5,9 +5,7 @@ block.execution.stocks.name=足枷
 block.execution.burning_stake.name=燃烧的火刑柱
 
 ## Traps
-block.trap.night.name=午夜石
 block.trap.thunder.name=雷电石
-block.trap.curse=暗夜正在降临！
 
 ## Corpses
 item.corpse.entity_name=名称

@@ -40,6 +40,7 @@ public class ModGravestoneExtended {
         GSEVillagers.register(eventBus);
         GSEParticles.register(eventBus);
         GSEFeatures.register(eventBus);
+        GSERecipes.register(eventBus);
         GSEGraveLoot.register(eventBus);
 
         eventBus.addListener(this::commonSetup);

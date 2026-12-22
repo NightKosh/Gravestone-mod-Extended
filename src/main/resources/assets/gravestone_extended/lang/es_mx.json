@@ -13,6 +13,8 @@
   "block.gravestone_extended.memorial_cat": "Estatua de gato",
   "block.gravestone_extended.memorial_dog": "Estatua de perro",
 
+  "block.gravestone_extended.night_stone": "Piedra nocturna",
+
   "item.gravestone_extended.cemetery_key": "Cemetery Key",
   "item.gravestone_extended.cemetery_key_server": "Server Cemetery Key",
 
@@ -150,6 +152,7 @@
   "message.gravestone_extended.cemetery_key.player.pet": "Your pets' souls are bound to this cemetery!",
   "message.gravestone_extended.cemetery_key.server": "The souls of all players are bound to this cemetery!",
   "message.gravestone_extended.cemetery_key.server.pet": "The souls of all tamed pets are bound to this cemetery!",
+  "message.gravestone_extended.night_stone": "¡La oscuridad se aproxima!",
 
   "enchantment.gravestone_extended.bone_rain": "Lluvia de hueso",
   "enchantment.gravestone_extended.crimson_copy": "Crimson Copy",

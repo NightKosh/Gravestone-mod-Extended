@@ -13,6 +13,8 @@
   "block.gravestone_extended.memorial_cat": "Статуя кошки",
   "block.gravestone_extended.memorial_dog": "Статуя собаки",
 
+  "block.gravestone_extended.night_stone": "Камень тьмы",
+
   "item.gravestone_extended.cemetery_key": "Кладбищенский ключ",
   "item.gravestone_extended.cemetery_key_server": "Серверный кладбищенский ключ",
 
@@ -150,6 +152,7 @@
   "message.gravestone_extended.cemetery_key.player.pet": "Души твоих питомцев привязаны к этому кладбищу!",
   "message.gravestone_extended.cemetery_key.server": "Души всех игроков на сервере привязаны к этому кладбищу!",
   "message.gravestone_extended.cemetery_key.server.pet": "Души всех питомцев на сервере привязаны к этому кладбищу!",
+  "message.gravestone_extended.night_stone": "Тьма приближается!",
 
   "enchantment.gravestone_extended.bone_rain": "Костяной дождь",
   "enchantment.gravestone_extended.crimson_copy": "Кровавая копия",

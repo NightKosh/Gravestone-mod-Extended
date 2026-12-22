@@ -124,6 +124,7 @@ public class GSETabs {
                         output.accept(GSEBlocks.FROZEN_LAVA.get());
 
                         output.accept(GSEBlocks.PORTAL_CATACOMBS.get());
+                        output.accept(GSEBlocks.NIGHT_STONE.get());
 
                         // pile of bones
                         output.accept(GSEBlocks.PILE_OF_BONES.get());

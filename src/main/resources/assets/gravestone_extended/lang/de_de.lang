@@ -9,9 +9,7 @@ block.execution.stocks.name=Pranger
 block.execution.burning_stake.name=Scheiterhaufen
 
 ## Traps
-block.trap.night.name=Nachtstein
 block.trap.thunder.name=Donnerstein
-block.trap.curse=Die Dunkelheit bricht ein!
 
 ## Corpses
 item.corpse.steve=Steveleiche

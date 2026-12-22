@@ -53,9 +53,19 @@ public class GSEConfigs {
     public static ModConfigSpec.ConfigValue<Boolean> SOPHISTICATED_WOLVES_COMPATIBILITY;
 
     public static ModConfigSpec.ConfigValue<Boolean> DEBUG_MODE;
+    public static ModConfigSpec.BooleanValue ENABLE_NIGHT_STONE;
+    public static ModConfigSpec.BooleanValue SHOW_NIGHT_STONE_MESSAGE;
+    public static ModConfigSpec.BooleanValue CRAFTABLE_NIGHT_STONE;
 
     static {
         BUILDER.push("Configs for Gravestone mod - Extended");
+
+        ENABLE_NIGHT_STONE = BUILDER.comment("Allow Night Stone to change the Overworld time")
+                .define("ENABLE_NIGHT_STONE", true);
+        SHOW_NIGHT_STONE_MESSAGE = BUILDER.comment("Warn the player when Night Stone brings dusk")
+                .define("SHOW_NIGHT_STONE_MESSAGE", true);
+        CRAFTABLE_NIGHT_STONE = BUILDER.comment("Enable the Night Stone recipe on data reload")
+                .define("CRAFTABLE_NIGHT_STONE", true);
 
         // corpses
         CREATE_VILLAGERS_CORPSES = BUILDER.comment("Generate villager corpse item at villager death")
@@ -161,25 +171,18 @@ public class GSEConfigs {
 //
 //    }
 
-    // disable/enable time changing by night stone
-    public static boolean enableNightStone;
     public static boolean enableThunderStone;
-    public static boolean showNightStoneMessage;
     //
 //    private static void otherConfigs() {
 //        // trap blocks
-//        enableNightStone = config.get(Configuration.CATEGORY_GENERAL, "EnableNightStone", true).getBoolean();
 //        enableThunderStone = config.get(Configuration.CATEGORY_GENERAL, "EnableThunderStone", true).getBoolean();
-//        showNightStoneMessage = config.get(Configuration.CATEGORY_GENERAL, "ShowNightStoneMessage", true).getBoolean();
 //
 //    }
 //
     // recipes
-    public static boolean craftableNightStone;
     public static boolean craftableThunderStone;
     //
 //    private static void recipesConfigs() {
-//        craftableNightStone = config.get(CATEGORY_RECIPES, "CraftableNightStone", true).getBoolean();
 //        craftableThunderStone = config.get(CATEGORY_RECIPES, "CraftableThunderStone", true).getBoolean();
 //    }
 //
