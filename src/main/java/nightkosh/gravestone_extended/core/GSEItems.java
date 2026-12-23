@@ -15,11 +15,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import java.util.Map;
+import nightkosh.gravestone_extended.core.GSMaterials.BoneArmorTier;
 import nightkosh.gravestone_extended.item.CemeteryKey;
 import nightkosh.gravestone_extended.item.Corpse;
 import nightkosh.gravestone_extended.item.EnchantedSkeletonSkull;
 import nightkosh.gravestone_extended.item.EnchantedWitherSkull;
 import nightkosh.gravestone_extended.item.FrozenMirror;
+import nightkosh.gravestone_extended.item.armor.bone.ItemBoneHelmet;
+import nightkosh.gravestone_extended.item.armor.bone.ItemBoneChestplate;
+import nightkosh.gravestone_extended.item.armor.bone.ItemBoneLeggings;
+import nightkosh.gravestone_extended.item.armor.bone.ItemBoneBoots;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingBoots;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingChestplate;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingHelmet;
@@ -55,6 +60,24 @@ public class GSEItems {
 
     public static final DeferredHolder<Item, Item> BONE_FISHING_POLE = ITEMS_REGISTER.register("fishing_pole_bone", ItemBoneFishingPole::new);
     public static final DeferredHolder<Item, Item> WITHERED_FISHING_POLE = ITEMS_REGISTER.register("fishing_pole_withered", ItemWitheredFishingPole::new);
+
+    public static final DeferredHolder<Item, Item> BONE_HELMET =
+            ITEMS_REGISTER.register("bone_helmet", () -> new ItemBoneHelmet(BoneArmorTier.BASIC));
+    public static final DeferredHolder<Item, Item> BONE_CHESTPLATE =
+            ITEMS_REGISTER.register("bone_chestplate", () -> new ItemBoneChestplate(BoneArmorTier.BASIC));
+    public static final DeferredHolder<Item, Item> BONE_LEGGINGS =
+            ITEMS_REGISTER.register("bone_leggings", () -> new ItemBoneLeggings(BoneArmorTier.BASIC));
+    public static final DeferredHolder<Item, Item> BONE_BOOTS =
+            ITEMS_REGISTER.register("bone_boots", () -> new ItemBoneBoots(BoneArmorTier.BASIC));
+
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_HELMET =
+            ITEMS_REGISTER.register("netherite_bone_helmet", () -> new ItemBoneHelmet(BoneArmorTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_CHESTPLATE =
+            ITEMS_REGISTER.register("netherite_bone_chestplate", () -> new ItemBoneChestplate(BoneArmorTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_LEGGINGS =
+            ITEMS_REGISTER.register("netherite_bone_leggings", () -> new ItemBoneLeggings(BoneArmorTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_BOOTS =
+            ITEMS_REGISTER.register("netherite_bone_boots", () -> new ItemBoneBoots(BoneArmorTier.NETHERITE));
 
     public static final DeferredHolder<Item, Item> DIVING_HELMET = ITEMS_REGISTER.register("diving_helmet", DivingHelmet::new);
     public static final DeferredHolder<Item, Item> DIVING_CHESTPLATE = ITEMS_REGISTER.register("diving_chestplate", DivingChestplate::new);
@@ -144,12 +167,6 @@ public class GSEItems {
 //    public static final Item BONE_PICKAXE_IRON = new ItemIronBonePickaxe();
 //    public static final Item BONE_PICKAXE_GOLDEN = new ItemGoldenBonePickaxe();
 //    public static final Item BONE_PICKAXE_DIAMOND = new ItemDiamondBonePickaxe();
-//
-//    public static final Item BONE_HELMET = new ItemBoneHelmet();
-//    public static final Item BONE_CHESTPLATE = new ItemBoneChestplate();
-//    public static final Item BONE_LEGGINGS = new ItemBoneLeggings();
-//    public static final Item BONE_BOOTS = new ItemBoneBoots();
-//
 //
 //    public static final Item SWAMP_THING_HELMET = new ItemSwampThingHelmet();
 //    public static final Item SWAMP_THING_CHESTPLATE = new ItemSwampThingChestplate();
