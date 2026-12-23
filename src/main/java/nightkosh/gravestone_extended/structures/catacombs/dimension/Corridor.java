@@ -25,5 +25,6 @@ final class Corridor {
         b.fill(0, 1, 0, 0, 3, 0, BRICK);
         b.fill(4, 1, 0, 4, 3, 0, BRICK);
         b.webs(1, 1, 0, 3, 3, 3);
+        b.bonePiles(1, 1, 4, 4);
     }
 }

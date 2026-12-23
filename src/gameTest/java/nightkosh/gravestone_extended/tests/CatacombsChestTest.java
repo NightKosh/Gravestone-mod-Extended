@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootTable;
+import nightkosh.gravestone_extended.block.pile_of_bones.PileOfBones;
 import nightkosh.gravestone_extended.block_entity.HauntedChestBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
@@ -72,7 +73,8 @@ final class CatacombsChestTest {
                 .forkPositional()
                 .at(pos);
         if (room == RoomType.GRAVE_CORRIDOR && random.nextInt(100) >= 40) {
-            helper.assertTrue(state.isAir() || state.is(Blocks.COBWEB), "Unexpected corridor chest");
+            helper.assertTrue(state.isAir() || state.is(Blocks.COBWEB) || state.getBlock() instanceof PileOfBones,
+                    "Unexpected corridor chest");
             return;
         }
         helper.assertTrue(state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing, "Chest facing at " + pos);

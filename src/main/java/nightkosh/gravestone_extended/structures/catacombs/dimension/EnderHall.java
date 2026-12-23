@@ -51,5 +51,6 @@ final class EnderHall {
             b.spawner(x, 0, 15, EntityTypes.ENDERMAN);
         }
         b.spawner(6, 0, 9, EntityTypes.ENDERMAN);
+        b.bonePiles(1, 1, 11, 17);
     }
 }

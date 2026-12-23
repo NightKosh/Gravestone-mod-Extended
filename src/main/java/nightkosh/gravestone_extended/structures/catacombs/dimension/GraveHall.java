@@ -109,5 +109,6 @@ final class GraveHall {
                 b.grave(x, y, 17, back, HUMAN_GRAVES, RANDOM);
             }
         }
+        b.bonePiles(3, 3, 13, 15);
     }
 }

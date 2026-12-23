@@ -97,6 +97,7 @@ final class Crossing {
                         .get()
                         .defaultBlockState(),
                 6, 1, 6);
+        b.bonePiles(1, 1, 12, 12);
     }
 
 }
