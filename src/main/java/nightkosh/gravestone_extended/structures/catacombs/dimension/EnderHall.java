@@ -1,5 +1,7 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.NIGHT_STONE;
@@ -44,6 +46,10 @@ final class EnderHall {
         b.masonry(5, 1, 18, 7, 3, 18);
         b.fill(5, 1, 0, 7, 3, 0, AIR);
         b.webs(1, 1, 1, 11, 3, 17);
-        // TODO Replace the bases of the four corner pillars and center pillar with Enderman spawners.
+        for (int x : new int[]{3, 9}) {
+            b.spawner(x, 0, 3, EntityTypes.ENDERMAN);
+            b.spawner(x, 0, 15, EntityTypes.ENDERMAN);
+        }
+        b.spawner(6, 0, 9, EntityTypes.ENDERMAN);
     }
 }

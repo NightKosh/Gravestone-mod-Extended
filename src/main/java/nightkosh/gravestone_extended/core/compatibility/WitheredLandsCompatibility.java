@@ -58,6 +58,7 @@ public class WitheredLandsCompatibility extends ACompatibility {
     public static final Identifier MUMMY = fromNamespaceAndPath(WITHERED_LANDS_ID, "mummy");
     public static final Identifier DROWNED_SAILOR = fromNamespaceAndPath(WITHERED_LANDS_ID, "drowned_sailor");
     public static final Identifier PHANTOM_DIVER = fromNamespaceAndPath(WITHERED_LANDS_ID, "phantom_diver");
+    public static final Identifier POSSESSED_ARMOR = fromNamespaceAndPath(WITHERED_LANDS_ID, "possessed_armor");
     public static final Identifier SKELETON = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton");
 
     // effects

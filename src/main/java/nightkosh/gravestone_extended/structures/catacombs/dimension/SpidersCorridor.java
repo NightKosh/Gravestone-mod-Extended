@@ -1,5 +1,7 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import nightkosh.gravestone_extended.core.GSEBlocks;
+
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.NIGHT_STONE;
@@ -27,6 +29,7 @@ final class SpidersCorridor {
         }
         b.masonry(0, 0, 12, 4, 4, 12);
         b.webs(1, 1, 0, 3, 3, 11);
-        // TODO Spider spawner at (2, 1, 6).
+        b.place(GSEBlocks.SPAWNER_SPIDER.get()
+                .defaultBlockState(), 2, 1, 6);
     }
 }

@@ -1,7 +1,13 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import nightkosh.gravestone_extended.core.GSEBlocks;
+
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.Half;
+
+import java.util.List;
 
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
@@ -14,15 +20,27 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 final class Crossing {
+
+    private static List<DeferredHolder<Block, Block>> SPAWNERS = List.of(
+            GSEBlocks.SPAWNER_SKELETON,
+            GSEBlocks.SPAWNER_STRAY,
+            GSEBlocks.SPAWNER_BOGGED,
+            GSEBlocks.SPAWNER_PARCHED,
+            GSEBlocks.SPAWNER_ZOMBIE,
+            GSEBlocks.SPAWNER_HUSK,
+            GSEBlocks.SPAWNER_FROSTBITE,
+            GSEBlocks.SPAWNER_DROWNED,
+            GSEBlocks.SPAWNER_PIGLIN);
+
     private Crossing() {
     }
 
     static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 11, 4, 11, AIR);
         for (int y : new int[]{0, 5}) {
-            var grid = y == 0
-                    ? NIGHT_STONE
-                    : BRICK;
+            var grid = (y == 0) ?
+                    NIGHT_STONE :
+                    BRICK;
             for (int line = 0; line <= 12; line += 4) {
                 b.fill(line, y, 0, line, y, 12, grid);
                 b.fill(1, y, line, 11, y, line, grid);
@@ -74,5 +92,11 @@ final class Crossing {
         b.masonry(12, 1, 5, 12, 3, 7);
         b.fill(5, 1, 0, 7, 3, 0, AIR);
         b.webs(1, 1, 1, 11, 4, 11);
+        var random = b.randomAt(6, 1, 6);
+        b.place(SPAWNERS.get(random.nextInt(SPAWNERS.size()))
+                        .get()
+                        .defaultBlockState(),
+                6, 1, 6);
     }
+
 }

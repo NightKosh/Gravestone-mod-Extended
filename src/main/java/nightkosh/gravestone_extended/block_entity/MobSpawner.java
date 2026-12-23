@@ -192,6 +192,10 @@ public class MobSpawner extends BaseSpawner {
 
                             // custom
                             doAfterSpawn(serverLevel, pos);
+                            // A one-shot spawner can remove itself before the rest of the batch.
+                            if (blockEntity.isRemoved()) {
+                                return;
+                            }
                         }
                     }
                 }
