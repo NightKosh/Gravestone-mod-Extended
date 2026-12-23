@@ -5,6 +5,8 @@ import java.util.function.Supplier;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsStructure;
+import nightkosh.gravestone_extended.structures.catacombs.surface.GraveYard;
+import nightkosh.gravestone_extended.structures.catacombs.surface.GraveYardFeature;
 import nightkosh.gravestone_extended.structures.catacombs.surface.Mausoleum;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntrance;
 import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsEntrance;
@@ -35,6 +37,8 @@ public final class GSEFeatures {
 
     public static final Supplier<StructureType<CatacombsStructure>> CATACOMBS =
             STRUCTURES.register("catacombs", () -> () -> CatacombsStructure.CODEC);
+    public static final Supplier<StructurePieceType> CATACOMBS_GRAVEYARD =
+            PIECES.register("catacombs_graveyard", () -> (context, tag) -> new GraveYard(tag));
     public static final Supplier<StructurePieceType> MAUSOLEUM =
             PIECES.register("mausoleum", () -> (context, tag) -> new Mausoleum(tag));
     public static final Supplier<StructurePieceType> MAUSOLEUM_ENTRANCE =
@@ -56,6 +60,7 @@ public final class GSEFeatures {
         PROCESSORS.register("grave", () -> GraveStructureProcessor.CODEC);
         PROCESSORS.register("memorial", () -> MemorialStructureProcessor.CODEC);
         PROCESSORS.register("abandoned_cemetery", () -> CemeteryProcessor.CODEC);
+        FEATURE_TYPES.register("catacombs_graveyard", () -> GraveYardFeature.CODEC);
         FEATURE_TYPES.register("catacombs_room", () -> CatacombsRoomFeature.CODEC);
         FEATURE_TYPES.register("single_grave", () -> SingleGraveFeature.CODEC);
     }

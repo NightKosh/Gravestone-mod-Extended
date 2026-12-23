@@ -14,27 +14,6 @@ import java.util.List;
  */
 public class GSEConfigs {
 
-    public static final ModConfigSpec.BooleanValue GENERATE_PILES_OF_BONES;
-    public static final List<LevelSize> CATACOMBS_SIZES;
-
-    public record LevelSize(ModConfigSpec.IntValue minimum, ModConfigSpec.IntValue maximum) {
-        private static final int MAX_COMPONENTS = 1024;
-
-        private LevelSize(int level, int min, int max) {
-            this(BUILDER.defineInRange("CATACOMBS_MIN_ROOMS_" + level, min, 1, MAX_COMPONENTS),
-                    BUILDER.defineInRange("CATACOMBS_MAX_ROOMS_" + level, max, 1, MAX_COMPONENTS));
-        }
-
-        public int sample(RandomSource random) {
-            int min = minimum.get();
-            int max = maximum.get();
-            // Legacy upper bound is exclusive. Equal bounds request a fixed size.
-            return max > min ?
-                    min + random.nextInt(max - min) :
-                    min;
-        }
-    }
-
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
@@ -73,6 +52,29 @@ public class GSEConfigs {
 
     // compatibility
     public static ModConfigSpec.ConfigValue<Boolean> SOPHISTICATED_WOLVES_COMPATIBILITY;
+
+    // catacombs
+    public static final ModConfigSpec.BooleanValue GENERATE_CATACOMBS_GRAVEYARD;
+    public static final ModConfigSpec.BooleanValue GENERATE_PILES_OF_BONES;
+    public static final List<LevelSize> CATACOMBS_SIZES;
+
+    public record LevelSize(ModConfigSpec.IntValue minimum, ModConfigSpec.IntValue maximum) {
+        private static final int MAX_COMPONENTS = 1024;
+
+        private LevelSize(int level, int min, int max) {
+            this(BUILDER.defineInRange("CATACOMBS_MIN_ROOMS_" + level, min, 1, MAX_COMPONENTS),
+                    BUILDER.defineInRange("CATACOMBS_MAX_ROOMS_" + level, max, 1, MAX_COMPONENTS));
+        }
+
+        public int sample(RandomSource random) {
+            int min = minimum.get();
+            int max = maximum.get();
+            // Legacy upper bound is exclusive. Equal bounds request a fixed size.
+            return max > min ?
+                    min + random.nextInt(max - min) :
+                    min;
+        }
+    }
 
     public static ModConfigSpec.ConfigValue<Boolean> DEBUG_MODE;
     public static ModConfigSpec.BooleanValue ENABLE_NIGHT_STONE;
@@ -142,6 +144,8 @@ public class GSEConfigs {
                 .define("SOPHISTICATED_WOLVES_COMPATIBILITY", true);
 
         // catacombs
+        GENERATE_CATACOMBS_GRAVEYARD = BUILDER.comment("Generate the graveyard and fence around the mausoleum")
+                .define("GENERATE_CATACOMBS_GRAVEYARD", true);
         GENERATE_PILES_OF_BONES = BUILDER.comment("Generate piles of bones in catacombs rooms and corridors")
                 .define("GENERATE_PILES_OF_BONES", true);
         CATACOMBS_SIZES = List.of(
@@ -164,7 +168,6 @@ public class GSEConfigs {
     public static boolean generateCatacombs;
     public static int maxCatacombsHeight;
     public static double catacombsGenerationChance;
-    public static boolean generateCatacombsGraveyard;
 //
 //    private static void structures() {
 //        // catacombs
@@ -174,7 +177,6 @@ public class GSEConfigs {
 //        generateCatacombs = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GenerateCatacombs", true).getBoolean();
 //        maxCatacombsHeight = config.get(CATEGORY_STRUCTURES_CATACOMBS, "MaximumCatacombsGenerationHeight", 75).getInt();
 //        catacombsGenerationChance = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsGenerationChance", CatacombsGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
-//        generateCatacombsGraveyard = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GenerateCatacombsGraveyard", true).getBoolean();
 //    }
 
     public static boolean enableThunderStone;
