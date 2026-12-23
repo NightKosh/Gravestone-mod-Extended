@@ -66,10 +66,21 @@ public class GSETabs {
                         output.accept(GSEItems.BONE_CHESTPLATE.get());
                         output.accept(GSEItems.BONE_LEGGINGS.get());
                         output.accept(GSEItems.BONE_BOOTS.get());
+
                         output.accept(GSEItems.NETHERITE_BONE_HELMET.get());
                         output.accept(GSEItems.NETHERITE_BONE_CHESTPLATE.get());
                         output.accept(GSEItems.NETHERITE_BONE_LEGGINGS.get());
                         output.accept(GSEItems.NETHERITE_BONE_BOOTS.get());
+
+                        output.accept(GSEItems.MUMMY_HELMET.get());
+                        output.accept(GSEItems.MUMMY_CHESTPLATE.get());
+                        output.accept(GSEItems.MUMMY_LEGGINGS.get());
+                        output.accept(GSEItems.MUMMY_BOOTS.get());
+
+                        output.accept(GSEItems.SWAMP_THING_HELMET.get());
+                        output.accept(GSEItems.SWAMP_THING_CHESTPLATE.get());
+                        output.accept(GSEItems.SWAMP_THING_LEGGINGS.get());
+                        output.accept(GSEItems.SWAMP_THING_BOOTS.get());
 
                         output.accept(GSEItems.DIVING_HELMET.get());
                         output.accept(GSEItems.DIVING_CHESTPLATE.get());

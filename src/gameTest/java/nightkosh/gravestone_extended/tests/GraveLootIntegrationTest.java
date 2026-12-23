@@ -46,6 +46,7 @@ public class GraveLootIntegrationTest {
         DeferredRegister<Consumer<GameTestHelper>> functions =
                 DeferredRegister.create(Registries.TEST_FUNCTION, "gravestone_loot_tests");
         functions.register("bone_armor", () -> BoneArmorTest::check);
+        functions.register("costumes", () -> CostumeTest::check);
         functions.register("composition", () -> GraveLootIntegrationTest::checkComposition);
         functions.register("names", () -> GraveNamesIntegrationTest::check);
         functions.register("mausoleum", () -> MausoleumTest::check);

@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid_leggings": [
+      { "texture": "gravestone_extended:swamp_thing_costume/leggings" }
+    ],
+    "humanoid_baby": [
+      { "texture": "gravestone_extended:swamp_thing_costume/leggings" }
+    ]
+  }
+}
