@@ -130,6 +130,7 @@ final class MausoleumTest {
 
     private static void verifyMaze(GameTestHelper helper, ServerLevel caves, Construction job) {
         for (var room : job.rooms()) {
+            CatacombsDimensionTest.checkPortalOpenings(helper, caves, room);
             CatacombsDimensionTest.checkGraves(helper, caves, room);
             CatacombsDimensionTest.checkStatues(helper, caves, room);
             CatacombsDimensionTest.checkSpawners(helper, caves, room);
