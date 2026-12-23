@@ -22,8 +22,8 @@ public final class OpenedGraveIntegrationTest {
             prepare(helper, origin);
             helper.assertTrue(feature.place(level, level.getChunkSource()
                     .getGenerator(), RandomSource.create(seed), origin), "Opened grave placement failed");
-            helper.assertTrue(level.getBlockEntity(origin) instanceof GraveStoneBlockEntity,
-                    "Missing grave block entity");
+            helper.assertTrue(level.getBlockEntity(origin) instanceof GraveStoneBlockEntity generatedGrave &&
+                    generatedGrave.isSpawner(), "Inactive or missing grave at " + origin);
             var facing = level.getBlockState(origin)
                     .getValue(BlockGraveStone.FACING);
             directions.add(facing);

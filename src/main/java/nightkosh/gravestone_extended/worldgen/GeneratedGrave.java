@@ -94,6 +94,7 @@ record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> item
     }
 
     void fill(GraveStoneBlockEntity grave) {
+        grave.setSpawner(true);
         grave.setOwner("");
         grave.setDeathMessageJson(messageJson);
         grave.setAge(0);
