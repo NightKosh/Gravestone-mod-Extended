@@ -2,12 +2,16 @@ package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,6 +21,7 @@ import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentTyp
 import nightkosh.gravestone_extended.worldgen.SingleGraveFeature;
 import nightkosh.gravestone_extended.worldgen.GeneratedStatue;
 import nightkosh.gravestone_extended.core.GSEBlocks;
+import nightkosh.gravestone_extended.core.GSLootTables;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
@@ -150,6 +155,15 @@ public final class RoomBuilder {
     void chest(int x, int y, int z, Direction facing) {
         var pos = position(x - radius, y - type.belowFloor, z);
         CatacombsChest.place(level, pos, facing, type, randomAt(x, y, z));
+    }
+
+    void dispenser(int x, int y, int z, Direction facing) {
+        var pos = position(x - radius, y - type.belowFloor, z);
+        var state = Blocks.DISPENSER.defaultBlockState()
+                .setValue(DispenserBlock.FACING, facing);
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        var loot = ResourceKey.create(Registries.LOOT_TABLE, GSLootTables.CATACOMBS_TRAP_DISPENSER);
+        RandomizableContainer.setBlockEntityLootTable(level, randomAt(x, y, z), pos, loot);
     }
 
     void spawner(int x, int y, int z, EntityType<?> mob) {

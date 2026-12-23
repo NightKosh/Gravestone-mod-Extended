@@ -1,7 +1,6 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.TripWireHookBlock;
 
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
@@ -31,17 +30,15 @@ final class TrapCorridor {
         b.place(Blocks.STONE_BRICKS.defaultBlockState(), 0, 1, 2);
         b.place(Blocks.STONE_BRICKS.defaultBlockState(), 6, 1, 2);
         var hook = Blocks.TRIPWIRE_HOOK.defaultBlockState();
-        var dispenser = Blocks.DISPENSER.defaultBlockState();
         var towardRight = b.right();
         var towardLeft = towardRight.getOpposite();
-        b.place(dispenser.setValue(DispenserBlock.FACING, towardRight), 0, 2, 2);
-        b.place(dispenser.setValue(DispenserBlock.FACING, towardLeft), 6, 2, 2);
+        b.dispenser(0, 2, 2, towardRight);
+        b.dispenser(6, 2, 2, towardLeft);
         b.place(AIR, 1, 2, 2);
         b.place(AIR, 5, 2, 2);
         b.place(hook.setValue(TripWireHookBlock.FACING, towardRight), 1, 1, 2);
         b.place(hook.setValue(TripWireHookBlock.FACING, towardLeft), 5, 1, 2);
         b.fill(2, 1, 2, 4, 1, 2, Blocks.TRIPWIRE.defaultBlockState());
         b.webs(2, 1, 0, 4, 3, 3);
-        // TODO Supply the dispensers when restoring trap contents.
     }
 }

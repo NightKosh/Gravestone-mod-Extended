@@ -12,6 +12,8 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
  */
 public class GSLootTables {
 
+    public static final Identifier CATACOMBS_TRAP_DISPENSER = fromNamespaceAndPath(ModInfo.ID, "catacombs/trap_dispenser");
+
     //graves
     public static final Identifier GRAVE = fromNamespaceAndPath(ModInfo.ID, "graves/grave");
 

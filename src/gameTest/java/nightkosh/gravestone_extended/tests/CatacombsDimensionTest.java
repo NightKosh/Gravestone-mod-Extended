@@ -19,7 +19,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import nightkosh.gravestone_extended.core.GSLootTables;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
@@ -122,14 +127,7 @@ final class CatacombsDimensionTest {
                     case CORRIDOR -> expect(helper, level, origin, GSEBlocks.NIGHT_STONE.get());
                     case GRAVE_CORRIDOR -> expect(helper, level, origin.relative(direction, 2)
                             .relative(right, 2), Blocks.NETHER_BRICKS);
-                    case TRAP_CORRIDOR -> {
-                        var dispenser = origin.relative(direction, 2)
-                                .relative(right, -3)
-                                .above(2);
-                        expect(helper, level, dispenser, Blocks.DISPENSER);
-                        helper.assertTrue(level.getBlockState(dispenser)
-                                .getValue(DispenserBlock.FACING) == right, "Dispenser facing");
-                    }
+                    case TRAP_CORRIDOR -> checkDispensers(helper, level, room, true);
                     case SPIDERS_CORRIDOR -> expect(helper, level, origin.relative(direction, 8),
                             GSEBlocks.NIGHT_STONE.get());
                     case CROSSING -> expect(helper, level, origin.relative(direction, 6)
@@ -197,6 +195,49 @@ final class CatacombsDimensionTest {
             level.getServer()
                     .getPlayerList()
                     .remove(player);
+        }
+    }
+
+    static void checkDispensers(GameTestHelper helper, ServerLevel level, Room room, boolean fire) {
+        var right = room.forward()
+                .getClockWise();
+        var center = room.entrance()
+                .relative(room.forward(), 2)
+                .above(2);
+        for (int side : new int[]{-3, 3}) {
+            var pos = center.relative(right, side);
+            var facing = side < 0
+                    ? right
+                    : right.getOpposite();
+            expect(helper, level, pos, Blocks.DISPENSER);
+            var state = level.getBlockState(pos);
+            helper.assertTrue(state.getValue(DispenserBlock.FACING) == facing, "Dispenser facing");
+            if (level.getBlockEntity(pos) instanceof DispenserBlockEntity dispenser) {
+                var key = dispenser.getLootTable();
+                helper.assertTrue(key != null && GSLootTables.CATACOMBS_TRAP_DISPENSER.equals(key.identifier()),
+                        "Missing trap loot table at " + pos);
+                if (fire) {
+                    var potions = java.util.Set.of(Potions.LONG_POISON, Potions.STRONG_HARMING,
+                            Potions.LONG_WEAKNESS, Potions.LONG_SLOWNESS, Potions.LONG_INVISIBILITY);
+                    int total = 0;
+                    for (int slot = 0; slot < dispenser.getContainerSize(); slot++) {
+                        var stack = dispenser.getItem(slot);
+                        var contents = stack.get(DataComponents.POTION_CONTENTS);
+                        helper.assertTrue(stack.is(Items.SPLASH_POTION) || stack.is(Items.LINGERING_POTION),
+                                "Expected a throwable potion at " + pos + " slot " + slot);
+                        helper.assertTrue(contents != null && potions.stream()
+                                .anyMatch(contents::is), "Unexpected trap potion " + stack);
+                        helper.assertTrue(stack.getCount() >= 1 && stack.getCount() <= 5 &&
+                                stack.getMaxStackSize() == 5, "Invalid potion stack " + stack);
+                        total += stack.getCount();
+                    }
+                    state.tick(level, pos, level.getRandom());
+                    int remaining = dispenser.countItem(Items.SPLASH_POTION) + dispenser.countItem(Items.LINGERING_POTION);
+                    helper.assertTrue(remaining == total - 1, "Dispenser failed to fire at " + pos);
+                }
+            } else {
+                helper.fail("Missing dispenser at " + pos);
+            }
         }
     }
 
