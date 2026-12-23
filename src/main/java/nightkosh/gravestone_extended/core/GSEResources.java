@@ -10,7 +10,7 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GSEResources {//TODO extends nightkosh.gravestone.core.Resources{
+public class GSEResources {
 
     protected static final String ENTITY_LOCATION = ":textures/entity/";
     protected static final String PROJECTILE_LOCATION = "projectile/";
@@ -124,50 +124,6 @@ public class GSEResources {//TODO extends nightkosh.gravestone.core.Resources{
 
     // models - parts
     public static final Identifier CREEPER_AURA = fromNamespaceAndPath(ModInfo.ID, "textures/entity/creeper/creeper_armor.png");
-    // armor
-    public static final Identifier WOODEN_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "wooden.png");
-    public static final Identifier SANDSTONE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "sandstone.png");
-    public static final Identifier RED_SANDSTONE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "redsandstone.png");
-    public static final Identifier STONE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "stone.png");
-    public static final Identifier DIORITE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "diorite.png");
-    public static final Identifier ANDESITE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "andesite.png");
-    public static final Identifier GRANITE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "granite.png");
-    public static final Identifier IRON_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "iron.png");
-    public static final Identifier GOLDEN_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "golden.png");
-    public static final Identifier DIAMOND_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "diamond.png");
-    public static final Identifier EMERALD_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "emerald.png");
-    public static final Identifier LAPIS_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "lapis.png");
-    public static final Identifier REDSTONE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "redstone.png");
-    public static final Identifier OBSIDIAN_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "obsidian.png");
-    public static final Identifier QUARTZ_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "quartz.png");
-    public static final Identifier PRIZMARINE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "prizmarine.png");
-    public static final Identifier ICE_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "ice.png");
-    public static final Identifier MOSSY_ARMOR = fromNamespaceAndPath(ModInfo.ID, ARMOR_LOCATION + "mossy.png");
-    // small pedestal
-    public static final Identifier SMALL_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, MEMORIALS_LOCATION + "modelsmallpedestal.png");
-    // big pedestals
-    public static final Identifier MEMORIAL_WOODEN_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "wooden.png");
-    public static final Identifier MEMORIAL_SANDSTONE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "sandstone.png");
-    public static final Identifier MEMORIAL_RED_SANDSTONE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "redsandstone.png");
-    public static final Identifier MEMORIAL_STONE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "stone.png");
-    public static final Identifier MEMORIAL_DIORITE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "diorite.png");
-    public static final Identifier MEMORIAL_ANDESITE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "andesite.png");
-    public static final Identifier MEMORIAL_GRANITE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "granite.png");
-    public static final Identifier MEMORIAL_IRON_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "iron.png");
-    public static final Identifier MEMORIAL_GOLDEN_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "golden.png");
-    public static final Identifier MEMORIAL_DIAMOND_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "diamond.png");
-    public static final Identifier MEMORIAL_EMERALD_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "emerald.png");
-    public static final Identifier MEMORIAL_LAPIS_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "lapis.png");
-    public static final Identifier MEMORIAL_REDSTONE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "redstone.png");
-    public static final Identifier MEMORIAL_OBSIDIAN_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "obsidian.png");
-    public static final Identifier MEMORIAL_QUARTZ_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "quartz.png");
-    public static final Identifier MEMORIAL_PRIZMARINE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "prizmarine.png");
-    public static final Identifier MEMORIAL_ICE_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "ice.png");
-    public static final Identifier MEMORIAL_MOSSY_BIG_PEDESTAL = fromNamespaceAndPath(ModInfo.ID, PEDESTALS_LOCATION + "mossy.png");
-
-    // haunted chest
-    public static final Identifier CHRISTMAS_CHEST = fromNamespaceAndPath(ModInfo.ID, "textures/entity/chest/christmas.png");
-    public static final Identifier DEFAULT_CHEST = fromNamespaceAndPath(ModInfo.ID, "textures/entity/chest/normal.png");
 
     // bone hook
     public static final Identifier BONE_HOOK = fromNamespaceAndPath(ModInfo.ID, PROJECTILE_LOCATION + "bone_hook.png");

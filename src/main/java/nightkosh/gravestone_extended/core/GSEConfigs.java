@@ -172,17 +172,6 @@ public class GSEConfigs {
         SPEC = BUILDER.build();
     }
 
-    //TODO
-    // catacombs
-    public static List<Integer> structuresDimensionIds;
-//
-//    private static void structures() {
-//        // catacombs
-//        structuresDimensionIds = ConfigsHelper.getDimensionList(config, CATEGORY_STRUCTURES_CATACOMBS, "StructuresDimensionIds", GraveStoneWorldGenerator.DEFAULT_DIMENSION_ID,
-//                "List of dimension id in which structures generation is allowed. \"dimension_id_1;dimension_id_2;.....\".");
-//
-//        catacombsGenerationChance = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsGenerationChance", CatacombsGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
-//    }
 //TODO
 //    public static boolean enableThunderStone;
 //    public static boolean craftableThunderStone;

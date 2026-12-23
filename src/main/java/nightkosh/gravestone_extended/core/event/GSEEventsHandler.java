@@ -19,16 +19,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  */
 @EventBusSubscriber(modid = ModInfo.ID)
 public class GSEEventsHandler {
-
-//        //TODO
-//    @SubscribeEvent(priority = EventPriority.HIGHEST)
-//    public void onPlayerClone(PlayerEvent.Clone event) {
-//        if (event.isWasDeath()) {
-//            CemeteryHelper.cloneCemetery(event.getOriginal(), event.getEntity());
-//        }
-//    }
-//
-//    // Hopefully ensure we capture items before other things do (set to high so other mods can run before if they have more specialness
+//TODO    // Hopefully ensure we capture items before other things do (set to high so other mods can run before if they have more specialness
 //    @SubscribeEvent(priority = EventPriority.LOWEST)
 //    public void onEntityLivingDeath(LivingDeathEvent event) {
 ////        if (FMLCommonHandler.instance().getEffectiveSide().isServer()) {
