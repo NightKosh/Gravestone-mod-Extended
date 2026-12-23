@@ -158,8 +158,8 @@ public class GraveLootIntegrationTest {
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             helper.assertTrue(feature.place(level, level.getChunkSource()
                     .getGenerator(), random, pos), "Manual grave placement failed");
-            helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity,
-                    "Generated grave is missing its block entity");
+            helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity generatedGrave &&
+                    generatedGrave.isSpawner(), "Inactive or missing grave at " + pos);
             if (level.getBlockState(pos)
                     .getValue(BlockGraveStone.FLOWER) != FlowerType.NONE) {
                 decoratedGraves++;

@@ -98,6 +98,7 @@ public final class VillageCemeteryTest {
             // The entrance may face any direction. Cover the full 11 x 9 template in every rotation.
             for (var pos : BlockPos.betweenClosed(entrance.offset(-10, 0, -10), entrance.offset(10, 0, 10))) {
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
+                    helper.assertTrue(entity.isSpawner(), "Inactive cemetery grave at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), commandId + " missing message");
                     helper.assertTrue(!entity.getInventory()
@@ -198,6 +199,7 @@ public final class VillageCemeteryTest {
                         }
                     }
                     if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
+                        helper.assertTrue(entity.isSpawner(), "Inactive cemetery grave at " + pos);
                         helper.assertTrue(!entity.getDeathMessageJson()
                                 .isBlank(), "Missing grave message");
                         helper.assertTrue(!entity.getInventory()
@@ -292,6 +294,16 @@ public final class VillageCemeteryTest {
         helper.assertTrue(JigsawPlacement.generateJigsaw(level, pool,
                 Identifier.withDefaultNamespace("building_entrance"), 1, entrance.above(), false),
                 "Could not place " + id);
+        // All five house templates contain seven display graves, including the abandoned variants.
+        int displayGraves = 0;
+        for (var pos : BlockPos.betweenClosed(entrance.offset(-16, -2, -16), entrance.offset(16, 8, 16))) {
+            if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
+                helper.assertTrue(!grave.isSpawner(), id + " has a spawning grave at " + pos);
+                displayGraves++;
+                level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            }
+        }
+        helper.assertTrue(displayGraves == 7, id + " placed " + displayGraves + " display graves");
     }
 
 }

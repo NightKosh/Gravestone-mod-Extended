@@ -421,6 +421,7 @@ final class CatacombsDimensionTest {
                             grave.graveType != EnumGraveType.HORSE_GRAVE_STONE, "Unexpected pet grave at " + pos);
                 }
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
+                    helper.assertTrue(entity.isSpawner(), "Inactive catacombs grave at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), "Missing inscription at " + pos);
                     helper.assertTrue(!entity.getInventory()
