@@ -62,16 +62,28 @@ public class GSETabs {
                         output.accept(GSEItems.BONE_FISHING_POLE.get());
                         output.accept(GSEItems.WITHERED_FISHING_POLE.get());
 
+                        output.accept(GSEItems.BONE_HELMET.get());
+                        output.accept(GSEItems.BONE_CHESTPLATE.get());
+                        output.accept(GSEItems.BONE_LEGGINGS.get());
+                        output.accept(GSEItems.BONE_BOOTS.get());
+                        output.accept(GSEItems.NETHERITE_BONE_HELMET.get());
+                        output.accept(GSEItems.NETHERITE_BONE_CHESTPLATE.get());
+                        output.accept(GSEItems.NETHERITE_BONE_LEGGINGS.get());
+                        output.accept(GSEItems.NETHERITE_BONE_BOOTS.get());
+
                         output.accept(GSEItems.DIVING_HELMET.get());
                         output.accept(GSEItems.DIVING_CHESTPLATE.get());
                         output.accept(GSEItems.DIVING_LEGGINGS.get());
                         output.accept(GSEItems.DIVING_BOOTS.get());
 
-                        output.accept(GSEItems.SLIME_CHUNK.get());
+                        // keys
                         output.accept(GSEItems.CEMETERY_KEY.get());
                         if (parameters.hasPermissions()) {
                             output.accept(GSEItems.CEMETERY_KEY_SERVER.get());
                         }
+
+                        // compasses
+                        output.accept(GSEItems.SLIME_CHUNK.get());
                         output.accept(GSEItems.IMP_SKULL.get());
                         output.accept(GSEItems.ENDER_SKULL.get());
                         output.accept(GSEItems.FROZEN_MIRROR.get());

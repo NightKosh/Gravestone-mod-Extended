@@ -25,6 +25,14 @@
       "gravestone_extended:pile_of_bones/piles_to_bones",
       "gravestone_extended:pile_of_bones/pile_of_bones_from_block",
       "gravestone_extended:pile_of_bones/pile_of_bones_with_skull",
+      "gravestone_extended:armor/bone/helmet",
+      "gravestone_extended:armor/bone/chestplate",
+      "gravestone_extended:armor/bone/leggings",
+      "gravestone_extended:armor/bone/boots",
+      "gravestone_extended:armor/bone/netherite_helmet",
+      "gravestone_extended:armor/bone/netherite_chestplate",
+      "gravestone_extended:armor/bone/netherite_leggings",
+      "gravestone_extended:armor/bone/netherite_boots",
       "gravestone_extended:weapon/bone_shield"
     ]
   }

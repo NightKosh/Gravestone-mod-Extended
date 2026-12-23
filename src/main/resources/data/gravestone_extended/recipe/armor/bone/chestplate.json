@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "b b",
+    "pbp",
+    "pbp"
+  ],
+  "key": {
+    "b": "gravestone_extended:bone_block",
+    "p": "gravestone_extended:pile_of_bones"
+  },
+  "result": {
+    "id": "gravestone_extended:bone_chestplate"
+  }
+}

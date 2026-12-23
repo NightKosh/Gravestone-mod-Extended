@@ -32,6 +32,11 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import nightkosh.gravestone_extended.core.*;
 import nightkosh.gravestone_extended.helper.FogHandler;
+import nightkosh.gravestone_extended.models.armor.bone.BoneArmorExtension;
+import nightkosh.gravestone_extended.models.armor.bone.ModelBoneHelmet;
+import nightkosh.gravestone_extended.models.armor.bone.ModelBoneChestplate;
+import nightkosh.gravestone_extended.models.armor.bone.ModelBoneLeggings;
+import nightkosh.gravestone_extended.models.armor.bone.ModelBoneBoots;
 import nightkosh.gravestone_extended.models.armor.phantom_diver_costume.DivingHelmetModel;
 import nightkosh.gravestone_extended.particle.*;
 import nightkosh.gravestone_extended.renderer.item.SlimeChunkPulse;
@@ -67,20 +72,21 @@ public class GSEEventsClient {
 
     @SubscribeEvent
     public static void onRenderFog(ViewportEvent.RenderFog event) {
-        if (GSEConfigs.GRAVES_FOG_ENABLED.get() &&
-                FogHandler.currentFog > 0 &&
-                event.getEnvironment() instanceof AtmosphericFogEnvironment) {
-            float far = Mth.lerp(FogHandler.currentFog, FogHandler.MAX_FOG_DISTANCE, FogHandler.MIN_FOG_DISTANCE);
+        var camera = event.getCamera();
+        var entity = camera.entity();
+        if (entity == null || !GSEConfigs.GRAVES_FOG_ENABLED.get() ||
+                !(event.getEnvironment() instanceof AtmosphericFogEnvironment)) {
+            return;
+        }
+        float density = FogHandler.density(entity.level());
+        if (density > 0) {
+            float far = Mth.lerp(density, FogHandler.MAX_FOG_DISTANCE, FogHandler.MIN_FOG_DISTANCE);
 
             event.setNearPlaneDistance(Math.max(0, far * 0.25F));
             event.setFarPlaneDistance(Math.min(far, event.getFarPlaneDistance()));
 
-            var camera = event.getCamera();
-            var entity = camera.entity();
-            if (entity != null) {
-                float brightness = FogHandler.fogBrightness(entity, camera.blockPosition(), event.getPartialTick());
-                event.getFogData().color.mul(brightness, brightness, brightness, 1.0F);
-            }
+            float brightness = FogHandler.fogBrightness(entity, camera.blockPosition(), event.getPartialTick());
+            event.getFogData().color.mul(brightness, brightness, brightness, 1);
         }
     }
 
@@ -126,11 +132,24 @@ public class GSEEventsClient {
         if (GSEConfigs.DEBUG_MODE.get()) {
             LOGGER.info("EntityRenderersEvent.RegisterLayerDefinitions event triggered");
         }
+        event.registerLayerDefinition(ModelBoneHelmet.LAYER, ModelBoneHelmet::createLayerDefinition);
+        event.registerLayerDefinition(ModelBoneChestplate.LAYER, ModelBoneChestplate::createLayerDefinition);
+        event.registerLayerDefinition(ModelBoneLeggings.LAYER, ModelBoneLeggings::createLayerDefinition);
+        event.registerLayerDefinition(ModelBoneBoots.LAYER, ModelBoneBoots::createLayerDefinition);
         event.registerLayerDefinition(DivingHelmetModel.LAYER, DivingHelmetModel::createLayerDefinition);
     }
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new BoneArmorExtension(ModelBoneHelmet.LAYER),
+                GSEItems.BONE_HELMET.get(), GSEItems.NETHERITE_BONE_HELMET.get());
+        event.registerItem(new BoneArmorExtension(ModelBoneChestplate.LAYER),
+                GSEItems.BONE_CHESTPLATE.get(), GSEItems.NETHERITE_BONE_CHESTPLATE.get());
+        event.registerItem(new BoneArmorExtension(ModelBoneLeggings.LAYER),
+                GSEItems.BONE_LEGGINGS.get(), GSEItems.NETHERITE_BONE_LEGGINGS.get());
+        event.registerItem(new BoneArmorExtension(ModelBoneBoots.LAYER),
+                GSEItems.BONE_BOOTS.get(), GSEItems.NETHERITE_BONE_BOOTS.get());
+
         event.registerItem(new IClientItemExtensions() {
 
             private DivingHelmetModel<?> cached;
