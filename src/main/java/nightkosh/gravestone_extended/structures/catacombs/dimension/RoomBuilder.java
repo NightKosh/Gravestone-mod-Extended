@@ -27,6 +27,8 @@ import nightkosh.gravestone_extended.core.GSLootTables;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
+import java.util.List;
+
 /**
  * Gravestone mod - Extended
  *
@@ -38,6 +40,21 @@ public final class RoomBuilder {
     static final int BONE_LEVEL = 3;
     private static final int SKULL_FREQUENCY = 5;
     private static final int CRAWLER_PERCENT = 60;
+    private record CrawlerBlocks(Block plain, Block skull) {
+    }
+
+    private static final List<CrawlerBlocks> CRAWLERS = List.of(
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_SKELETON_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_SKELETON_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_STRAY_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_STRAY_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_BOGGED_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_BOGGED_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_PARCHED_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_PARCHED_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_WITHER_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_WITHER_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_ZOMBIE_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_ZOMBIE_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_HUSK_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_HUSK_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_FROSTBITE_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_FROSTBITE_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_DROWNED_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_DROWNED_CRAWLER.get()),
+            new CrawlerBlocks(GSEBlocks.BONE_BLOCK_PIGLIN_CRAWLER.get(), GSEBlocks.BONE_BLOCK_SKULL_PIGLIN_CRAWLER.get()));
+
     private static final float EXTRA_SPIDER_WEBS = 0.3F;
     private static final Block[] VALUABLES = {
             Blocks.GOLD_BLOCK, Blocks.LAPIS_BLOCK, Blocks.REDSTONE_BLOCK,
@@ -62,8 +79,7 @@ public final class RoomBuilder {
         this.room = room;
         type = room.type();
         random = RandomSource.create(level.getSeed() + Mth.getSeed(room.entrance()));
-        right = room.forward()
-                .getClockWise();
+        right = room.forward().getClockWise();
         radius = type.width / 2;
     }
 
@@ -79,8 +95,7 @@ public final class RoomBuilder {
         if (!fits()) {
             return false;
         }
-        for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(),
-                box.maxX(), box.maxY(), box.maxZ())) {
+        for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             if (!level.getBlockState(pos)
                     .is(Blocks.BEDROCK)) {
                 return false;
@@ -139,8 +154,7 @@ public final class RoomBuilder {
                         .relative(room.forward(), -2)
                         .relative(right, x)
                         .above(y);
-                if (level.getBlockState(inner)
-                        .is(Blocks.IRON_BARS)) {
+                if (level.getBlockState(inner).is(Blocks.IRON_BARS)) {
                     level.setBlock(inner, AIR, Block.UPDATE_CLIENTS);
                 }
             }
@@ -278,18 +292,20 @@ public final class RoomBuilder {
             return CatacombsPiece.stoneBrick(random);
         }
         boolean skull = random.nextInt(SKULL_FREQUENCY) == 0;
-        boolean crawler = random.nextInt(100) < CRAWLER_PERCENT;
-        if (skull) {
-            return crawler
-                    ? GSEBlocks.BONE_BLOCK_SKULL_SKELETON_CRAWLER.get()
-                            .defaultBlockState()
-                    : GSEBlocks.BONE_BLOCK_SKULL.get()
-                            .defaultBlockState();
+        int roll = random.nextInt(100);
+        if (roll < CRAWLER_PERCENT) {
+            // The same 60 successful rolls give each of the ten variants six outcomes.
+            // Reusing the roll preserves the seeded positions of skulls, crawlers and decorations.
+            var variant = CRAWLERS.get(roll % CRAWLERS.size());
+            var block = skull ?
+                    variant.skull() :
+                    variant.plain();
+            return block.defaultBlockState();
         }
-        return crawler
-                ? GSEBlocks.BONE_BLOCK_SKELETON_CRAWLER.get()
-                        .defaultBlockState()
-                : GSEBlocks.BONE_BLOCK.get()
-                        .defaultBlockState();
+        var block = skull ?
+                GSEBlocks.BONE_BLOCK_SKULL :
+                GSEBlocks.BONE_BLOCK;
+        return block.get()
+                .defaultBlockState();
     }
 }
