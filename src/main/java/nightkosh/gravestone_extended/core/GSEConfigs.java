@@ -37,6 +37,7 @@ public class GSEConfigs {
     public static ModConfigSpec.ConfigValue<Boolean> SPAWN_MOBS_BY_GRAVES;
     public static ModConfigSpec.ConfigValue<Integer> GRAVE_MAX_SPAWN_DELAY;
     public static ModConfigSpec.ConfigValue<Boolean> SPAWN_MOB_AT_GRAVE_DESTRUCTION;
+    public static ModConfigSpec.IntValue GROUPED_GRAVE_SPAWN_CHANCE;
 
     // haunted chests
     public static ModConfigSpec.BooleanValue REPLACE_HAUNTED_CHEST;
@@ -126,6 +127,8 @@ public class GSEConfigs {
         SPAWN_MOBS_BY_GRAVES = BUILDER.define("GRAVES_SPAWN_MOBS", true);
         GRAVE_MAX_SPAWN_DELAY = BUILDER.defineInRange("GRAVE_MAX_SPAWN_DELAY", GraveStoneSpawn.MAX_DELAY, 600, 10000);
         SPAWN_MOB_AT_GRAVE_DESTRUCTION = BUILDER.define("SPAWN_MOB_AT_GRAVE_DESTRUCTION", true);
+        GROUPED_GRAVE_SPAWN_CHANCE = BUILDER.comment("Percent chance per grave when its catacombs group activates")
+                .defineInRange("GROUPED_GRAVE_SPAWN_CHANCE", 80, 0, 100);
 
         // haunted chests
         REPLACE_HAUNTED_CHEST = BUILDER.comment("Replace a haunted chest with an ordinary chest after activation")

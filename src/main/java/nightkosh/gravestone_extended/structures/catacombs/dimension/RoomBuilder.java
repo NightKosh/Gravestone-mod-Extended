@@ -198,7 +198,8 @@ public final class RoomBuilder {
 
     void grave(int x, int y, int z, Direction facing, EnumGraveTypeByEntity pool, GraveContentType content) {
         var pos = position(x - radius, y - type.belowFloor, z);
-        SingleGraveFeature.placeInStructure(level, pos, facing, pool, content);
+        var center = room.entrance().relative(room.forward(), type.length / 2);
+        SingleGraveFeature.placeInStructure(level, pos, facing, pool, content, center);
     }
 
     void place(BlockState state, int x, int y, int z) {

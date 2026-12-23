@@ -13,6 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import nightkosh.gravestone_extended.block_entity.GraveSpawnManager;
 import nightkosh.gravestone_extended.dimension.catacombs.ChunkGeneratorCatacombs;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground.Construction;
 
@@ -28,6 +29,13 @@ public final class GSDimensions {
     private static final String CATACOMBS_PATH = "catacombs";
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModInfo.ID);
+    public static final Supplier<AttachmentType<BlockPos>> GRAVE_GROUP_CENTER =
+            ATTACHMENTS.register("grave_group_center", () -> AttachmentType.builder(() -> BlockPos.ZERO)
+                    .serialize(BlockPos.CODEC.fieldOf("center"))
+                    .build());
+    public static final Supplier<AttachmentType<GraveSpawnManager>> GRAVE_SPAWN_MANAGER =
+            ATTACHMENTS.register("grave_spawn_manager", () -> AttachmentType.builder(GraveSpawnManager::new)
+                    .build());
     public static final Supplier<AttachmentType<List<Construction>>> CATACOMBS_QUEUE =
             ATTACHMENTS.register("catacombs_queue", () -> AttachmentType.<List<Construction>>builder(() -> List.of())
                     .serialize(Construction.CODEC.listOf()

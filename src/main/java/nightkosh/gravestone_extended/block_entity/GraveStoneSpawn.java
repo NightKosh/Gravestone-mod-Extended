@@ -7,6 +7,7 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSDimensions;
@@ -49,10 +50,10 @@ public class GraveStoneSpawn extends MobSpawner {
 
     private final GraveStoneBlockEntity grave;
 
-    private static final int MIN_DELAY = 500;
+    static final int MIN_DELAY = 500;
     public static final int MAX_DELAY = 1000;
     private static final int BASE_DELAY = 600;
-    private static final int PLAYER_RANGE = 35;
+    static final int PLAYER_RANGE = 35;
     private static final int MAX_NEARBY_ENTITIES = 3;
 
     public GraveStoneSpawn(GraveStoneBlockEntity grave) {
@@ -63,13 +64,16 @@ public class GraveStoneSpawn extends MobSpawner {
     @Override
     public void serverTick(@NotNull ServerLevel serverLevel, @NotNull BlockPos pos) {
         if (this.grave != null && this.grave.isSpawner()) {
-            //TODO
-//            if (spawnerEntity.haveSpawnerHelper()) {
-//                if (((EntityGroupOfGravesMobSpawnerHelper) spawnerEntity.getSpawnerHelper()).canMobsBeSpawned()) {
-//                    getAndSpawnMob();
-//                }
-//            } else
-            if (GSEConfigs.SPAWN_MOBS_BY_GRAVES.get() &&
+            var center = grave.getExistingDataOrNull(GSDimensions.GRAVE_GROUP_CENTER.get());
+            if (center != null) {
+                var group = serverLevel.getData(GSDimensions.GRAVE_SPAWN_MANAGER.get())
+                        .tick(serverLevel, center, spawnDelay);
+                // Keep the existing saved Delay in sync so any loaded member can resume the clock.
+                spawnDelay = group.remaining();
+                if (group.ready() && serverLevel.getRandom().nextInt(100) < GSEConfigs.GROUPED_GRAVE_SPAWN_CHANCE.get()) {
+                    spawnBatch(serverLevel, pos, 1, Vec3.atBottomCenterOf(pos.above()));
+                }
+            } else if (GSEConfigs.SPAWN_MOBS_BY_GRAVES.get() &&
                     (serverLevel.dimension() == GSDimensions.CATACOMBS || TimeHelper.isGraveSpawnTime())) {
                 super.serverTick(serverLevel, pos);
             }

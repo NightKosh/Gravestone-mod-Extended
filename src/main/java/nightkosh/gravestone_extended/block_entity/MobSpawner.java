@@ -94,117 +94,111 @@ public class MobSpawner extends BaseSpawner {
 
             if (this.spawnDelay > 0) {
                 this.spawnDelay--;
-            } else {
-                // custom
-                this.setEntityId(getMobTypeToSpawn(serverLevel), serverLevel, serverLevel.getRandom(), pos);
+            } else if (spawnBatch(serverLevel, pos, spawnCount, null)) {
+                this.delay(serverLevel, pos);
+            }
+        }
+    }
 
-                boolean flag = false;
-                var random = serverLevel.getRandom();
-                var spawndata = this.getOrCreateNextSpawnData(serverLevel, random, pos);
+    // True requests a fresh delay for independent spawners. Group clocks reset once per wave.
+    protected boolean spawnBatch(ServerLevel serverLevel, BlockPos pos, int attempts, @Nullable Vec3 fixedPosition) {
+        this.setEntityId(getMobTypeToSpawn(serverLevel), serverLevel, serverLevel.getRandom(), pos);
 
-                for (int i = 0; i < this.spawnCount; i++) {
-                    try (var collector = new ProblemReporter.ScopedCollector(this::toString, LOGGER)) {
-                        var input = TagValueInput.create(collector, serverLevel.registryAccess(), spawndata.getEntityToSpawn());
-                        var optional = EntityType.by(input);
-                        if (optional.isEmpty()) {
-                            this.delay(serverLevel, pos);
-                            return;
-                        }
+        boolean flag = false;
+        var random = serverLevel.getRandom();
+        var spawndata = this.getOrCreateNextSpawnData(serverLevel, random, pos);
 
-                        var vec3 = input.read("Pos", Vec3.CODEC)
+        for (int i = 0; i < attempts; i++) {
+            try (var collector = new ProblemReporter.ScopedCollector(this::toString, LOGGER)) {
+                var input = TagValueInput.create(collector, serverLevel.registryAccess(), spawndata.getEntityToSpawn());
+                var optional = EntityType.by(input);
+                if (optional.isEmpty()) {
+                    return true;
+                }
+
+                var vec3 = fixedPosition != null
+                        ? fixedPosition
+                        : input.read("Pos", Vec3.CODEC)
                                 .orElseGet(() -> new Vec3(
                                         pos.getX() + (random.nextDouble() - random.nextDouble()) * getSpawnRange() + 0.5,
                                         pos.getY() + random.nextInt(3) - 1,
                                         pos.getZ() + (random.nextDouble() - random.nextDouble()) * getSpawnRange() + 0.5));
-                        if (serverLevel.noCollision(optional.get().getSpawnAABB(vec3.x, vec3.y, vec3.z))) {
-                            var blockPos = BlockPos.containing(vec3);
-                            if (spawndata.getCustomSpawnRules().isPresent()) {
-                                if (!optional.get().getCategory().isFriendly() && serverLevel.getDifficulty() == Difficulty.PEACEFUL) {
-                                    continue;
-                                }
-
-                                var spawnRules = spawndata.getCustomSpawnRules().get();
-                                if (!spawnRules.isValidPosition(blockPos, serverLevel)) {
-                                    continue;
-                                }
-                            } else if (!SpawnPlacements.checkSpawnRules(
-                                    optional.get(), serverLevel, EntitySpawnReason.SPAWNER,
-                                    blockPos, serverLevel.getRandom())) {
-                                continue;
-                            }
-
-                            var entity = EntityType.loadEntityRecursive(input, serverLevel, EntitySpawnReason.SPAWNER, e -> {
-                                e.snapTo(vec3.x, vec3.y, vec3.z, e.getYRot(), e.getXRot());
-                                return e;
-                            });
-                            if (entity == null) {
-                                this.delay(serverLevel, pos);
-                                return;
-                            }
-
-                            int j = serverLevel.getEntities(
-                                            EntityTypeTest.forExactClass(entity.getClass()),
-                                            new AABB(
-                                                    pos.getX(),
-                                                    pos.getY(),
-                                                    pos.getZ(),
-                                                    pos.getX() + 1,
-                                                    pos.getY() + 1,
-                                                    pos.getZ() + 1)
-                                                    .inflate(this.spawnRange),
-                                            EntitySelector.NO_SPECTATORS)
-                                    .size();
-                            if (j >= this.maxNearbyEntities) {
-                                this.delay(serverLevel, pos);
-                                return;
-                            }
-
-                            entity.snapTo(entity.getX(), entity.getY(), entity.getZ(), random.nextFloat() * 360, 0);
-                            if (entity instanceof Mob mob) {
-                                if (!EventHooks.checkSpawnPositionSpawner(mob, serverLevel, EntitySpawnReason.SPAWNER, spawndata, this)) {
-                                    continue;
-                                }
-
-                                boolean flag1 = spawndata.getEntityToSpawn().size() == 1 &&
-                                        spawndata.getEntityToSpawn().getString("id").isPresent();
-                                EventHooks.finalizeMobSpawnSpawner(mob, serverLevel,
-                                        serverLevel.getCurrentDifficultyAt(entity.blockPosition()),
-                                        EntitySpawnReason.SPAWNER, null, this, flag1);
-
-                                spawndata.getEquipment().ifPresent(mob::equip);
-                            }
-
-                            if (!serverLevel.tryAddFreshEntityWithPassengers(entity)) {
-                                this.delay(serverLevel, pos);
-                                return;
-                            }
-
-                            // custom
-                            doBeforeSpawn(serverLevel, pos, entity);
-
-                            serverLevel.levelEvent(2004, pos, 0);
-                            serverLevel.gameEvent(entity, GameEvent.ENTITY_PLACE, blockPos);
-                            if (entity instanceof Mob) {
-                                ((Mob) entity).spawnAnim();
-                            }
-
-                            flag = true;
-
-                            // custom
-                            doAfterSpawn(serverLevel, pos);
-                            // A one-shot spawner can remove itself before the rest of the batch.
-                            if (blockEntity.isRemoved()) {
-                                return;
-                            }
+                if (serverLevel.noCollision(optional.get().getSpawnAABB(vec3.x, vec3.y, vec3.z))) {
+                    var blockPos = BlockPos.containing(vec3);
+                    if (spawndata.getCustomSpawnRules().isPresent()) {
+                        if (!optional.get().getCategory().isFriendly() && serverLevel.getDifficulty() == Difficulty.PEACEFUL) {
+                            continue;
                         }
-                    }
-                }
 
-                if (flag) {
-                    this.delay(serverLevel, pos);
+                        var spawnRules = spawndata.getCustomSpawnRules().get();
+                        if (!spawnRules.isValidPosition(blockPos, serverLevel)) {
+                            continue;
+                        }
+                    } else if (!SpawnPlacements.checkSpawnRules(
+                            optional.get(), serverLevel, EntitySpawnReason.SPAWNER,
+                            blockPos, serverLevel.getRandom())) {
+                        continue;
+                    }
+
+                    var entity = EntityType.loadEntityRecursive(input, serverLevel, EntitySpawnReason.SPAWNER, e -> {
+                        e.snapTo(vec3.x, vec3.y, vec3.z, e.getYRot(), e.getXRot());
+                        return e;
+                    });
+                    if (entity == null) {
+                        return true;
+                    }
+
+                    int j = serverLevel.getEntities(
+                                    EntityTypeTest.forExactClass(entity.getClass()),
+                                    new AABB(pos.getX(), pos.getY(), pos.getZ(),
+                                            pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1)
+                                            .inflate(this.spawnRange),
+                                    EntitySelector.NO_SPECTATORS)
+                            .size();
+                    if (j >= this.maxNearbyEntities) {
+                        return true;
+                    }
+
+                    entity.snapTo(entity.getX(), entity.getY(), entity.getZ(), random.nextFloat() * 360, 0);
+                    if (entity instanceof Mob mob) {
+                        if (!EventHooks.checkSpawnPositionSpawner(mob, serverLevel, EntitySpawnReason.SPAWNER, spawndata, this)) {
+                            continue;
+                        }
+
+                        boolean flag1 = spawndata.getEntityToSpawn().size() == 1 &&
+                                spawndata.getEntityToSpawn().getString("id").isPresent();
+                        EventHooks.finalizeMobSpawnSpawner(mob, serverLevel,
+                                serverLevel.getCurrentDifficultyAt(entity.blockPosition()),
+                                EntitySpawnReason.SPAWNER, null, this, flag1);
+
+                        spawndata.getEquipment().ifPresent(mob::equip);
+                    }
+
+                    if (!serverLevel.tryAddFreshEntityWithPassengers(entity)) {
+                        return true;
+                    }
+
+                    // custom
+                    doBeforeSpawn(serverLevel, pos, entity);
+
+                    serverLevel.levelEvent(2004, pos, 0);
+                    serverLevel.gameEvent(entity, GameEvent.ENTITY_PLACE, blockPos);
+                    if (entity instanceof Mob) {
+                        ((Mob) entity).spawnAnim();
+                    }
+
+                    flag = true;
+
+                    // custom
+                    doAfterSpawn(serverLevel, pos);
+                    // A one-shot spawner can remove itself before the rest of the batch.
+                    if (blockEntity.isRemoved()) {
+                        return false;
+                    }
                 }
             }
         }
+        return flag;
     }
 
     protected int getSpawnRange() {
@@ -232,6 +226,7 @@ public class MobSpawner extends BaseSpawner {
 
     @Override
     public void clientTick(@Nonnull Level level, @Nonnull BlockPos pos) {
+//TODO
 //        if (this.spawnDelay > 0) {
 //            this.spawnDelay--;
 //        }

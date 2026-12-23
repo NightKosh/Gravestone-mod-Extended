@@ -60,9 +60,12 @@ public class TimeHelper {
     }
 
     public static void updateIsGraveSpawnTime(Level level) {
-        long time = TimeHelper.getDayTime(level);
+        isGraveSpawnTime = isGraveSpawnTime(level);
+    }
 
-        isGraveSpawnTime = level.isThundering() ||
+    public static boolean isGraveSpawnTime(Level level) {
+        long time = getDayTime(level);
+        return level.isThundering() ||
                 (time > GRAVE_SPAWN_START_TIME && time < GRAVE_SPAWN_END_TIME);
     }
 

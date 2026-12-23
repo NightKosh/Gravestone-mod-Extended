@@ -26,6 +26,7 @@ import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.ModGravestoneExtended;
 import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.core.ModInfo;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 
@@ -45,8 +46,8 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
             Codec.BOOL.optionalFieldOf("natural", false)
                     .forGetter(SingleGraveFeature::natural),
             GraveVariant.CODEC.optionalFieldOf("variant", GraveVariant.NORMAL)
-                    .forGetter(SingleGraveFeature::variant)
-    ).apply(instance, SingleGraveFeature::new));
+                    .forGetter(SingleGraveFeature::variant))
+            .apply(instance, SingleGraveFeature::new));
 
     public SingleGraveFeature(boolean natural) {
         this(natural, GraveVariant.NORMAL);
@@ -80,8 +81,7 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
                 var biome = level.getBiome(pos);
                 if (!biome.is(BiomeTags.IS_OCEAN) &&
                         (GSEConfigs.GENERATE_GRAVES_IN_MUSHROOM_BIOMES.get() || !biome.is(Biomes.MUSHROOM_FIELDS))) {
-                    if (level.getBlockState(pos.below())
-                            .is(Blocks.SNOW)) {
+                    if (level.getBlockState(pos.below()).is(Blocks.SNOW)) {
                         pos = pos.below();
                     }
                     if (level.getBlockState(pos.below()).is(GRAVE_GROUND) &&
@@ -100,9 +100,9 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
             var ground = level.getBlockState(pos.below());
             var previousFluid = previous.getFluidState();
             var groundFluid = ground.getFluidState();
-            if (previous.canBeReplaced() && previousFluid.isEmpty()
-                    && groundFluid.isEmpty() && !ground.is(BlockTags.LEAVES)
-                    && ground.isFaceSturdy(level, pos.below(), Direction.UP)) {
+            if (previous.canBeReplaced() && previousFluid.isEmpty() &&
+                    groundFluid.isEmpty() && !ground.is(BlockTags.LEAVES) &&
+                    ground.isFaceSturdy(level, pos.below(), Direction.UP)) {
                 return createGrave(level, random, pos, previous);
             }
         }
@@ -122,26 +122,29 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
         boolean opened = selectedVariant == GraveVariant.OPENED;
         if (state.canSurvive(level, pos) &&
                 (!opened || OpenedGravePlacement.canPlace(level, pos, facing, GRAVE_GROUND))) {
-            return placeGenerated(level, pos, previous, generated, opened);
+            return placeGenerated(level, pos, previous, generated, opened, Optional.empty());
         }
         return false;
     }
 
-    public static boolean placeGraveyardGrave(WorldGenLevel level, BlockPos pos, Direction facing, RandomSource random) {
+    public static boolean placeGraveyardGrave(WorldGenLevel level, BlockPos pos, Direction facing,
+            RandomSource random, BlockPos center) {
         var previous = level.getBlockState(pos);
         var ground = level.getBlockState(pos.below());
-        if (!previous.canBeReplaced() || !previous.getFluidState().isEmpty() ||
-                !ground.getFluidState().isEmpty() || !ground.isFaceSturdy(level, pos.below(), Direction.UP)) {
+        if (!previous.canBeReplaced() ||
+                !previous.getFluidState().isEmpty() ||
+                !ground.getFluidState().isEmpty() ||
+                !ground.isFaceSturdy(level, pos.below(), Direction.UP)) {
             return false;
         }
         var generated = GeneratedGrave.create(level, random, pos, EnumGraveTypeByEntity.HUMAN_GRAVES,
                 Optional.of(facing), ground, GraveContentType.JUNK);
-        return generated.state()
-                .canSurvive(level, pos) && placeGenerated(level, pos, previous, generated, false);
+        return generated.state().canSurvive(level, pos) &&
+                placeGenerated(level, pos, previous, generated, false, Optional.of(center));
     }
 
     public static boolean placeInStructure(ServerLevel level, BlockPos pos, Direction facing,
-            EnumGraveTypeByEntity pool, GraveContentType content) {
+            EnumGraveTypeByEntity pool, GraveContentType content, BlockPos center) {
         var previous = level.getBlockState(pos);
         if (!previous.isAir() && !previous.is(Blocks.COBWEB)) {
             return false;
@@ -156,13 +159,12 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
         var random = RandomSource.create(level.getSeed())
                 .forkPositional()
                 .at(pos);
-        var generated = GeneratedGrave.create(level, random, pos, pool, Optional.of(facing),
-                ground, content);
-        return placeGenerated(level, pos, previous, generated, false);
+        var generated = GeneratedGrave.create(level, random, pos, pool, Optional.of(facing), ground, content);
+        return placeGenerated(level, pos, previous, generated, false, Optional.of(center));
     }
 
     private static boolean placeGenerated(WorldGenLevel level, BlockPos pos, BlockState previous,
-            GeneratedGrave generated, boolean opened) {
+            GeneratedGrave generated, boolean opened, Optional<BlockPos> groupCenter) {
         var state = generated.state();
         var facing = state.getValue(BlockGraveStone.FACING);
         if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
@@ -172,6 +174,7 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
                     return false;
                 }
                 generated.fill(grave);
+                groupCenter.ifPresent(center -> grave.setData(GSDimensions.GRAVE_GROUP_CENTER.get(), center));
                 level.getChunk(pos).markUnsaved();
                 if (level instanceof ServerLevel server) {
                     grave.setChanged();

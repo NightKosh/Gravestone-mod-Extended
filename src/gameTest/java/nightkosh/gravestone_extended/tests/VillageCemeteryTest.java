@@ -99,6 +99,8 @@ public final class VillageCemeteryTest {
             for (var pos : BlockPos.betweenClosed(entrance.offset(-10, 0, -10), entrance.offset(10, 0, 10))) {
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
                     helper.assertTrue(entity.isSpawner(), "Inactive cemetery grave at " + pos);
+                    helper.assertTrue(!entity.hasData(nightkosh.gravestone_extended.core.GSDimensions.GRAVE_GROUP_CENTER.get()),
+                            "Village grave was grouped at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), commandId + " missing message");
                     helper.assertTrue(!entity.getInventory()

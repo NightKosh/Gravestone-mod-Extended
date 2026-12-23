@@ -11,6 +11,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone_extended.core.GSDimensions;
+
+import java.util.HashSet;
 
 /**
  * Gravestone mod - Extended
@@ -85,6 +88,7 @@ final class GraveYardTest {
             }
         }
         helper.assertTrue(gate != null && (expectedGate == null || gate == expectedGate), "Missing or misplaced gate");
+        var plots = new HashSet<BlockPos>();
         int graves = 0;
         int bushes = 0;
         for (var pos : BlockPos.betweenClosed(corner, corner.offset(LAST, 0, LAST))) {
@@ -97,11 +101,17 @@ final class GraveYardTest {
                 helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave &&
                         grave.isSpawner() && !grave.getInventory()
                                 .isEmpty(), "Missing spawner or loot at " + pos);
+                var center = level.getBlockEntity(pos)
+                        .getExistingDataOrNull(GSDimensions.GRAVE_GROUP_CENTER.get());
+                helper.assertTrue(center != null && Math.abs(center.getX() - pos.getX()) <= 6 &&
+                        Math.abs(center.getZ() - pos.getZ()) <= 6, "Wrong plot for " + pos);
+                plots.add(center);
                 graves++;
             } else if (state.is(Blocks.DEAD_BUSH)) {
                 bushes++;
             }
         }
+        helper.assertTrue(plots.size() == 47, "Unexpected number of grave groups " + plots.size());
         // 47 plots of 36 positions, with 40% occupancy on flat ground.
         helper.assertTrue(graves > 500 && graves < 850, "Unexpected grave count " + graves);
         helper.assertTrue(bushes > 0, "Missing dead bushes");
