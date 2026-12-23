@@ -76,6 +76,7 @@ final class MausoleumTest {
             // Leave room between the deepest hall and the next roof.
             y -= 44;
         }
+        GraveYardTest.checkFeature(helper, target.east(320));
         checkCommand(helper, target.east(128));
     }
 
@@ -87,6 +88,7 @@ final class MausoleumTest {
                 level.getChunk(chunk.x() + dx, chunk.z() + dz);
             }
         }
+        var yard = GraveYardTest.prepare(level, chunk);
         var structure = level.registryAccess()
                 .lookupOrThrow(Registries.STRUCTURE)
                 .getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.parse("gravestone_extended:catacombs")));
@@ -102,6 +104,7 @@ final class MausoleumTest {
         var jobs = caves.getData(GSDimensions.CATACOMBS_QUEUE.get());
         helper.assertTrue(jobs.size() == 1, "Expected one queued complex");
         var job = jobs.getFirst();
+        GraveYardTest.check(helper, yard, null);
         CatacombsUnderground.build(level, job.entrance(), job.rooms()
                 .getFirst()
                 .forward());

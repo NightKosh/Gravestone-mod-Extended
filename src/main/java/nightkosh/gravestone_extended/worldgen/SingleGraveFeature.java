@@ -127,6 +127,19 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
         return false;
     }
 
+    public static boolean placeGraveyardGrave(WorldGenLevel level, BlockPos pos, Direction facing, RandomSource random) {
+        var previous = level.getBlockState(pos);
+        var ground = level.getBlockState(pos.below());
+        if (!previous.canBeReplaced() || !previous.getFluidState().isEmpty() ||
+                !ground.getFluidState().isEmpty() || !ground.isFaceSturdy(level, pos.below(), Direction.UP)) {
+            return false;
+        }
+        var generated = GeneratedGrave.create(level, random, pos, EnumGraveTypeByEntity.HUMAN_GRAVES,
+                Optional.of(facing), ground, GraveContentType.JUNK);
+        return generated.state()
+                .canSurvive(level, pos) && placeGenerated(level, pos, previous, generated, false);
+    }
+
     public static boolean placeInStructure(ServerLevel level, BlockPos pos, Direction facing,
             EnumGraveTypeByEntity pool, GraveContentType content) {
         var previous = level.getBlockState(pos);

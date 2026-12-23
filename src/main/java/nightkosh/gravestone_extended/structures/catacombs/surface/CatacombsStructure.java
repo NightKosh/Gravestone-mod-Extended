@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import nightkosh.gravestone_extended.core.GSEFeatures;
+import nightkosh.gravestone_extended.core.GSEConfigs;
 
 public final class CatacombsStructure extends Structure {
     public static final MapCodec<CatacombsStructure> CODEC = simpleCodec(CatacombsStructure::new);
@@ -60,6 +61,9 @@ public final class CatacombsStructure extends Structure {
             builder.addPiece(stairs);
             builder.addPiece(hall);
             builder.addPiece(approach);
+            if (GSEConfigs.GENERATE_CATACOMBS_GRAVEYARD.get()) {
+                builder.addPiece(new GraveYard(x, mausoleum.getBoundingBox().minY(), z, direction));
+            }
         }));
     }
 
@@ -77,7 +81,7 @@ public final class CatacombsStructure extends Structure {
         }
     }
 
-    // TODO Revisit slopes and flooding when the full 90 x 90 graveyard is restored.
+    // TODO Revisit slopes and flooding across the 90 x 90 graveyard.
     private static int averageFloor(GenerationContext context, int west, int north) {
         var generator = context.chunkGenerator();
         int total = 0;
