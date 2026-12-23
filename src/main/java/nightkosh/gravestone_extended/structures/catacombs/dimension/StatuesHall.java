@@ -76,6 +76,7 @@ final class StatuesHall {
             b.statue(3, 1, z, right);
             b.statue(7, 1, z, left);
         }
+        b.bonePiles(1, 1, 10, 18);
     }
 
     private static List<EntityType<?>> statueMobs() {

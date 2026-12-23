@@ -14,6 +14,7 @@ import java.util.List;
  */
 public class GSEConfigs {
 
+    public static final ModConfigSpec.BooleanValue GENERATE_PILES_OF_BONES;
     public static final List<LevelSize> CATACOMBS_SIZES;
 
     public record LevelSize(ModConfigSpec.IntValue minimum, ModConfigSpec.IntValue maximum) {
@@ -28,9 +29,9 @@ public class GSEConfigs {
             int min = minimum.get();
             int max = maximum.get();
             // Legacy upper bound is exclusive. Equal bounds request a fixed size.
-            return max > min
-                    ? min + random.nextInt(max - min)
-                    : min;
+            return max > min ?
+                    min + random.nextInt(max - min) :
+                    min;
         }
     }
 
@@ -140,14 +141,18 @@ public class GSEConfigs {
         SOPHISTICATED_WOLVES_COMPATIBILITY = BUILDER.comment("Enable sophisticated wolves mod compatibility")
                 .define("SOPHISTICATED_WOLVES_COMPATIBILITY", true);
 
-        DEBUG_MODE = BUILDER.comment("Enable additional dev logs")
-                .define("Debug Mode", false);
-
+        // catacombs
+        GENERATE_PILES_OF_BONES = BUILDER.comment("Generate piles of bones in catacombs rooms and corridors")
+                .define("GENERATE_PILES_OF_BONES", true);
         CATACOMBS_SIZES = List.of(
                 new LevelSize(1, 30, 60),
                 new LevelSize(2, 60, 120),
                 new LevelSize(3, 90, 180),
                 new LevelSize(4, 160, 320));
+
+
+        DEBUG_MODE = BUILDER.comment("Enable additional dev logs")
+                .define("Debug Mode", false);
 
         BUILDER.pop();
         SPEC = BUILDER.build();
@@ -160,7 +165,6 @@ public class GSEConfigs {
     public static int maxCatacombsHeight;
     public static double catacombsGenerationChance;
     public static boolean generateCatacombsGraveyard;
-    public static boolean generatePilesOfBones;
 //
 //    private static void structures() {
 //        // catacombs
@@ -171,7 +175,6 @@ public class GSEConfigs {
 //        maxCatacombsHeight = config.get(CATEGORY_STRUCTURES_CATACOMBS, "MaximumCatacombsGenerationHeight", 75).getInt();
 //        catacombsGenerationChance = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsGenerationChance", CatacombsGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
 //        generateCatacombsGraveyard = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GenerateCatacombsGraveyard", true).getBoolean();
-//        generatePilesOfBones = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GeneratePilesOfBones", true).getBoolean();
 //    }
 
     public static boolean enableThunderStone;

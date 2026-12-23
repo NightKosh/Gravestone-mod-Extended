@@ -21,6 +21,8 @@ import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentTyp
 import nightkosh.gravestone_extended.worldgen.SingleGraveFeature;
 import nightkosh.gravestone_extended.worldgen.GeneratedStatue;
 import nightkosh.gravestone_extended.core.GSEBlocks;
+import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsPileOfBonesSelector;
 import nightkosh.gravestone_extended.core.GSLootTables;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
@@ -205,6 +207,20 @@ public final class RoomBuilder {
             for (int x = x0; x <= x1; x++) {
                 for (int z = z0; z <= z1; z++) {
                     place(masonry(), x, y, z);
+                }
+            }
+        }
+    }
+
+    // Decorate last so webs, graves, chests and other fixtures keep their original positions.
+    void bonePiles(int x0, int z0, int x1, int z1) {
+        if (GSEConfigs.GENERATE_PILES_OF_BONES.get()) {
+            for (int x = x0; x <= x1; x++) {
+                for (int z = z0; z <= z1; z++) {
+                    var pos = position(x - radius, 1, z);
+                    if (level.isEmptyBlock(pos) && CatacombsPileOfBonesSelector.shouldPlace(random)) {
+                        level.setBlock(pos, CatacombsPileOfBonesSelector.select(random), Block.UPDATE_CLIENTS);
+                    }
                 }
             }
         }

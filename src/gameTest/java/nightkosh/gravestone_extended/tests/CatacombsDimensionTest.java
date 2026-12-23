@@ -78,6 +78,7 @@ final class CatacombsDimensionTest {
             helper.assertTrue(level.isEmptyBlock(column.above(level.getMaxY())), "Expected air at Y=255");
         }
         checkArchitecture(helper, level);
+        CatacombsBonesTest.checkToggle(helper, level);
         CatacombsChestTest.checkCorridorVariants(helper, level);
         helper.succeed();
     }
@@ -118,6 +119,7 @@ final class CatacombsDimensionTest {
                 checkStatues(helper, level, room);
                 checkSpawners(helper, level, room);
                 CatacombsChestTest.check(helper, level, room);
+                CatacombsBonesTest.checkArea(helper, level, room);
                 var right = direction.getClockWise();
                 switch (type) {
                     case PORTAL -> expect(helper, level, origin.relative(direction)

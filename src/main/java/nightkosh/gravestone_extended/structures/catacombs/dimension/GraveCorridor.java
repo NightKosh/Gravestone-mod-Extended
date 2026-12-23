@@ -41,5 +41,6 @@ final class GraveCorridor {
         }
         b.chest(3, 1, 2, b.forward()
                 .getOpposite());
+        b.bonePiles(2, 2, 5, 3);
     }
 }

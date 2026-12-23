@@ -43,7 +43,7 @@ public abstract class APileOfBonesCrawler extends PileOfBones {
     }
 
     protected void spawnCrawler(@Nonnull ServerLevel level, @Nonnull BlockPos pos) {
-        if (!level.isClientSide() && GSEConfigs.SPAWN_CRAWLERS_AT_BLOCK_DESTRUCTION.get() &&
+        if (!level.isClientSide() && GSEConfigs.SPAWN_CRAWLERS_AT_PILES_DESTRUCTION.get() &&
                 WitheredLandsCompatibility.loaded()) {
             var id = getCrawler();
             var type = BuiltInRegistries.ENTITY_TYPE.get(id);

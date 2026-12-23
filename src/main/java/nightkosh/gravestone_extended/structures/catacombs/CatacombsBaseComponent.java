@@ -1,7 +1,6 @@
 package nightkosh.gravestone_extended.structures.catacombs;
 
 import nightkosh.gravestone_extended.structures.ComponentGraveStone;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPileOfBonesSelector;
 
 /**
  * Gravestone mod - Extended
@@ -16,7 +15,6 @@ public abstract class CatacombsBaseComponent extends ComponentGraveStone {
     protected int zLength;
 
     public static final float WEB_GENERATION_CHANCE = 0.05F;
-    protected static final CatacombsPileOfBonesSelector catacombsPileOfBones = new CatacombsPileOfBonesSelector();
 
     protected int level = 0;
     protected CatacombsBaseComponent prevComponent;
@@ -105,10 +103,6 @@ public abstract class CatacombsBaseComponent extends ComponentGraveStone {
 //        return CatacombsLevel.getCatacombsStones(this.level);
 //    }
 //
-//    public static CatacombsPileOfBonesSelector getPileOfBonesSelector() {
-//        return catacombsPileOfBones;
-//    }
-//
 //    public boolean canBePlacedHere(StructureBoundingBox boundingBox) {
 //        if (getCoordBaseMode() == EnumFacing.SOUTH || getCoordBaseMode() == EnumFacing.NORTH) {
 //            return this.boundingBox.maxX > boundingBox.minX && this.boundingBox.minX < boundingBox.maxX
@@ -140,25 +134,6 @@ public abstract class CatacombsBaseComponent extends ComponentGraveStone {
 //        IBlockState state = world.getBlockState(pos);
 //
 //        return (world.isAirBlock(pos) || state.getBlock().getMaterial(state).isLiquid() || state.getBlock().getMaterial(state).isReplaceable()) && y > 1;
-//    }
-//
-//    protected void fillWithRandomizedPilesOfBones(World world, StructureBoundingBox box, int startX, int startY, int startZ, int endX, int endY, int endZ, boolean p_74882_9_, Random random) {
-//        // reworked fillWithRandomizedBlocks
-//        for (int y = startY; y <= endY; ++y) {
-//            for (int x = startX; x <= endX; ++x) {
-//                for (int z = startZ; z <= endZ; ++z) {
-//                    if (!p_74882_9_) {
-//                        IBlockState state = this.getBlockStateFromPos(world, x, y, z, box);
-//                        if (state.getBlock().getMaterial(state) == Material.AIR) {
-//                            //TODO wtf ??? y == startY || y == endY || x == startX || x == endX || z == startZ || z == endZ
-//                            if (getPileOfBonesSelector().selectBlocks(random, y == startY || y == endY || x == startX || x == endX || z == startZ || z == endZ)) {
-//                                ObjectsGenerationHelper.generatePileOfBones(this, world, x, y, z, getPileOfBonesSelector().getBlockState());
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//        }
 //    }
 //
 //    public EnumFacing getDirection() {
