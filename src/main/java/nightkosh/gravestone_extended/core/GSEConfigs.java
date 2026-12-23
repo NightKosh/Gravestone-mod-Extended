@@ -1,6 +1,7 @@
 package nightkosh.gravestone_extended.core;
 
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import nightkosh.gravestone_extended.block_entity.GraveStoneSpawn;
 
@@ -54,6 +55,8 @@ public class GSEConfigs {
     public static ModConfigSpec.ConfigValue<Boolean> SOPHISTICATED_WOLVES_COMPATIBILITY;
 
     // catacombs
+    public static final ModConfigSpec.BooleanValue GENERATE_CATACOMBS;
+    public static final ModConfigSpec.IntValue MAX_CATACOMBS_HEIGHT;
     public static final ModConfigSpec.BooleanValue GENERATE_CATACOMBS_GRAVEYARD;
     public static final ModConfigSpec.BooleanValue GENERATE_PILES_OF_BONES;
     public static final List<LevelSize> CATACOMBS_SIZES;
@@ -144,6 +147,10 @@ public class GSEConfigs {
                 .define("SOPHISTICATED_WOLVES_COMPATIBILITY", true);
 
         // catacombs
+        GENERATE_CATACOMBS = BUILDER.comment("Generate catacombs naturally in the Overworld")
+                .define("GENERATE_CATACOMBS", true);
+        MAX_CATACOMBS_HEIGHT = BUILDER.comment("Exclusive average surface height limit for natural catacombs")
+                .defineInRange("MAX_CATACOMBS_HEIGHT", 75, DimensionType.MIN_Y, DimensionType.MAX_Y);
         GENERATE_CATACOMBS_GRAVEYARD = BUILDER.comment("Generate the graveyard and fence around the mausoleum")
                 .define("GENERATE_CATACOMBS_GRAVEYARD", true);
         GENERATE_PILES_OF_BONES = BUILDER.comment("Generate piles of bones in catacombs rooms and corridors")
@@ -165,32 +172,20 @@ public class GSEConfigs {
     //TODO
     // catacombs
     public static List<Integer> structuresDimensionIds;
-    public static boolean generateCatacombs;
-    public static int maxCatacombsHeight;
-    public static double catacombsGenerationChance;
 //
 //    private static void structures() {
 //        // catacombs
 //        structuresDimensionIds = ConfigsHelper.getDimensionList(config, CATEGORY_STRUCTURES_CATACOMBS, "StructuresDimensionIds", GraveStoneWorldGenerator.DEFAULT_DIMENSION_ID,
 //                "List of dimension id in which structures generation is allowed. \"dimension_id_1;dimension_id_2;.....\".");
 //
-//        generateCatacombs = config.get(CATEGORY_STRUCTURES_CATACOMBS, "GenerateCatacombs", true).getBoolean();
-//        maxCatacombsHeight = config.get(CATEGORY_STRUCTURES_CATACOMBS, "MaximumCatacombsGenerationHeight", 75).getInt();
 //        catacombsGenerationChance = config.get(CATEGORY_STRUCTURES_CATACOMBS, "CatacombsGenerationChance", CatacombsGenerator.DEFAULT_GENERATION_CHANCE).getDouble();
 //    }
-
-    public static boolean enableThunderStone;
-    //
+//TODO
+//    public static boolean enableThunderStone;
+//    public static boolean craftableThunderStone;
 //    private static void otherConfigs() {
 //        // trap blocks
 //        enableThunderStone = config.get(Configuration.CATEGORY_GENERAL, "EnableThunderStone", true).getBoolean();
-//
-//    }
-//
-    // recipes
-    public static boolean craftableThunderStone;
-    //
-//    private static void recipesConfigs() {
 //        craftableThunderStone = config.get(CATEGORY_RECIPES, "CraftableThunderStone", true).getBoolean();
 //    }
 //

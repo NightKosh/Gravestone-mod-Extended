@@ -1,6 +1,6 @@
 {
   "type": "gravestone_extended:catacombs",
-  "biomes": "#minecraft:is_overworld",
+  "biomes": "#gravestone_extended:has_structure/catacombs",
   "step": "surface_structures",
   "spawn_overrides": {}
 }

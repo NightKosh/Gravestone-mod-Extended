@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -32,7 +33,17 @@ public final class CatacombsStructure extends Structure {
         var chunk = context.chunkPos();
         int x = chunk.getMiddleBlockX() - SIZE / 2;
         int z = chunk.getMiddleBlockZ() - SIZE / 2;
-        int floor = averageFloor(context, x, z);
+        int floor;
+        if (context.heightAccessor() instanceof ServerLevel) {
+            // /place structure bypasses the natural site restrictions.
+            floor = averageFloor(context, x, z);
+        } else {
+            var site = CatacombsSites.naturalFloor(context);
+            if (site.isEmpty()) {
+                return Optional.empty();
+            }
+            floor = site.getAsInt();
+        }
         var entrance = new BlockPos(x, floor, z)
                 .relative(direction.getOpposite(), SIZE);
         var mausoleum = new Mausoleum(x, floor, z, direction);
