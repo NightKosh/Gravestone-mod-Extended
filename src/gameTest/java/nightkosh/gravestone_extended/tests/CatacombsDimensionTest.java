@@ -209,7 +209,7 @@ final class CatacombsDimensionTest {
                 var across = exit.direction()
                         .getClockWise();
                 var center = exit.start()
-                        .relative(exit.direction(), -2);
+                        .relative(exit.direction(), -1);
                 for (int x = -1; x <= 1; x++) {
                     for (int y = 1; y <= 3; y++) {
                         var pos = center.relative(across, x)

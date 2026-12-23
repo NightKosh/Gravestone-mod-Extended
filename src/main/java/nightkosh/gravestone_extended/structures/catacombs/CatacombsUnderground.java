@@ -40,8 +40,8 @@ public final class CatacombsUnderground {
                 Codec.BOOL.fieldOf("checked")
                         .forGetter(Construction::checked),
                 Codec.INT.fieldOf("next")
-                        .forGetter(Construction::next)
-        ).apply(instance, Construction::new));
+                        .forGetter(Construction::next))
+                .apply(instance, Construction::new));
     }
 
     private CatacombsUnderground() {
@@ -61,16 +61,13 @@ public final class CatacombsUnderground {
             return;
         }
         var exit = entrance.atY(GSDimensions.CATACOMBS_EXIT_Y);
-        var links = level.getChunkAt(exit)
-                .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
-        if (links != null && links.stream()
-                .anyMatch(link -> sameColumn(link, entrance))) {
+        var links = level.getChunkAt(exit).getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
+        if (links != null && links.stream().anyMatch(link -> sameColumn(link, entrance))) {
             return;
         }
         var type = GSDimensions.CATACOMBS_QUEUE.get();
         var pending = level.getData(type);
-        if (pending.stream()
-                .anyMatch(job -> sameColumn(job.entrance(), entrance))) {
+        if (pending.stream().anyMatch(job -> sameColumn(job.entrance(), entrance))) {
             return;
         }
         var rooms = CatacombsLevel.plan(exit, direction, level.getSeed() + Mth.getSeed(exit));
@@ -103,29 +100,31 @@ public final class CatacombsUnderground {
             var room = rooms.get(next);
             var builder = new RoomBuilder(level, room);
             // Preflight the entire layout, then recheck each room before overwriting bedrock.
-            if (!builder.untouched()) {
+            var built = checked ?
+                    rooms.subList(0, next) :
+                    List.<Room>of();
+            if (!builder.untouched(built)) {
                 LOGGER.warn("Catacombs at {} blocked by occupied volume {}", job.entrance(), room.bounds());
                 level.setData(type, List.copyOf(pending.subList(1, pending.size())));
                 return;
             }
             if (checked) {
-                if (next == 0 || rooms.get(next - 1)
-                        .level() != room.level()) {
+                if (next == 0 || rooms.get(next - 1).level() != room.level()) {
                     LOGGER.info("Starting catacombs level {} at {}", room.level(), room.entrance());
                 }
                 if (room.type() == RoomType.PORTAL) {
-                    var exit = job.entrance()
-                            .atY(GSDimensions.CATACOMBS_EXIT_Y);
+                    var exit = job.entrance().atY(GSDimensions.CATACOMBS_EXIT_Y);
                     if (!CatacombsPortal.create(level, exit, room.forward())) {
                         LOGGER.warn("Cannot place catacombs portal at {}", exit);
                         level.setData(type, List.copyOf(pending.subList(1, pending.size())));
                         return;
                     }
                 } else {
-                    builder.build();
+                    // At the portal the row behind the shared wall contains the iron grilles.
+                    var portal = rooms.getFirst().bounds();
+                    builder.build(!portal.isInside(room.entrance()));
                 }
-                if (next + 1 == rooms.size() || rooms.get(next + 1)
-                        .level() != room.level()) {
+                if (next + 1 == rooms.size() || rooms.get(next + 1).level() != room.level()) {
                     LOGGER.info("Finished catacombs level {}", room.level());
                 }
             }

@@ -133,6 +133,9 @@ final class MausoleumTest {
     }
 
     private static void verifyMaze(GameTestHelper helper, ServerLevel caves, Construction job) {
+        var portal = job.rooms()
+                .getFirst()
+                .bounds();
         for (var room : job.rooms()) {
             CatacombsDimensionTest.checkPortalOpenings(helper, caves, room);
             CatacombsDimensionTest.checkGraves(helper, caves, room);
@@ -148,7 +151,10 @@ final class MausoleumTest {
                 for (int lane = -1; lane <= 1; lane++) {
                     var doorway = room.entrance()
                             .relative(axis, lane);
-                    for (int z = -1; z <= 0; z++) {
+                    int firstRow = portal.isInside(room.entrance())
+                            ? 0
+                            : -1;
+                    for (int z = firstRow; z <= 0; z++) {
                         var floor = doorway.relative(room.forward(), z);
                         for (int y = 1; y <= 3; y++) {
                             if (room.type() == RoomType.TREASURY && z == 0) {

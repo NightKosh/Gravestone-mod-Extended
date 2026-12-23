@@ -86,18 +86,25 @@ public final class RoomBuilder {
     boolean fits() {
         var box = room.bounds();
         var border = level.getWorldBorder();
-        return border.isWithinBounds(box.minX(), box.minZ()) && border.isWithinBounds(box.maxX(), box.maxZ()) &&
-                level.isInsideBuildHeight(box.minY()) && level.isInsideBuildHeight(box.maxY());
+        return border.isWithinBounds(box.minX(), box.minZ()) &&
+                border.isWithinBounds(box.maxX(), box.maxZ()) &&
+                level.isInsideBuildHeight(box.minY()) &&
+                level.isInsideBuildHeight(box.maxY());
     }
 
-    public boolean untouched() {
+    public boolean untouched(List<Room> built) {
         var box = room.bounds();
         if (!fits()) {
             return false;
         }
+        var shared = built.stream()
+                .filter(previous -> previous.level() == room.level())
+                .map(Room::bounds)
+                .filter(box::intersects)
+                .toList();
         for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
-            if (!level.getBlockState(pos)
-                    .is(Blocks.BEDROCK)) {
+            if (!level.getBlockState(pos).is(Blocks.BEDROCK) &&
+                    shared.stream().noneMatch(wall -> wall.isInside(pos))) {
                 return false;
             }
         }
@@ -120,7 +127,7 @@ public final class RoomBuilder {
         build(true);
     }
 
-    void build(boolean connectToPrevious) {
+    public void build(boolean clearPreviousRow) {
         switch (type) {
             case PORTAL -> {
                 return;
@@ -139,14 +146,14 @@ public final class RoomBuilder {
             case WITHER_HALL -> WitherHall.build(this);
             case STAIRS -> Stairs.build(this, room);
         }
-        // Cut only the adjoining outer wall. The portal hall keeps its inner grilles.
+        // Clear the approach unless this is a standalone room or a portal grille.
         for (int x = -1; x <= 1; x++) {
             for (int y = 1; y <= DOOR_HEIGHT; y++) {
                 // The treasury is a dead end hidden behind a single breakable wall.
                 if (type != RoomType.TREASURY) {
                     set(x, y, 0, AIR);
                 }
-                if (connectToPrevious) {
+                if (clearPreviousRow) {
                     set(x, y, -1, AIR);
                 }
             }

@@ -21,7 +21,7 @@ public final class CatacombsLevel {
     private static final int MAX_LAYOUT_ATTEMPTS = 32;
     private final RandomSource random;
     private final List<Room> rooms = new ArrayList<>();
-    private final List<BoundingBox> occupied = new ArrayList<>();
+    private final List<Space> occupied = new ArrayList<>();
     private final List<Room.Exit> required = new ArrayList<>();
     private final List<Room.Exit> optional = new ArrayList<>();
 
@@ -96,7 +96,7 @@ public final class CatacombsLevel {
 
     private void add(Room room) {
         rooms.add(room);
-        occupied.add(room.bounds());
+        occupied.add(new Space(room));
         if (room.type().branches()) {
             required.addAll(room.exits());
         } else {
@@ -104,10 +104,50 @@ public final class CatacombsLevel {
         }
     }
 
+    private record Space(Room room, BoundingBox blocks, BoundingBox limits) {
+        Space(Room room) {
+            this(room, room.bounds(), room.planningBounds());
+        }
+
+        boolean conflicts(Space other) {
+            if (room.level() != other.room.level()) {
+                return blocks.intersects(other.blocks);
+            }
+            // Legacy canBePlacedHere ignores one extra row along the new component's travel axis.
+            boolean alongX = room.forward().getAxis() == Direction.Axis.X;
+            int insetX = alongX ? 1 : 0;
+            int insetZ = alongX ? 0 : 1;
+            var box = other.limits;
+            if (limits.maxX() - insetX > box.minX() &&
+                    limits.minX() + insetX < box.maxX() &&
+                    limits.maxZ() - insetZ > box.minZ() &&
+                    limits.minZ() + insetZ < box.maxZ()) {
+                return true;
+            }
+            // The trap's dispensers sit in its outer walls. Keep both out of later masonry.
+            if (other.room.type() == RoomType.TRAP_CORRIDOR && blocks.intersects(other.blocks)) {
+                var trap = other.room;
+                var center = trap.entrance().relative(trap.forward(), RoomType.TRAP_CORRIDOR.length / 2);
+                var across = trap.forward().getClockWise();
+                int radius = RoomType.TRAP_CORRIDOR.width / 2;
+                if (blocks.isInside(center.relative(across, radius)) ||
+                        blocks.isInside(center.relative(across, -radius))) {
+                    return true;
+                }
+            }
+            // Only the outermost layer of blocks may be shared.
+            var previous = other.blocks;
+            return blocks.maxX() > previous.minX() &&
+                    blocks.minX() < previous.maxX() &&
+                    blocks.maxZ() > previous.minZ() &&
+                    blocks.minZ() < previous.maxZ();
+        }
+    }
+
     private boolean fits(Room room) {
-        var box = room.bounds();
+        var candidate = new Space(room);
         for (var existing : occupied) {
-            if (existing.intersects(box)) {
+            if (candidate.conflicts(existing)) {
                 return false;
             }
         }
@@ -116,15 +156,15 @@ public final class CatacombsLevel {
 
     private boolean finish(int level, List<Room> starts) {
         boolean last = level == CatacombsUnderground.LEVELS_COUNT;
-        int wanted = last
-                ? 1
-                : stairCount(required.size()) + stairCount(optional.size());
+        int wanted = last ?
+                1 :
+                stairCount(required.size()) + stairCount(optional.size());
         for (var exits : List.of(required, optional)) {
             while (!exits.isEmpty() && wanted > 0) {
                 var exit = takeRandom(exits);
-                var kind = last
-                        ? RoomType.WITHER_HALL
-                        : RoomType.STAIRS;
+                var kind = last ?
+                        RoomType.WITHER_HALL :
+                        RoomType.STAIRS;
                 var end = exit.next(kind, level);
                 if (fits(end)) {
                     if (last) {
@@ -135,9 +175,9 @@ public final class CatacombsLevel {
                             .getFirst()
                             .next(RoomType.CORRIDOR, level + 1);
                     if (fits(landing)) {
-                        occupied.add(end.bounds());
+                        occupied.add(new Space(end));
                         rooms.add(end);
-                        occupied.add(landing.bounds());
+                        occupied.add(new Space(landing));
                         starts.add(landing);
                         wanted--;
                     }
@@ -150,9 +190,9 @@ public final class CatacombsLevel {
 
     // TODO Revisit stair density after playtesting. Keep the legacy distribution for each exit pool.
     private int stairCount(int available) {
-        return available <= 1
-                ? available
-                : 1 + random.nextInt(available - 1);
+        return available <= 1 ?
+                available :
+                1 + random.nextInt(available - 1);
     }
 
     private Room.Exit takeRandom(List<Room.Exit> exits) {
