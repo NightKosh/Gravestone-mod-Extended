@@ -1,5 +1,15 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
 
@@ -10,6 +20,11 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 final class StatuesHall {
+
+    private static List<Identifier> MOBS = List.of(
+            WitheredLandsCompatibility.SKELETON,
+            WitheredLandsCompatibility.POSSESSED_ARMOR);
+
     private StatuesHall() {
     }
 
@@ -46,10 +61,28 @@ final class StatuesHall {
         b.webs(1, 1, 1, 9, 4, 17);
         var right = b.right();
         var left = right.getOpposite();
-        // TODO Alternate spawners and chests beneath each row.
+        var mobs = statueMobs();
+        // TODO Place chests under the remaining statues at z=6 and z=12.
+        for (int x : new int[]{3, 7}) {
+            for (int z : new int[]{3, 9, 15}) {
+                var random = b.randomAt(x, 0, z);
+                b.spawner(x, 0, z, mobs.get(random.nextInt(mobs.size())));
+            }
+        }
         for (int z = 3; z <= 15; z += 3) {
             b.statue(3, 1, z, right);
             b.statue(7, 1, z, left);
         }
+    }
+
+    private static List<EntityType<?>> statueMobs() {
+        var mobs = new ArrayList<EntityType<?>>();
+        mobs.add(EntityTypes.ZOMBIE);
+        for (var id : MOBS) {
+            BuiltInRegistries.ENTITY_TYPE.get(id)
+                    .map(Holder::value)
+                    .ifPresent(mobs::add);
+        }
+        return mobs;
     }
 }

@@ -1,5 +1,7 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BLIGHTWATER;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
@@ -88,8 +90,7 @@ final class CreeperRoom {
         b.masonry(0, yStart + 1, 4, 0, yStart + 3, 6);
         b.masonry(10, yStart + 1, 4, 10, yStart + 3, 6);
         b.fill(4, yStart + 1, 0, 6, yStart + 3, 0, AIR);
-        b.place(BRICK, 5, yStart, 5);
-        // TODO Replace the central support with the creeper spawner.
+        b.spawner(5, yStart, 5, EntityTypes.CREEPER);
         b.statue(5, yStart + 1, 5, b.forward()
                 .getOpposite());
         b.fill(1, 1, 1, 9, 2, 9, BLIGHTWATER);

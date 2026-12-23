@@ -2,6 +2,17 @@ package nightkosh.gravestone_extended.tests;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import nightkosh.gravestone_extended.block_entity.spawner.SkeletonSpawnerBlockEntity;
+import nightkosh.gravestone_extended.block_entity.spawner.SpiderSpawnerBlockEntity;
+import nightkosh.gravestone_extended.block_entity.spawner.WitherSpawnerBlockEntity;
+import nightkosh.gravestone_extended.block_entity.spawner.ZombieSpawnerBlockEntity;
+import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -100,6 +111,7 @@ final class CatacombsDimensionTest {
                 var room = new Room(type, 1, origin, direction);
                 checkGraves(helper, level, room);
                 checkStatues(helper, level, room);
+                checkSpawners(helper, level, room);
                 var right = direction.getClockWise();
                 switch (type) {
                     case PORTAL -> expect(helper, level, origin.relative(direction)
@@ -148,9 +160,105 @@ final class CatacombsDimensionTest {
                                 .above(7), Blocks.OBSIDIAN);
                         expect(helper, level, origin.relative(direction, 6)
                                 .above(10), Blocks.NETHER_BRICKS);
+                        if (direction == Direction.SOUTH) {
+                            checkWitherSpawn(helper, level, origin.south(18)
+                                    .above(4));
+                        }
                     }
                 }
             }
+        }
+    }
+
+    private static void checkWitherSpawn(GameTestHelper helper, ServerLevel level, BlockPos pos) {
+        var player = helper.makeMockServerPlayerInLevel();
+        var area = new AABB(pos).inflate(8);
+        try {
+            player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() - 5, java.util.Set.of(), 0, 0, true);
+            helper.assertTrue(level.isSpawnerBlockEnabled(), "Spawner game rule disabled");
+            helper.assertTrue(level.hasNearbyAlivePlayer(pos.getX(), pos.getY(), pos.getZ(), 8),
+                    "Mock player outside activation radius " + player.position());
+            var entity = (WitherSpawnerBlockEntity) level.getBlockEntity(pos);
+            var spawner = entity.getSpawner();
+            // Allow time for the initial delay and retries if the chosen spawn point is obstructed.
+            int maxTicks = 200;
+            for (int tick = 0; tick < maxTicks && !entity.isRemoved(); tick++) {
+                spawner.serverTick(level, pos);
+            }
+            helper.assertTrue(level.isEmptyBlock(pos), "Wither spawner did not consume itself " +
+                    level.getDifficulty() + " " + entity.saveWithoutMetadata(level.registryAccess()));
+            helper.assertTrue(level.getEntitiesOfClass(WitherBoss.class, area)
+                    .size() == 1, "Expected exactly one Wither");
+        } finally {
+            for (var boss : level.getEntitiesOfClass(WitherBoss.class, area)) {
+                boss.discard();
+            }
+            level.getServer()
+                    .getPlayerList()
+                    .remove(player);
+        }
+    }
+
+    static void checkSpawners(GameTestHelper helper, ServerLevel level, Room room) {
+        var origin = room.entrance();
+        var forward = room.forward();
+        var right = forward.getClockWise();
+        switch (room.type()) {
+            case SPIDERS_CORRIDOR -> {
+                var pos = origin.relative(forward, 6)
+                        .above();
+                helper.assertTrue(level.getBlockEntity(pos) instanceof SpiderSpawnerBlockEntity, "Spider spawner");
+            }
+            case CROSSING -> {
+                var pos = origin.relative(forward, 6)
+                        .above();
+                var entity = level.getBlockEntity(pos);
+                helper.assertTrue(entity instanceof SkeletonSpawnerBlockEntity ||
+                        entity instanceof ZombieSpawnerBlockEntity, "Crossing spawner");
+            }
+            case WITHER_HALL -> {
+                var pos = origin.relative(forward, 18)
+                        .above(4);
+                helper.assertTrue(level.getBlockEntity(pos) instanceof WitherSpawnerBlockEntity, "Wither spawner");
+            }
+            case CREEPER_ROOM -> checkMob(helper, level, origin.relative(forward, 5),
+                    BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.CREEPER));
+            case ENDER_HALL -> {
+                var enderman = BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.ENDERMAN);
+                checkMob(helper, level, origin.relative(forward, 9), enderman);
+                for (int z : new int[]{3, 15}) {
+                    var center = origin.relative(forward, z);
+                    checkMob(helper, level, center.relative(right, -3), enderman);
+                    checkMob(helper, level, center.relative(right, 3), enderman);
+                }
+            }
+            case STATUES_HALL -> {
+                for (var id : java.util.List.of(WitheredLandsCompatibility.SKELETON,
+                        WitheredLandsCompatibility.POSSESSED_ARMOR)) {
+                    helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "Missing statue mob " + id);
+                }
+                for (int z : new int[]{3, 9, 15}) {
+                    for (int x : new int[]{-2, 2}) {
+                        var pos = origin.relative(forward, z)
+                                .relative(right, x);
+                        checkMob(helper, level, pos, BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.ZOMBIE),
+                                WitheredLandsCompatibility.SKELETON, WitheredLandsCompatibility.POSSESSED_ARMOR);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void checkMob(GameTestHelper helper, ServerLevel level, BlockPos pos, Identifier... allowed) {
+        if (level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner) {
+            var id = spawner.saveWithoutMetadata(level.registryAccess())
+                    .getCompoundOrEmpty("SpawnData")
+                    .getCompoundOrEmpty("entity")
+                    .getStringOr("id", "");
+            helper.assertTrue(java.util.Arrays.stream(allowed)
+                    .anyMatch(type -> type.toString().equals(id)), "Unexpected spawner mob " + id + " at " + pos);
+        } else {
+            helper.fail("Missing spawner at " + pos);
         }
     }
 

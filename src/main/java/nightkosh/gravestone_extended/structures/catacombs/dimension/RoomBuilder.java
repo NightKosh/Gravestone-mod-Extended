@@ -5,9 +5,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
@@ -139,6 +141,22 @@ public final class RoomBuilder {
     }
 
     // Legacy plans measure from the left edge and the lowest layer of the room.
+    RandomSource randomAt(int x, int y, int z) {
+        return RandomSource.create(level.getSeed())
+                .forkPositional()
+                .at(position(x - radius, y - type.belowFloor, z));
+    }
+
+    void spawner(int x, int y, int z, EntityType<?> mob) {
+        var pos = position(x - radius, y - type.belowFloor, z);
+        var state = Blocks.SPAWNER.defaultBlockState();
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        if (level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner) {
+            spawner.setEntityId(mob, randomAt(x, y, z));
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
     void statue(int x, int y, int z, Direction facing) {
         var pos = position(x - radius, y - type.belowFloor, z);
         GeneratedStatue.place(level, pos, facing, type);

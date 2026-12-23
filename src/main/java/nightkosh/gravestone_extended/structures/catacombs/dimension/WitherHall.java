@@ -1,5 +1,7 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import nightkosh.gravestone_extended.core.GSEBlocks;
+
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.Half;
 
@@ -74,6 +76,8 @@ final class WitherHall {
         // TODO Activate the obsidian frame once the final encounter and return route are restored.
         b.fill(10, 3, 17, 12, 3, 19, Blocks.DIAMOND_BLOCK.defaultBlockState());
         b.place(Blocks.EMERALD_BLOCK.defaultBlockState(), 11, 3, 18);
+        b.place(GSEBlocks.SPAWNER_WITHER.get()
+                .defaultBlockState(), 11, 4, 18);
 
         for (int z : new int[]{6, 12, 18}) {
             for (int x : new int[]{6, 16}) {
