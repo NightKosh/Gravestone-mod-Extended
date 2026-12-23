@@ -45,16 +45,6 @@ item.gravestone.bone_sword_iron.name=Espada de hueso de hierro
 item.gravestone.bone_sword_golden.name=Espada de hueso de oro
 item.gravestone.bone_sword_diamond.name=Espada de hueso de diamante
 
-## Armor
-item.gravestone.swamp_thing_helmet.name=Máscara de la cosa del pantano
-item.gravestone.swamp_thing_chestplate.name=Camisa de la cosa del pantano
-item.gravestone.swamp_thing_leggings.name=Pantalones de la cosa del pantano
-item.gravestone.swamp_thing_boots.name=Botas de la cosa del pantano
-item.gravestone.mummy_helmet.name=Máscara de momia
-item.gravestone.mummy_chestplate.name=Camiseta de momia
-item.gravestone.mummy_leggings.name=Pantalones de momia
-item.gravestone.mummy_boots.name=Botas de momia
-
 ## Corpses
 item.corpse.steve=Cadáver Steve
 item.corpse.player=Cadáver Jugador

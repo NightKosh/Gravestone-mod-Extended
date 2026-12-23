@@ -29,6 +29,14 @@ import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingBoots;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingChestplate;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingHelmet;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingLeggings;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyHelmet;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyChestplate;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyLeggings;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyBoots;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingHelmet;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingChestplate;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingLeggings;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingBoots;
 import nightkosh.gravestone_extended.item.compass.EnderSkull;
 import nightkosh.gravestone_extended.item.compass.ImpSkull;
 import nightkosh.gravestone_extended.item.compass.SlimeChunk;
@@ -78,6 +86,24 @@ public class GSEItems {
             ITEMS_REGISTER.register("netherite_bone_leggings", () -> new ItemBoneLeggings(BoneArmorTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_BOOTS =
             ITEMS_REGISTER.register("netherite_bone_boots", () -> new ItemBoneBoots(BoneArmorTier.NETHERITE));
+
+    public static final DeferredHolder<Item, Item> MUMMY_HELMET =
+            ITEMS_REGISTER.register("mummy_helmet", ItemMummyHelmet::new);
+    public static final DeferredHolder<Item, Item> MUMMY_CHESTPLATE =
+            ITEMS_REGISTER.register("mummy_chestplate", ItemMummyChestplate::new);
+    public static final DeferredHolder<Item, Item> MUMMY_LEGGINGS =
+            ITEMS_REGISTER.register("mummy_leggings", ItemMummyLeggings::new);
+    public static final DeferredHolder<Item, Item> MUMMY_BOOTS =
+            ITEMS_REGISTER.register("mummy_boots", ItemMummyBoots::new);
+
+    public static final DeferredHolder<Item, Item> SWAMP_THING_HELMET =
+            ITEMS_REGISTER.register("swamp_thing_helmet", ItemSwampThingHelmet::new);
+    public static final DeferredHolder<Item, Item> SWAMP_THING_CHESTPLATE =
+            ITEMS_REGISTER.register("swamp_thing_chestplate", ItemSwampThingChestplate::new);
+    public static final DeferredHolder<Item, Item> SWAMP_THING_LEGGINGS =
+            ITEMS_REGISTER.register("swamp_thing_leggings", ItemSwampThingLeggings::new);
+    public static final DeferredHolder<Item, Item> SWAMP_THING_BOOTS =
+            ITEMS_REGISTER.register("swamp_thing_boots", ItemSwampThingBoots::new);
 
     public static final DeferredHolder<Item, Item> DIVING_HELMET = ITEMS_REGISTER.register("diving_helmet", DivingHelmet::new);
     public static final DeferredHolder<Item, Item> DIVING_CHESTPLATE = ITEMS_REGISTER.register("diving_chestplate", DivingChestplate::new);
@@ -168,17 +194,6 @@ public class GSEItems {
 //    public static final Item BONE_PICKAXE_GOLDEN = new ItemGoldenBonePickaxe();
 //    public static final Item BONE_PICKAXE_DIAMOND = new ItemDiamondBonePickaxe();
 //
-//    public static final Item SWAMP_THING_HELMET = new ItemSwampThingHelmet();
-//    public static final Item SWAMP_THING_CHESTPLATE = new ItemSwampThingChestplate();
-//    public static final Item SWAMP_THING_LEGGINGS = new ItemSwampThingLeggings();
-//    public static final Item SWAMP_THING_BOOTS = new ItemSwampThingBoots();
-//
-//    public static final Item MUMMY_HELMET = new ItemMummyHelmet();
-//    public static final Item MUMMY_CHESTPLATE = new ItemMummyChestplate();
-//    public static final Item MUMMY_LEGGINGS = new ItemMummyLeggings();
-//    public static final Item MUMMY_BOOTS = new ItemMummyBoots();
-//
-
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PLAYER_CEMETERIES =
             ATTACHMENTS.register("player_cemeteries", GSEItems::cemeteries);
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PET_CEMETERIES =

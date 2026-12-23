@@ -43,16 +43,6 @@ item.gravestone.bone_sword_iron.name=Железный Костяной мечь
 item.gravestone.bone_sword_golden.name=Золотой Костяной мечь
 item.gravestone.bone_sword_diamond.name=Алмазный Костяной мечь
 
-## Armor
-item.gravestone.swamp_thing_helmet.name=Маска болотной твари
-item.gravestone.swamp_thing_chestplate.name=Рубашка болотной твари
-item.gravestone.swamp_thing_leggings.name=Штаны болотной твари
-item.gravestone.swamp_thing_boots.name=Ботинки болотной твари
-item.gravestone.mummy_helmet.name=Маска мумии
-item.gravestone.mummy_chestplate.name=Рубашка мумии
-item.gravestone.mummy_leggings.name=Штаны мумии
-item.gravestone.mummy_boots.name=Ботинки мумии
-
 ## Corpses
 item.corpse.steve=Труп Стива
 item.corpse.player=Труп игрока

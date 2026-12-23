@@ -42,16 +42,6 @@ item.gravestone.bone_sword_iron.name=Espada de Osso de Ferro
 item.gravestone.bone_sword_golden.name=Espada de Osso de Ouro
 item.gravestone.bone_sword_diamond.name=Espada de Osso de Diamante
 
-## Armor
-item.gravestone.swamp_thing_helmet.name=Máscara de Coisa do Pântano
-item.gravestone.swamp_thing_chestplate.name=Camisa de Coisa do Pântano
-item.gravestone.swamp_thing_leggings.name=Calças de Coisa do Pântano
-item.gravestone.swamp_thing_boots.name=Botas de Coisa do Pântano
-item.gravestone.mummy_helmet.name=Máscara de Múmia
-item.gravestone.mummy_chestplate.name=Camisa de Múmia
-item.gravestone.mummy_leggings.name=Calças de Múmia
-item.gravestone.mummy_boots.name=Bota de Múmia
-
 
 ## Corpses
 item.corpse.steve=Cadáver de Steve

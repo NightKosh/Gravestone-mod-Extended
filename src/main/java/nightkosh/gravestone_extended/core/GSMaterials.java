@@ -20,6 +20,28 @@ public class GSMaterials {
 
     private static final String BONE_PREFIX = "bone_";
 
+    public enum Costume {
+        MUMMY("mummy_"),
+        SWAMP_THING("swamp_thing_");
+
+        private final String prefix;
+
+        Costume(String prefix) {
+            this.prefix = prefix;
+        }
+
+        public Item.Properties properties(ArmorType type) {
+            var id = Identifier.fromNamespaceAndPath(ModInfo.ID, prefix + type.getName());
+            var leather = ArmorMaterials.LEATHER;
+            var material = new ArmorMaterial(leather.durability(), leather.defense(), leather.enchantmentValue(),
+                    leather.equipSound(), leather.toughness(), leather.knockbackResistance(),
+                    leather.repairIngredient(), ResourceKey.create(EquipmentAssets.ROOT_ID, id));
+            return new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, id))
+                    .humanoidArmor(material, type);
+        }
+    }
+
     public enum BoneArmorTier {
         BASIC(BONE_PREFIX, ArmorMaterials.LEATHER,
                 TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, "repairs_bone_armor"))),
