@@ -141,6 +141,9 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
 3. Catacombs
     ```
+        /place structure gravestone_extended:catacombs ~ ~ ~
+    ```
+    ```
         /place feature gravestone_extended:catacombs/portal
         /place feature gravestone_extended:catacombs/corridor
         /place feature gravestone_extended:catacombs/trap_corridor

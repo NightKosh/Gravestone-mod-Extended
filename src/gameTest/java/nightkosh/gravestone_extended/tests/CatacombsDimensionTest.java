@@ -19,6 +19,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
@@ -115,6 +117,7 @@ final class CatacombsDimensionTest {
                 expect(helper, level, origin.relative(direction, -1)
                         .above(), Blocks.BEDROCK);
                 var room = new Room(type, 1, origin, direction);
+                checkPortalOpenings(helper, level, room);
                 checkGraves(helper, level, room);
                 checkStatues(helper, level, room);
                 checkSpawners(helper, level, room);
@@ -197,6 +200,43 @@ final class CatacombsDimensionTest {
             level.getServer()
                     .getPlayerList()
                     .remove(player);
+        }
+    }
+
+    static void checkPortalOpenings(GameTestHelper helper, ServerLevel level, Room room) {
+        if (room.type() == RoomType.PORTAL) {
+            for (var exit : room.exits()) {
+                var across = exit.direction()
+                        .getClockWise();
+                var center = exit.start()
+                        .relative(exit.direction(), -2);
+                for (int x = -1; x <= 1; x++) {
+                    for (int y = 1; y <= 3; y++) {
+                        var pos = center.relative(across, x)
+                                .above(y);
+                        var state = level.getBlockState(pos);
+                        helper.assertTrue(state.is(Blocks.IRON_BARS) &&
+                                state.getValue(IronBarsBlock.PROPERTY_BY_DIRECTION.get(across)) &&
+                                state.getValue(IronBarsBlock.PROPERTY_BY_DIRECTION.get(across.getOpposite())),
+                                "Broken portal hall grille at " + pos);
+                    }
+                }
+            }
+        } else if (room.type() == RoomType.WITHER_HALL) {
+            var across = room.forward()
+                    .getClockWise();
+            var center = room.entrance()
+                    .relative(room.forward(), 22);
+            for (int x = -1; x <= 1; x++) {
+                for (int y = 4; y <= 6; y++) {
+                    var pos = center.relative(across, x)
+                            .above(y);
+                    var state = level.getBlockState(pos);
+                    helper.assertTrue(state.is(Blocks.NETHER_PORTAL) &&
+                            state.getValue(NetherPortalBlock.AXIS) == across.getAxis(),
+                            "Invalid Nether portal at " + pos);
+                }
+            }
         }
     }
 

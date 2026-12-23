@@ -139,23 +139,15 @@ public final class RoomBuilder {
             case WITHER_HALL -> WitherHall.build(this);
             case STAIRS -> Stairs.build(this, room);
         }
-        // Open only the selected doorway, including the two-block-thick portal hall wall.
+        // Cut only the adjoining outer wall. The portal hall keeps its inner grilles.
         for (int x = -1; x <= 1; x++) {
             for (int y = 1; y <= DOOR_HEIGHT; y++) {
                 // The treasury is a dead end hidden behind a single breakable wall.
                 if (type != RoomType.TREASURY) {
                     set(x, y, 0, AIR);
                 }
-                if (!connectToPrevious) {
-                    continue;
-                }
-                set(x, y, -1, AIR);
-                var inner = room.entrance()
-                        .relative(room.forward(), -2)
-                        .relative(right, x)
-                        .above(y);
-                if (level.getBlockState(inner).is(Blocks.IRON_BARS)) {
-                    level.setBlock(inner, AIR, Block.UPDATE_CLIENTS);
+                if (connectToPrevious) {
+                    set(x, y, -1, AIR);
                 }
             }
         }

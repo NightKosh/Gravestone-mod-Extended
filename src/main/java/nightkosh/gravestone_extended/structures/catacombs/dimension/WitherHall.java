@@ -3,6 +3,7 @@ package nightkosh.gravestone_extended.structures.catacombs.dimension;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.state.properties.Half;
 
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
@@ -73,7 +74,10 @@ final class WitherHall {
         b.fill(9, 7, 22, 13, 7, 22, Blocks.OBSIDIAN.defaultBlockState());
         b.fill(9, 4, 22, 9, 6, 22, Blocks.OBSIDIAN.defaultBlockState());
         b.fill(13, 4, 22, 13, 6, 22, Blocks.OBSIDIAN.defaultBlockState());
-        // TODO Activate the obsidian frame once the final encounter and return route are restored.
+        var portal = Blocks.NETHER_PORTAL.defaultBlockState()
+                .setValue(NetherPortalBlock.AXIS, b.right()
+                        .getAxis());
+        b.fill(10, 4, 22, 12, 6, 22, portal);
         b.fill(10, 3, 17, 12, 3, 19, Blocks.DIAMOND_BLOCK.defaultBlockState());
         b.place(Blocks.EMERALD_BLOCK.defaultBlockState(), 11, 3, 18);
         b.place(GSEBlocks.SPAWNER_WITHER.get()

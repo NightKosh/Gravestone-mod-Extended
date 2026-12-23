@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,7 +35,13 @@ public final class CatacombsPortal extends CatacombsPiece {
     private static final BlockState GLASS = Blocks.STAINED_GLASS.lime()
             .defaultBlockState();
     private static final BlockState LANTERN = Blocks.SEA_LANTERN.defaultBlockState();
-    private static final BlockState BARS = Blocks.IRON_BARS.defaultBlockState();
+    // The hall is placed directly in loaded chunks, after structure post-processing.
+    private static final BlockState FRONT_BARS = Blocks.IRON_BARS.defaultBlockState()
+            .setValue(IronBarsBlock.EAST, true)
+            .setValue(IronBarsBlock.WEST, true);
+    private static final BlockState SIDE_BARS = Blocks.IRON_BARS.defaultBlockState()
+            .setValue(IronBarsBlock.NORTH, true)
+            .setValue(IronBarsBlock.SOUTH, true);
     private static final BlockState ARCH = Blocks.NETHER_BRICK_STAIRS.defaultBlockState()
             .setValue(StairBlock.HALF, Half.TOP);
     private static final BlockState FRONT = ARCH.setValue(StairBlock.FACING, Direction.SOUTH);
@@ -255,13 +262,13 @@ public final class CatacombsPortal extends CatacombsPiece {
 
         // exits
         fill(level, bounds, 9, 7, 21, 13, 12, 22, NETHER_BRICK);
-        fill(level, bounds, 10, 8, 21, 12, 10, 21, BARS);
+        fill(level, bounds, 10, 8, 21, 12, 10, 21, FRONT_BARS);
 
         fill(level, bounds, 0, 7, 9, 1, 12, 13, NETHER_BRICK);
-        fill(level, bounds, 1, 8, 10, 1, 10, 12, BARS);
+        fill(level, bounds, 1, 8, 10, 1, 10, 12, SIDE_BARS);
 
         fill(level, bounds, 21, 7, 9, 22, 12, 13, NETHER_BRICK);
-        fill(level, bounds, 21, 8, 10, 21, 10, 12, BARS);
+        fill(level, bounds, 21, 8, 10, 21, 10, 12, SIDE_BARS);
     }
 
     private void arches(WorldGenLevel level, BoundingBox bounds) {

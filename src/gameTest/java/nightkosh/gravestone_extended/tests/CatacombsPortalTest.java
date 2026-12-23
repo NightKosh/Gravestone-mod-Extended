@@ -24,6 +24,24 @@ final class CatacombsPortalTest {
             var origin = helper.absolutePos(BlockPos.ZERO)
                     .west(512)
                     .atY(80);
+            // A single creative portal needs neither a frame nor a matching portal or link.
+            var standalone = origin.west(128);
+            var destination = standalone.atY(GSDimensions.CATACOMBS_EXIT_Y);
+            var portalState = GSEBlocks.PORTAL_CATACOMBS.get()
+                    .defaultBlockState();
+            world.setBlockAndUpdate(standalone, portalState);
+            travel(helper, player, standalone);
+            helper.assertTrue(player.level() == caves && player.blockPosition()
+                    .equals(destination), "Standalone portal did not reach the catacombs");
+            helper.assertTrue(caves.getBlockState(destination)
+                    .is(Blocks.BEDROCK), "Standalone travel changed the destination");
+            helper.assertTrue(caves.getChunkAt(destination)
+                    .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get()) == null, "Created an unwanted link");
+            caves.setBlockAndUpdate(destination, portalState);
+            travel(helper, player, destination);
+            helper.assertTrue(player.level() == world && player.blockPosition()
+                    .equals(destination), "Unlinked return changed coordinates");
+
             for (var facing : Direction.Plane.HORIZONTAL) {
                 var across = Direction.get(Direction.AxisDirection.POSITIVE, facing.getClockWise()
                         .getAxis());
@@ -44,8 +62,8 @@ final class CatacombsPortalTest {
                 var hallPortal = corner.atY(220);
                 var bridge = hallPortal.relative(facing);
                 var portal = (NetherPortalBlock) state.getBlock();
-                helper.assertTrue(portal.getPortalDestination(world, player, corner) == null,
-                        "A standalone portal must not create a destination");
+                helper.assertTrue(portal.getPortalDestination(world, player, corner) != null,
+                        "Unlinked portal refused travel");
                 helper.assertTrue(caves.getBlockState(hallPortal)
                         .is(Blocks.BEDROCK), "Portal contact carved a room");
                 helper.assertTrue(caves.getChunkAt(hallPortal)
@@ -82,8 +100,10 @@ final class CatacombsPortalTest {
                         .is(Blocks.GOLD_BLOCK), "Hall was regenerated");
                 travel(helper, player, hallPortal);
                 caves.setBlockAndUpdate(hallPortal, Blocks.BEDROCK.defaultBlockState());
-                helper.assertTrue(portal.getPortalDestination(world, player, corner) == null,
-                        "Missing exit must cancel travel");
+                travel(helper, player, corner);
+                helper.assertTrue(player.level() == caves && player.blockPosition()
+                        .equals(hallPortal), "Missing exit prevented travel");
+                travel(helper, player, hallPortal.above());
                 CatacombsUnderground.build(world, corner, facing);
                 helper.assertTrue(caves.getBlockState(hallPortal)
                         .is(Blocks.BEDROCK), "Damaged portal was rebuilt");
