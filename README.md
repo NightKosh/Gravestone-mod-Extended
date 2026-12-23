@@ -143,6 +143,7 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
     ```
         /place feature gravestone_extended:catacombs/portal
         /place feature gravestone_extended:catacombs/corridor
+        /place feature gravestone_extended:catacombs/trap_corridor
         /place feature gravestone_extended:catacombs/grave_corridor
         /place feature gravestone_extended:catacombs/trap_corridor
         /place feature gravestone_extended:catacombs/spiders_corridor

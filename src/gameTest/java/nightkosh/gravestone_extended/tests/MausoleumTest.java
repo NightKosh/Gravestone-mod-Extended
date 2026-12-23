@@ -134,6 +134,9 @@ final class MausoleumTest {
             CatacombsDimensionTest.checkStatues(helper, caves, room);
             CatacombsDimensionTest.checkSpawners(helper, caves, room);
             CatacombsChestTest.check(helper, caves, room);
+            if (room.type() == RoomType.TRAP_CORRIDOR) {
+                CatacombsDimensionTest.checkDispensers(helper, caves, room, false);
+            }
             if (room.type() != RoomType.PORTAL) {
                 var axis = room.forward()
                         .getClockWise();
