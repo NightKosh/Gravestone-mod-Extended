@@ -147,6 +147,11 @@ public final class RoomBuilder {
                 .at(position(x - radius, y - type.belowFloor, z));
     }
 
+    void chest(int x, int y, int z, Direction facing) {
+        var pos = position(x - radius, y - type.belowFloor, z);
+        CatacombsChest.place(level, pos, facing, type, randomAt(x, y, z));
+    }
+
     void spawner(int x, int y, int z, EntityType<?> mob) {
         var pos = position(x - radius, y - type.belowFloor, z);
         var state = Blocks.SPAWNER.defaultBlockState();

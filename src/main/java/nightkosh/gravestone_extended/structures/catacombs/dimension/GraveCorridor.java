@@ -39,6 +39,7 @@ final class GraveCorridor {
             b.grave(1, 1, z, right, ALL_GRAVES, RANDOM);
             b.grave(5, 1, z, left, ALL_GRAVES, RANDOM);
         }
-        // TODO Place the optional central chest.
+        b.chest(3, 1, 2, b.forward()
+                .getOpposite());
     }
 }

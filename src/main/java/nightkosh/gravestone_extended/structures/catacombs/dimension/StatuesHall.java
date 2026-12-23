@@ -62,7 +62,10 @@ final class StatuesHall {
         var right = b.right();
         var left = right.getOpposite();
         var mobs = statueMobs();
-        // TODO Place chests under the remaining statues at z=6 and z=12.
+        for (int z : new int[]{6, 12}) {
+            b.chest(3, 0, z, right);
+            b.chest(7, 0, z, left);
+        }
         for (int x : new int[]{3, 7}) {
             for (int z : new int[]{3, 9, 15}) {
                 var random = b.randomAt(x, 0, z);
