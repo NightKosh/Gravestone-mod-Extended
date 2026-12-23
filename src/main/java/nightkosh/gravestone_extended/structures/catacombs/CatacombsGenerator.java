@@ -11,7 +11,7 @@ import nightkosh.gravestone_extended.structures.GSStructureGenerator;
 public class CatacombsGenerator implements GSStructureGenerator {
     public static final CatacombsGenerator INSTANCE = new CatacombsGenerator();
 
-    private static final int VILLAGE_RANGE = 200;
+    public static final int VILLAGE_RANGE = 200;
     public static final byte CATACOMBS_RANGE = 100;
     public static final int CATACOMBS_DISTANCE = 1500;
     public static final int DISTANCE_FROM_SPAWN = 1000;

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "gravestone_extended:catacombs",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 2201500,
+    "spacing": 8,
+    "separation": 0,
+    "frequency": 0.016
+  }
+}

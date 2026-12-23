@@ -76,6 +76,7 @@ final class MausoleumTest {
             // Leave room between the deepest hall and the next roof.
             y -= 44;
         }
+        CatacombsSitesTest.check(helper);
         GraveYardTest.checkFeature(helper, target.east(320));
         checkCommand(helper, target.east(128));
     }

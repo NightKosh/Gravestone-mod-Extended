@@ -1,0 +1,18 @@
+{
+  "values": [
+    "#c:is_plains",
+    "#c:is_forest",
+    "#minecraft:is_taiga",
+    "#c:is_snowy",
+    "#c:is_snowy_plains",
+    "#c:is_wasteland"
+  ],
+  "remove": [
+    "#c:is_aquatic",
+    "#c:is_swamp",
+    "#c:is_jungle",
+    "#c:is_magical",
+    "#c:is_hill",
+    "#c:is_mountain"
+  ]
+}
