@@ -1,9 +1,15 @@
 package nightkosh.gravestone_extended.helper;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
@@ -30,6 +36,16 @@ public class FogHandler {
     private static short fogTicCount = 0;
 
     public static float currentFog = 0;
+
+    public static float fogBrightness(Entity viewer, BlockPos camera, float partialTick) {
+        // Sky exposure attenuates the atmospheric color. A nearby torch must not light the whole room.
+        float exposure = viewer.level()
+                .getBrightness(LightLayer.SKY, camera) / (float) LightEngine.MAX_LEVEL;
+        if (viewer instanceof LivingEntity living && living.hasEffect(MobEffects.NIGHT_VISION)) {
+            return net.minecraft.util.Mth.lerp(GameRenderer.nightVisionScale(living, partialTick), exposure, 1.0F);
+        }
+        return exposure;
+    }
 
     public static void update(Player player) {
         if (GSEConfigs.GRAVES_FOG_ENABLED.get()) {

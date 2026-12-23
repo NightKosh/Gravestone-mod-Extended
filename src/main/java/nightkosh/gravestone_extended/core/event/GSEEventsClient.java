@@ -7,6 +7,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
 import nightkosh.gravestone_extended.block_entity.HauntedChestBlockEntity;
@@ -66,11 +67,20 @@ public class GSEEventsClient {
 
     @SubscribeEvent
     public static void onRenderFog(ViewportEvent.RenderFog event) {
-        if (GSEConfigs.GRAVES_FOG_ENABLED.get() && FogHandler.currentFog > 0) {
+        if (GSEConfigs.GRAVES_FOG_ENABLED.get() &&
+                FogHandler.currentFog > 0 &&
+                event.getEnvironment() instanceof AtmosphericFogEnvironment) {
             float far = Mth.lerp(FogHandler.currentFog, FogHandler.MAX_FOG_DISTANCE, FogHandler.MIN_FOG_DISTANCE);
 
             event.setNearPlaneDistance(Math.max(0, far * 0.25F));
             event.setFarPlaneDistance(Math.min(far, event.getFarPlaneDistance()));
+
+            var camera = event.getCamera();
+            var entity = camera.entity();
+            if (entity != null) {
+                float brightness = FogHandler.fogBrightness(entity, camera.blockPosition(), event.getPartialTick());
+                event.getFogData().color.mul(brightness, brightness, brightness, 1.0F);
+            }
         }
     }
 
