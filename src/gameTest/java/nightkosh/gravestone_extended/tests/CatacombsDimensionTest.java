@@ -8,10 +8,9 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
-import nightkosh.gravestone_extended.block_entity.spawner.SkeletonSpawnerBlockEntity;
+import nightkosh.gravestone_extended.block_entity.spawner.ASpawnerBlockEntity;
 import nightkosh.gravestone_extended.block_entity.spawner.SpiderSpawnerBlockEntity;
 import nightkosh.gravestone_extended.block_entity.spawner.WitherSpawnerBlockEntity;
-import nightkosh.gravestone_extended.block_entity.spawner.ZombieSpawnerBlockEntity;
 import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -74,6 +73,7 @@ final class CatacombsDimensionTest {
             helper.assertTrue(level.isEmptyBlock(column.above(level.getMaxY())), "Expected air at Y=255");
         }
         checkArchitecture(helper, level);
+        CatacombsChestTest.checkCorridorVariants(helper, level);
         helper.succeed();
     }
 
@@ -112,6 +112,7 @@ final class CatacombsDimensionTest {
                 checkGraves(helper, level, room);
                 checkStatues(helper, level, room);
                 checkSpawners(helper, level, room);
+                CatacombsChestTest.check(helper, level, room);
                 var right = direction.getClockWise();
                 switch (type) {
                     case PORTAL -> expect(helper, level, origin.relative(direction)
@@ -213,8 +214,13 @@ final class CatacombsDimensionTest {
                 var pos = origin.relative(forward, 6)
                         .above();
                 var entity = level.getBlockEntity(pos);
-                helper.assertTrue(entity instanceof SkeletonSpawnerBlockEntity ||
-                        entity instanceof ZombieSpawnerBlockEntity, "Crossing spawner");
+                var variants = java.util.List.of(GSEBlocks.SPAWNER_SKELETON, GSEBlocks.SPAWNER_STRAY,
+                        GSEBlocks.SPAWNER_BOGGED, GSEBlocks.SPAWNER_PARCHED, GSEBlocks.SPAWNER_ZOMBIE,
+                        GSEBlocks.SPAWNER_HUSK, GSEBlocks.SPAWNER_FROSTBITE, GSEBlocks.SPAWNER_DROWNED,
+                        GSEBlocks.SPAWNER_PIGLIN);
+                var state = level.getBlockState(pos);
+                helper.assertTrue(entity instanceof ASpawnerBlockEntity && variants.stream()
+                        .anyMatch(variant -> state.is(variant.get())), "Crossing spawner");
             }
             case WITHER_HALL -> {
                 var pos = origin.relative(forward, 18)

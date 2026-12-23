@@ -1,5 +1,7 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import net.minecraft.world.level.block.Blocks;
+
 import static nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity.HUMAN_GRAVES;
 import static nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType.TREASURY;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
@@ -37,6 +39,17 @@ final class Treasury {
             b.grave(1, 1, z, right, HUMAN_GRAVES, TREASURY);
             b.grave(5, 1, z, left, HUMAN_GRAVES, TREASURY);
         }
-        // TODO Restore trapped chests and the TNT underneath them together.
+        var tnt = Blocks.TNT.defaultBlockState();
+        for (int z : new int[]{3, 5}) {
+            b.fill(0, 0, z, 1, 0, z, tnt);
+            b.fill(5, 0, z, 6, 0, z, tnt);
+            b.chest(1, 1, z, right);
+            b.chest(5, 1, z, left);
+        }
+        b.place(tnt, 0, 0, 4);
+        b.place(tnt, 6, 0, 4);
+        b.fill(3, 0, 6, 3, 0, 7, tnt);
+        b.chest(3, 1, 6, b.forward()
+                .getOpposite());
     }
 }

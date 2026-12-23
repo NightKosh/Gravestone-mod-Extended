@@ -133,6 +133,7 @@ final class MausoleumTest {
             CatacombsDimensionTest.checkGraves(helper, caves, room);
             CatacombsDimensionTest.checkStatues(helper, caves, room);
             CatacombsDimensionTest.checkSpawners(helper, caves, room);
+            CatacombsChestTest.check(helper, caves, room);
             if (room.type() != RoomType.PORTAL) {
                 var axis = room.forward()
                         .getClockWise();
