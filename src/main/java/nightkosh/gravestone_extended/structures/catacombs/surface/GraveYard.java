@@ -97,13 +97,15 @@ public final class GraveYard extends StructurePiece {
         Fence.build(level, bounds, boundingBox, direction.getOpposite(), random);
     }
 
-    private static void plot(WorldGenLevel level, BoundingBox bounds, PositionalRandomFactory random,
+    private void plot(WorldGenLevel level, BoundingBox bounds, PositionalRandomFactory random,
                              int x, int z, Direction direction) {
         if (!bounds.intersects(x, z, x + PLOT - 1, z + PLOT - 1)) {
             return;
         }
         var across = Direction.get(Direction.AxisDirection.POSITIVE, direction.getClockWise()
                 .getAxis());
+        // Use the same anchor across all chunks of this plot, even on uneven terrain.
+        var center = new BlockPos(x + PLOT / 2, boundingBox.minY(), z + PLOT / 2);
         var first = new BlockPos(x, 0, z);
         if (direction.getAxisDirection() == Direction.AxisDirection.NEGATIVE) {
             first = first.relative(direction.getOpposite(), PLOT - 1);
@@ -112,15 +114,15 @@ public final class GraveYard extends StructurePiece {
             var row = first.relative(across, u);
             for (int v = 0; v < PLOT; v += SPACING) {
                 var cell = row.relative(direction, v);
-                decorate(level, bounds, random, cell, direction.getOpposite(), true);
+                decorate(level, bounds, random, cell, direction.getOpposite(), true, center);
                 decorate(level, bounds, random, cell.relative(direction)
-                        .relative(across), direction.getOpposite(), false);
+                        .relative(across), direction.getOpposite(), false, center);
             }
         }
     }
 
     private static void decorate(WorldGenLevel level, BoundingBox bounds, PositionalRandomFactory random,
-                                 BlockPos cell, Direction facing, boolean grave) {
+                                 BlockPos cell, Direction facing, boolean grave, BlockPos center) {
         int x = cell.getX();
         int z = cell.getZ();
         if (!bounds.intersects(x, z, x, z)) {
@@ -134,7 +136,7 @@ public final class GraveYard extends StructurePiece {
             var pos = surface(level, x, z);
             if (level.isInsideBuildHeight(pos) && level.ensureCanWrite(pos)) {
                 if (grave) {
-                    SingleGraveFeature.placeGraveyardGrave(level, pos, facing, roll);
+                    SingleGraveFeature.placeGraveyardGrave(level, pos, facing, roll, center);
                 } else {
                     var bush = Blocks.DEAD_BUSH.defaultBlockState();
                     if (level.isEmptyBlock(pos) && bush.canSurvive(level, pos)) {

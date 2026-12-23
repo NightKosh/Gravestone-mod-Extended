@@ -159,7 +159,9 @@ public class GraveLootIntegrationTest {
             helper.assertTrue(feature.place(level, level.getChunkSource()
                     .getGenerator(), random, pos), "Manual grave placement failed");
             helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity generatedGrave &&
-                    generatedGrave.isSpawner(), "Inactive or missing grave at " + pos);
+                    generatedGrave.isSpawner() &&
+                    !generatedGrave.hasData(nightkosh.gravestone_extended.core.GSDimensions.GRAVE_GROUP_CENTER.get()),
+                    "Missing or grouped standalone grave at " + pos);
             if (level.getBlockState(pos)
                     .getValue(BlockGraveStone.FLOWER) != FlowerType.NONE) {
                 decoratedGraves++;

@@ -36,6 +36,10 @@ public class GSETickEventHandler {
             if (level.dimension() == GSDimensions.CATACOMBS) {
                 CatacombsUnderground.tick(level);
             }
+            var groups = level.getExistingDataOrNull(GSDimensions.GRAVE_SPAWN_MANAGER.get());
+            if (groups != null) {
+                groups.endTick();
+            }
             ticCount++;
 
             if (ticCount >= TimeHelper.SECONDS_25) {

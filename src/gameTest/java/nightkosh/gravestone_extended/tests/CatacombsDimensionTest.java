@@ -119,6 +119,9 @@ final class CatacombsDimensionTest {
                 var room = new Room(type, 1, origin, direction);
                 checkPortalOpenings(helper, level, room);
                 checkGraves(helper, level, room);
+                if (type == RoomType.TREASURY && direction == Direction.SOUTH) {
+                    GraveSpawnGroupTest.check(helper, level, room);
+                }
                 checkStatues(helper, level, room);
                 checkSpawners(helper, level, room);
                 CatacombsChestTest.check(helper, level, room);
@@ -422,6 +425,8 @@ final class CatacombsDimensionTest {
                 }
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
                     helper.assertTrue(entity.isSpawner(), "Inactive catacombs grave at " + pos);
+                    helper.assertTrue(center.equals(entity.getExistingDataOrNull(GSDimensions.GRAVE_GROUP_CENTER.get())),
+                            "Wrong grave group at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), "Missing inscription at " + pos);
                     helper.assertTrue(!entity.getInventory()
