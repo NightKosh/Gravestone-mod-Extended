@@ -51,22 +51,4 @@ public class ModGravestoneExtended {
         event.enqueueWork(GSECauldronInteractions::register);
     }
 
-//    @Mod.EventHandler
-//    public void preInit(FMLPreInitializationEvent event) {
-////        MessageHandler.init();
-//
-////        CapabilityManager.INSTANCE.register(ICemetery.class, new CemeteryStorage(), Cemetery.class);
-//
-////        GSLootTables.registration();
-////
-////        GSMaterials.registration();
-//    }
-
-    //TODO
-//    @Mod.EventHandler
-//    public void load(FMLInitializationEvent event) {
-//        // register structures
-//        GSStructures.registration();
-//    }
-
 }

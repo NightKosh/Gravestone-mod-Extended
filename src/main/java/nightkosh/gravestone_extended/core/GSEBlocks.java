@@ -514,8 +514,6 @@ public class GSEBlocks {
 //    public static final BlockTrap TRAP = new BlockTrap();
 //    public static final ItemBlock TRAP_IB = new IBTrap(TRAP);
 //
-//    public static final BlockInvisibleWall INVISIBLE_WALL = new BlockInvisibleWall();
-//
 //    public static final Block CURSED_FLAME = new BlockCursedFlame();
 //    public static final ItemBlock CURSED_FLAME_IB = new IBCursedFlame(CURSED_FLAME);
 

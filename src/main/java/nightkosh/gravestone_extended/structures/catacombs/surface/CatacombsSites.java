@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.ModInfo;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsGenerator;
 
 /**
  * Gravestone mod - Extended
@@ -25,9 +24,12 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsGenerator;
  */
 public record CatacombsSites(GenerationContext context, ChunkGeneratorStructureState state, BlockPos spawn) {
     private static final Identifier ID = Identifier.fromNamespaceAndPath(ModInfo.ID, "catacombs");
+
+    public static final int CATACOMBS_DISTANCE = 1500;
+    public static final int DISTANCE_FROM_SPAWN = 1000;
     private static final int WIDTH = SectionPos.SECTION_SIZE;
-    private static final int RANGE = (CatacombsGenerator.CATACOMBS_DISTANCE - 1) / WIDTH;
-    private static final int VILLAGE_RANGE = CatacombsGenerator.VILLAGE_RANGE / WIDTH;
+    private static final int RANGE = (CATACOMBS_DISTANCE - 1) / WIDTH;
+    private static final int VILLAGE_RANGE = 200 / WIDTH;
 
     static OptionalInt naturalFloor(GenerationContext context) {
         var server = ServerLifecycleHooks.getCurrentServer();
@@ -79,8 +81,8 @@ public record CatacombsSites(GenerationContext context, ChunkGeneratorStructureS
     }
 
     private OptionalInt suitableFloor(ChunkPos chunk) {
-        if (Math.abs(chunk.getMiddleBlockX() - spawn.getX()) < CatacombsGenerator.DISTANCE_FROM_SPAWN &&
-                Math.abs(chunk.getMiddleBlockZ() - spawn.getZ()) < CatacombsGenerator.DISTANCE_FROM_SPAWN) {
+        if (Math.abs(chunk.getMiddleBlockX() - spawn.getX()) < DISTANCE_FROM_SPAWN &&
+                Math.abs(chunk.getMiddleBlockZ() - spawn.getZ()) < DISTANCE_FROM_SPAWN) {
             return OptionalInt.empty();
         }
         int size = CatacombsStructure.SIZE;
