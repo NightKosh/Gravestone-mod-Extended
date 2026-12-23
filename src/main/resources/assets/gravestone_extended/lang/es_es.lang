@@ -46,11 +46,6 @@ item.gravestone.bone_sword_golden.name=Espada de hueso de oro
 item.gravestone.bone_sword_diamond.name=Espada de hueso de diamante
 
 ## Armor
-item.gravestone.bone_helmet.name=Casco de hueso
-item.gravestone.bone_chestplate.name=Peto de hueso
-item.gravestone.bone_leggings.name=Pantalones de hueso
-item.gravestone.bone_boots.name=Botas de hueso
-
 item.gravestone.swamp_thing_helmet.name=Máscara de la cosa del pantano
 item.gravestone.swamp_thing_chestplate.name=Camisa de la cosa del pantano
 item.gravestone.swamp_thing_leggings.name=Pantalones de la cosa del pantano
