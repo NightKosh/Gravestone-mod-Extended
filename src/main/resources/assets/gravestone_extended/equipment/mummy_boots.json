@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid": [
+      { "texture": "gravestone_extended:mummy_costume/boots" }
+    ],
+    "humanoid_baby": [
+      { "texture": "gravestone_extended:mummy_costume/boots" }
+    ]
+  }
+}

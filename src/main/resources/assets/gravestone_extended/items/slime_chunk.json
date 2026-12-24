@@ -1,0 +1,40 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "gravestone_extended:slime_chunk_pulse",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "gravestone_extended:item/compass/slime_chunk/default"
+    },
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gravestone_extended:item/compass/slime_chunk/0"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gravestone_extended:item/compass/slime_chunk/1"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gravestone_extended:item/compass/slime_chunk/2"
+        }
+      },
+      {
+        "threshold": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gravestone_extended:item/compass/slime_chunk/3"
+        }
+      }
+    ]
+  }
+}

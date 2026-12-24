@@ -1,0 +1,7 @@
+{
+    "parent": "gravestone_extended:item/tools/hoe/bone",
+	"textures": {
+		"0": "gravestone_extended:items/tools/hoe/golden",
+		"particle": "gravestone_extended:items/tools/hoe/golden"
+	}
+}

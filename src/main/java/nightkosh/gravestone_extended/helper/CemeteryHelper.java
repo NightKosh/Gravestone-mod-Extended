@@ -1,216 +1,175 @@
 package nightkosh.gravestone_extended.helper;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.passive.EntityOcelot;
-import net.minecraft.entity.passive.EntityTameable;
-import net.minecraft.entity.passive.EntityWolf;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.DimensionType;
-import net.minecraft.world.World;
-import net.minecraftforge.common.DimensionManager;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import nightkosh.gravestone.api.GraveStoneAPI;
+import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.api.grave_position.IGravePositionHandler;
-import nightkosh.gravestone.helper.GraveGenerationHelper;
-import nightkosh.gravestone_extended.capability.cemetery.CemeteryInfo;
-import nightkosh.gravestone_extended.capability.cemetery.CemeteryProvider;
-import nightkosh.gravestone_extended.capability.cemetery.ICemetery;
-import nightkosh.gravestone_extended.core.GSBlock;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.Memorial;
+import nightkosh.gravestone_extended.core.GSEItems;
 
-import javax.annotation.Nonnull;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.HashMap;
+
+import static nightkosh.gravestone.helper.GraveGenerationHelper.canGenerateGraveAtCoordinates;
 
 /**
- * GraveStone mod
+ * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class CemeteryHelper {
 
-    private static final Random rnd = new Random();
+    private static final String SERVER = "server";
+    private static final int SPACING = 2;
+    private static final int MAX_SLOPE = 2;
 
-    public static void cloneCemetery(EntityPlayer playerOln, EntityPlayer playerNew) {
-        ICemetery cemeteryOld = getCemeteryCapability(playerOln);
-        ICemetery cemeteryNew = getCemeteryCapability(playerNew);
+    public static boolean isPet(Memorial memorial) {
+        return memorial.type == EnumMemorialType.DOG ||
+                memorial.type == EnumMemorialType.CAT;
+    }
 
-        cemeteryNew.setPlayerCemetery(cemeteryOld.getPlayerCemetery());
-        cemeteryNew.setPetCemetery(cemeteryOld.getPetCemetery());
+    public static void bind(ServerLevel level, BlockPos pos, boolean pets, String owner) {
+        var type = pets ?
+                GSEItems.PET_CEMETERIES :
+                GSEItems.PLAYER_CEMETERIES;
+        var key = owner == null ?
+                SERVER :
+                owner;
+        // Keep the existing per-level save format, with one active binding per owner and category.
+        for (var world : level.getServer().getAllLevels()) {
+            var current = world.getData(type);
+            if (world == level || current.containsKey(key)) {
+                var bindings = new HashMap<>(current);
+                if (world == level) {
+                    bindings.put(key, pos.immutable());
+                } else {
+                    bindings.remove(key);
+                }
+                world.setData(type, bindings);
+            }
+        }
+    }
+
+    private record Cemetery(ServerLevel level, BlockPos center, Direction facing) {
     }
 
     public static void addGravePositionHandlers() {
-        //player player cemetery
-        GraveStoneAPI.graveGenerationAtDeath.addGravePositionHandler(new GravePositionHandler(true, false));
-
-        //player pet cemetery
-        GraveStoneAPI.graveGenerationAtDeath.addGravePositionHandler(new GravePositionHandler(false, false));
-
-        //server player cemetery
-        GraveStoneAPI.graveGenerationAtDeath.addGravePositionHandler(new GravePositionHandler(true, true));
-
-        //server pet cemetery
-        GraveStoneAPI.graveGenerationAtDeath.addGravePositionHandler(new GravePositionHandler(false, true));
+        var api = GraveStoneAPI.graveGenerationAtDeath;
+        // Number of rows on each side of the memorial, personal plots first.
+        api.addGravePositionHandler(new Handler(false, false, 4));
+        api.addGravePositionHandler(new Handler(true, false, 3));
+        api.addGravePositionHandler(new Handler(false, true, 10));
+        api.addGravePositionHandler(new Handler(true, true, 5));
     }
 
-    private static class GravePositionHandler implements IGravePositionHandler {
+    private record Handler(boolean pets, boolean shared, int rows) implements IGravePositionHandler {
 
-        private boolean isPlayerCemetery;
-        private boolean isServerCemetery;
-
-        public GravePositionHandler(boolean isPlayerCemetery, boolean isServerCemetery) {
-            this.isPlayerCemetery = isPlayerCemetery;
-            this.isServerCemetery = isServerCemetery;
+        private String owner(Entity entity) {
+            if (!pets && entity instanceof Player player) {
+                return shared ?
+                        SERVER :
+                        player.getStringUUID();
+            }
+            if (pets && entity instanceof TamableAnimal animal && animal.isTame() && animal.getOwnerReference() != null) {
+                return shared ?
+                        SERVER :
+                        animal.getOwnerReference().getUUID().toString();
+            }
+            if (pets && entity instanceof AbstractHorse horse && horse.isTamed() && horse.getOwnerReference() != null) {
+                return shared ?
+                        SERVER :
+                        horse.getOwnerReference().getUUID().toString();
+            }
+            return null;
         }
 
-        @Override
-        public boolean condition(World world, Entity entity, BlockPos pos, DamageSource damageSource) {
-            if (isPlayerCemetery) {
-                if (entity instanceof EntityPlayer) {
-                    return checkCondition(world, entity, isServerCemetery ? world : entity);
-                }
-            } else {
-                if (entity instanceof EntityWolf || entity instanceof EntityOcelot && ((EntityTameable) entity).isTamed()) {
-                    if (isServerCemetery) {
-                        return checkCondition(world, entity, world);
-                    } else {
-                        EntityLivingBase owner = ((EntityTameable) entity).getOwner();
-                        if (owner != null && owner instanceof EntityPlayer) {
-                            return checkCondition(world, entity, owner);
+        private Cemetery memorial(Level origin, Entity entity) {
+            var key = owner(entity);
+            if (key != null && origin instanceof ServerLevel serverLevel) {
+                var type = pets ?
+                        GSEItems.PET_CEMETERIES :
+                        GSEItems.PLAYER_CEMETERIES;
+                for (var world : serverLevel.getServer().getAllLevels()) {
+                    var center = world.getData(type).get(key);
+                    if (center != null) {
+                        var state = world.getBlockState(center);
+                        if (state.getBlock() instanceof Memorial block && isPet(block) == pets) {
+                            return new Cemetery(world, center, state.getValue(HorizontalDirectionalBlock.FACING));
                         }
                     }
                 }
             }
-            return false;
+            return null;
         }
 
         @Override
-        public BlockPos gravePosition(World world, Entity entity, BlockPos pos, DamageSource damageSource) {
-            World newWorld = getCemeteryWorld(world, entity, getProvider(world, entity));
-            return getGravePos(newWorld, getCemeteryInfo(getCemeteryCapability(getProvider(newWorld, entity))).getPosition());
+        public boolean condition(Level level, Entity entity, BlockPos pos, DamageSource source) {
+            return memorial(level, entity) != null;
         }
 
         @Override
-        public EnumFacing graveFacing(World world, Entity entity, BlockPos pos, DamageSource damageSource) {
-            World newWorld = getCemeteryWorld(world, entity, getProvider(world, entity));
-            return getCemeteryFacing(getProvider(newWorld, entity));
+        public Level getLevel(Level level, Entity entity, BlockPos pos, DamageSource source) {
+            var cemetery = memorial(level, entity);
+            return cemetery == null ?
+                    null :
+                    cemetery.level();
         }
 
-        @Nonnull
         @Override
-        public World getWorld(World world, Entity entity, BlockPos pos, DamageSource damageSource) {
-            return getCemeteryWorld(world, entity, getProvider(world, entity));
+        public Direction graveFacing(Level level, Entity entity, BlockPos pos, DamageSource source) {
+            var cemetery = memorial(level, entity);
+            return cemetery == null
+                    ? null
+                    : cemetery.facing();
         }
 
-        protected boolean checkCondition(World world, Entity entity, ICapabilityProvider provider) {
-            ICemetery cemetery = getCemeteryCapability(provider);
-
-            CemeteryInfo cemeteryInfo;
-            if (isPlayerCemetery) {
-                cemeteryInfo = cemetery.getPlayerCemetery();
-            } else {
-                cemeteryInfo = cemetery.getPetCemetery();
+        @Override
+        public BlockPos gravePosition(Level origin, Entity entity, BlockPos pos, DamageSource source) {
+            var cemetery = memorial(origin, entity);
+            if (cemetery == null) {
+                return null;
             }
-
-            if (cemeteryInfo != null) {
-                World newWorld = getCemeteryWorld(world, entity, getProvider(world, entity));
-                if (newWorld.getBlockState(cemeteryInfo.getPosition()).getBlock() == GSBlock.MEMORIAL) {
-                    return true;
-                } else {
-                    cemetery.setPlayerCemetery(null);
-                }
-            }
-            return false;
-        }
-
-        protected EnumFacing getCemeteryFacing(ICapabilityProvider provider) {
-            return getCemeteryInfo(getCemeteryCapability(provider)).getFacing();
-        }
-
-        protected World getCemeteryWorld(World world, Entity entity, ICapabilityProvider provider) {
-            int dimensionId = getCemeteryInfo(getCemeteryCapability(provider)).getDimensionId();
-            if (world.provider.getDimension() == dimensionId) {
-                return world;
-            } else {
-                return DimensionManager.getWorld(dimensionId);
-            }
-        }
-
-        protected CemeteryInfo getCemeteryInfo(ICemetery cemetery) {
-            return isPlayerCemetery ? cemetery.getPlayerCemetery() : cemetery.getPetCemetery();
-        }
-
-        protected ICapabilityProvider getProvider(World world, Entity entity) {
-            if (isServerCemetery) {
-                return world;
-            } else {
-                return isPlayerCemetery ? entity : ((EntityTameable) entity).getOwner();
-            }
-        }
-
-
-        private static final int CEMETERY_SIZE_PLAYER = 4;
-        private static final int CEMETERY_SIZE_PET = 3;
-        private static final int CEMETERY_SIZE_PLAYER_SERVER = 10;
-        private static final int CEMETERY_SIZE_PET_SERVER = 5;
-
-        protected BlockPos getGravePos(World world, BlockPos pos) {
-            List<BlockPos> list = new ArrayList<>();
-
-            int xPos;
-            int zPos;
-
-            int size;
-            if (isServerCemetery) {
-                size = isPlayerCemetery ? CEMETERY_SIZE_PLAYER_SERVER : CEMETERY_SIZE_PET_SERVER;
-            } else {
-                size = isPlayerCemetery ? CEMETERY_SIZE_PLAYER : CEMETERY_SIZE_PET;
-            }
-
-            for (int x = 1; x <= size; x++) {
-                for (int z = 1; z <= size; z++) {
-                    if (x == 1 && z == 1) {
+            var level = cemetery.level();
+            var center = cemetery.center();
+            var places = new ArrayList<BlockPos>();
+            int radius = rows * SPACING - 1;
+            for (int x = -radius; x <= radius; x += SPACING) {
+                for (int z = -radius; z <= radius; z += SPACING) {
+                    if (Math.abs(x) == 1 && Math.abs(z) == 1) {
                         continue;
                     }
-                    xPos = x * 2 - 1;
-                    zPos = z * 2 - 1;
-
-                    addPosition(list, world, pos, xPos, zPos);
-                    addPosition(list, world, pos, -xPos, zPos);
-                    addPosition(list, world, pos, xPos, -zPos);
-                    addPosition(list, world, pos, -xPos, -zPos);
+                    var plot = center.offset(x, 0, z);
+                    for (int y = MAX_SLOPE; y >= -MAX_SLOPE; y--) {
+                        var target = plot.above(y);
+                        if (level.getBlockState(target).getBlock() instanceof BlockGraveStone) {
+                            break;
+                        }
+                        if (level.getWorldBorder()
+                                .isWithinBounds(target) && level.isInWorldBounds(target) &&
+                                level.getFluidState(target)
+                                        .isEmpty() && level.isEmptyBlock(target.above()) &&
+                                level.getBlockEntity(target.below()) == null && canGenerateGraveAtCoordinates(level, target)) {
+                            places.add(target);
+                            break;
+                        }
+                    }
                 }
             }
-
-            if (list.isEmpty()) {
-                return null;
-            } else {
-                return list.get(rnd.nextInt(list.size()));
-            }
-        }
-
-        private static void addPosition(List<BlockPos> list, World world, BlockPos cemeteryPos, int x, int z) {
-            x = cemeteryPos.getX() + x;
-            z = cemeteryPos.getZ() + z;
-
-            int y = GraveGenerationHelper.getGround(world, x, cemeteryPos.getY() + 10, z);
-            BlockPos pos = new BlockPos(x, y, z);
-            if (GraveGenerationHelper.canGenerateGraveAtCoordinates(world, pos)) {
-                list.add(pos);
-            }
+            return places.isEmpty() ?
+                    null :
+                    places.get(level.getRandom().nextInt(places.size()));
         }
     }
 
-    public static ICemetery getCemeteryCapability(ICapabilityProvider provider) {
-        if (provider instanceof World) {
-            return DimensionManager.getWorld(DimensionType.OVERWORLD.getId()).getCapability(CemeteryProvider.CEMETERY_CAP, null);
-        } else {
-            return provider.getCapability(CemeteryProvider.CEMETERY_CAP, null);
-        }
-    }
 }

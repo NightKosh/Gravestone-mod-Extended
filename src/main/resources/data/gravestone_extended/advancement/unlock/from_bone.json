@@ -1,0 +1,49 @@
+{
+  "criteria": {
+    "has_my_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:bone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "gravestone_extended:bone_block/bone_block",
+      "gravestone_extended:bone_block/bone_block_from_slabs",
+      "gravestone_extended:bone_block/bone_block_from_stairs",
+      "gravestone_extended:bone_block/bone_block_with_skull",
+      "gravestone_extended:bone_block/bone_slabs",
+      "gravestone_extended:bone_block/bone_stairs",
+      "gravestone_extended:pile_of_bones/pile_of_bones",
+      "gravestone_extended:pile_of_bones/piles_to_bones",
+      "gravestone_extended:pile_of_bones/pile_of_bones_from_block",
+      "gravestone_extended:pile_of_bones/pile_of_bones_with_skull",
+      "gravestone_extended:armor/bone/helmet",
+      "gravestone_extended:armor/bone/chestplate",
+      "gravestone_extended:armor/bone/leggings",
+      "gravestone_extended:armor/bone/boots",
+      "gravestone_extended:armor/bone/netherite_helmet",
+      "gravestone_extended:armor/bone/netherite_chestplate",
+      "gravestone_extended:armor/bone/netherite_leggings",
+      "gravestone_extended:armor/bone/netherite_boots",
+      "gravestone_extended:tools/bone_sword",
+      "gravestone_extended:tools/netherite_bone_sword",
+      "gravestone_extended:tools/bone_pickaxe",
+      "gravestone_extended:tools/netherite_bone_pickaxe",
+      "gravestone_extended:tools/bone_axe",
+      "gravestone_extended:tools/netherite_bone_axe",
+      "gravestone_extended:tools/bone_shovel",
+      "gravestone_extended:tools/netherite_bone_shovel",
+      "gravestone_extended:tools/bone_hoe",
+      "gravestone_extended:tools/netherite_bone_hoe",
+      "gravestone_extended:weapon/bone_shield"
+    ]
+  }
+}

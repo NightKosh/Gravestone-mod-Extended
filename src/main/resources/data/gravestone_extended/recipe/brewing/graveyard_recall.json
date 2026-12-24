@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gravestone"
+    }
+  ],
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "gravestone_extended:recall"
+    }
+  },
+  "reagent": {
+    "item": "#gravestone_extended:graveyard_recall_reagents"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "gravestone_extended:graveyard_recall"
+      }
+    }
+  }
+}

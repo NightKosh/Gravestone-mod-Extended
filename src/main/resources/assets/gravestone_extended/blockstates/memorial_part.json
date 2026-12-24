@@ -1,0 +1,2434 @@
+{
+  "variants": {
+    "part=north": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=south": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=west": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=east": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=nw": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=ne": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=sw": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=se": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=shaft": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=middle": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=cross,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/sandstone",
+      "y": 0
+    },
+    "part=cross,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/sandstone",
+      "y": 90
+    },
+    "part=cross,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/sandstone",
+      "y": 180
+    },
+    "part=cross,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/sandstone",
+      "y": 270
+    },
+    "part=top": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=left": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=right": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/sandstone",
+      "y": 0
+    },
+    "part=obelisk,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/sandstone",
+      "y": 90
+    },
+    "part=obelisk,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/sandstone",
+      "y": 180
+    },
+    "part=obelisk,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/sandstone",
+      "y": 270
+    },
+    "part=tip": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=steve,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/sandstone",
+      "y": 0
+    },
+    "part=steve,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/sandstone",
+      "y": 90
+    },
+    "part=steve,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/sandstone",
+      "y": 180
+    },
+    "part=steve,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/sandstone",
+      "y": 270
+    },
+    "part=villager,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/sandstone",
+      "y": 0
+    },
+    "part=villager,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/sandstone",
+      "y": 90
+    },
+    "part=villager,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/sandstone",
+      "y": 180
+    },
+    "part=villager,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/sandstone",
+      "y": 270
+    },
+    "part=angel,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/sandstone",
+      "y": 0
+    },
+    "part=angel,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/sandstone",
+      "y": 90
+    },
+    "part=angel,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/sandstone",
+      "y": 180
+    },
+    "part=angel,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/sandstone",
+      "y": 270
+    },
+    "part=head": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=villager_head": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=angel_head": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=creeper,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/sandstone",
+      "y": 0
+    },
+    "part=creeper,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/sandstone",
+      "y": 90
+    },
+    "part=creeper,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/sandstone",
+      "y": 180
+    },
+    "part=creeper,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/sandstone",
+      "y": 270
+    },
+    "part=creeper_head": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=dog,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/sandstone",
+      "y": 0
+    },
+    "part=dog,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/sandstone",
+      "y": 90
+    },
+    "part=dog,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/sandstone",
+      "y": 180
+    },
+    "part=dog,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/sandstone",
+      "y": 270
+    },
+    "part=cat,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/sandstone",
+      "y": 0
+    },
+    "part=cat,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/sandstone",
+      "y": 90
+    },
+    "part=cat,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/sandstone",
+      "y": 180
+    },
+    "part=cat,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/sandstone",
+      "y": 270
+    },
+    "part=cross,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/redsandstone",
+      "y": 0
+    },
+    "part=cross,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/redsandstone",
+      "y": 90
+    },
+    "part=cross,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/redsandstone",
+      "y": 180
+    },
+    "part=cross,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/redsandstone",
+      "y": 270
+    },
+    "part=obelisk,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redsandstone",
+      "y": 0
+    },
+    "part=obelisk,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redsandstone",
+      "y": 90
+    },
+    "part=obelisk,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redsandstone",
+      "y": 180
+    },
+    "part=obelisk,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redsandstone",
+      "y": 270
+    },
+    "part=steve,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/redsandstone",
+      "y": 0
+    },
+    "part=steve,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/redsandstone",
+      "y": 90
+    },
+    "part=steve,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/redsandstone",
+      "y": 180
+    },
+    "part=steve,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/redsandstone",
+      "y": 270
+    },
+    "part=villager,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/redsandstone",
+      "y": 0
+    },
+    "part=villager,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/redsandstone",
+      "y": 90
+    },
+    "part=villager,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/redsandstone",
+      "y": 180
+    },
+    "part=villager,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/redsandstone",
+      "y": 270
+    },
+    "part=angel,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/redsandstone",
+      "y": 0
+    },
+    "part=angel,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/redsandstone",
+      "y": 90
+    },
+    "part=angel,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/redsandstone",
+      "y": 180
+    },
+    "part=angel,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/redsandstone",
+      "y": 270
+    },
+    "part=creeper,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/redsandstone",
+      "y": 0
+    },
+    "part=creeper,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/redsandstone",
+      "y": 90
+    },
+    "part=creeper,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/redsandstone",
+      "y": 180
+    },
+    "part=creeper,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/redsandstone",
+      "y": 270
+    },
+    "part=dog,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/redsandstone",
+      "y": 0
+    },
+    "part=dog,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/redsandstone",
+      "y": 90
+    },
+    "part=dog,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/redsandstone",
+      "y": 180
+    },
+    "part=dog,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/redsandstone",
+      "y": 270
+    },
+    "part=cat,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/redsandstone",
+      "y": 0
+    },
+    "part=cat,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/redsandstone",
+      "y": 90
+    },
+    "part=cat,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/redsandstone",
+      "y": 180
+    },
+    "part=cat,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/redsandstone",
+      "y": 270
+    },
+    "part=cross,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/stone",
+      "y": 0
+    },
+    "part=cross,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/stone",
+      "y": 90
+    },
+    "part=cross,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/stone",
+      "y": 180
+    },
+    "part=cross,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/stone",
+      "y": 270
+    },
+    "part=obelisk,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/stone",
+      "y": 0
+    },
+    "part=obelisk,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/stone",
+      "y": 90
+    },
+    "part=obelisk,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/stone",
+      "y": 180
+    },
+    "part=obelisk,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/stone",
+      "y": 270
+    },
+    "part=steve,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/stone",
+      "y": 0
+    },
+    "part=steve,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/stone",
+      "y": 90
+    },
+    "part=steve,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/stone",
+      "y": 180
+    },
+    "part=steve,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/stone",
+      "y": 270
+    },
+    "part=villager,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/stone",
+      "y": 0
+    },
+    "part=villager,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/stone",
+      "y": 90
+    },
+    "part=villager,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/stone",
+      "y": 180
+    },
+    "part=villager,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/stone",
+      "y": 270
+    },
+    "part=angel,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/stone",
+      "y": 0
+    },
+    "part=angel,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/stone",
+      "y": 90
+    },
+    "part=angel,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/stone",
+      "y": 180
+    },
+    "part=angel,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/stone",
+      "y": 270
+    },
+    "part=creeper,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/stone",
+      "y": 0
+    },
+    "part=creeper,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/stone",
+      "y": 90
+    },
+    "part=creeper,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/stone",
+      "y": 180
+    },
+    "part=creeper,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/stone",
+      "y": 270
+    },
+    "part=dog,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/stone",
+      "y": 0
+    },
+    "part=dog,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/stone",
+      "y": 90
+    },
+    "part=dog,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/stone",
+      "y": 180
+    },
+    "part=dog,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/stone",
+      "y": 270
+    },
+    "part=cat,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/stone",
+      "y": 0
+    },
+    "part=cat,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/stone",
+      "y": 90
+    },
+    "part=cat,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/stone",
+      "y": 180
+    },
+    "part=cat,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/stone",
+      "y": 270
+    },
+    "part=cross,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/diorite",
+      "y": 0
+    },
+    "part=cross,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/diorite",
+      "y": 90
+    },
+    "part=cross,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/diorite",
+      "y": 180
+    },
+    "part=cross,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/diorite",
+      "y": 270
+    },
+    "part=obelisk,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diorite",
+      "y": 0
+    },
+    "part=obelisk,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diorite",
+      "y": 90
+    },
+    "part=obelisk,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diorite",
+      "y": 180
+    },
+    "part=obelisk,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diorite",
+      "y": 270
+    },
+    "part=steve,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/diorite",
+      "y": 0
+    },
+    "part=steve,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/diorite",
+      "y": 90
+    },
+    "part=steve,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/diorite",
+      "y": 180
+    },
+    "part=steve,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/diorite",
+      "y": 270
+    },
+    "part=villager,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/diorite",
+      "y": 0
+    },
+    "part=villager,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/diorite",
+      "y": 90
+    },
+    "part=villager,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/diorite",
+      "y": 180
+    },
+    "part=villager,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/diorite",
+      "y": 270
+    },
+    "part=angel,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/diorite",
+      "y": 0
+    },
+    "part=angel,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/diorite",
+      "y": 90
+    },
+    "part=angel,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/diorite",
+      "y": 180
+    },
+    "part=angel,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/diorite",
+      "y": 270
+    },
+    "part=creeper,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/diorite",
+      "y": 0
+    },
+    "part=creeper,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/diorite",
+      "y": 90
+    },
+    "part=creeper,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/diorite",
+      "y": 180
+    },
+    "part=creeper,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/diorite",
+      "y": 270
+    },
+    "part=dog,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/diorite",
+      "y": 0
+    },
+    "part=dog,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/diorite",
+      "y": 90
+    },
+    "part=dog,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/diorite",
+      "y": 180
+    },
+    "part=dog,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/diorite",
+      "y": 270
+    },
+    "part=cat,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/diorite",
+      "y": 0
+    },
+    "part=cat,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/diorite",
+      "y": 90
+    },
+    "part=cat,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/diorite",
+      "y": 180
+    },
+    "part=cat,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/diorite",
+      "y": 270
+    },
+    "part=cross,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/granite",
+      "y": 0
+    },
+    "part=cross,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/granite",
+      "y": 90
+    },
+    "part=cross,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/granite",
+      "y": 180
+    },
+    "part=cross,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/granite",
+      "y": 270
+    },
+    "part=obelisk,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/granite",
+      "y": 0
+    },
+    "part=obelisk,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/granite",
+      "y": 90
+    },
+    "part=obelisk,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/granite",
+      "y": 180
+    },
+    "part=obelisk,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/granite",
+      "y": 270
+    },
+    "part=steve,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/granite",
+      "y": 0
+    },
+    "part=steve,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/granite",
+      "y": 90
+    },
+    "part=steve,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/granite",
+      "y": 180
+    },
+    "part=steve,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/granite",
+      "y": 270
+    },
+    "part=villager,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/granite",
+      "y": 0
+    },
+    "part=villager,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/granite",
+      "y": 90
+    },
+    "part=villager,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/granite",
+      "y": 180
+    },
+    "part=villager,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/granite",
+      "y": 270
+    },
+    "part=angel,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/granite",
+      "y": 0
+    },
+    "part=angel,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/granite",
+      "y": 90
+    },
+    "part=angel,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/granite",
+      "y": 180
+    },
+    "part=angel,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/granite",
+      "y": 270
+    },
+    "part=creeper,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/granite",
+      "y": 0
+    },
+    "part=creeper,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/granite",
+      "y": 90
+    },
+    "part=creeper,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/granite",
+      "y": 180
+    },
+    "part=creeper,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/granite",
+      "y": 270
+    },
+    "part=dog,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/granite",
+      "y": 0
+    },
+    "part=dog,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/granite",
+      "y": 90
+    },
+    "part=dog,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/granite",
+      "y": 180
+    },
+    "part=dog,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/granite",
+      "y": 270
+    },
+    "part=cat,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/granite",
+      "y": 0
+    },
+    "part=cat,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/granite",
+      "y": 90
+    },
+    "part=cat,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/granite",
+      "y": 180
+    },
+    "part=cat,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/granite",
+      "y": 270
+    },
+    "part=cross,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/mossy",
+      "y": 0
+    },
+    "part=cross,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/mossy",
+      "y": 90
+    },
+    "part=cross,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/mossy",
+      "y": 180
+    },
+    "part=cross,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/mossy",
+      "y": 270
+    },
+    "part=obelisk,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/mossy",
+      "y": 0
+    },
+    "part=obelisk,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/mossy",
+      "y": 90
+    },
+    "part=obelisk,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/mossy",
+      "y": 180
+    },
+    "part=obelisk,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/mossy",
+      "y": 270
+    },
+    "part=steve,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/mossy",
+      "y": 0
+    },
+    "part=steve,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/mossy",
+      "y": 90
+    },
+    "part=steve,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/mossy",
+      "y": 180
+    },
+    "part=steve,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/mossy",
+      "y": 270
+    },
+    "part=villager,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/mossy",
+      "y": 0
+    },
+    "part=villager,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/mossy",
+      "y": 90
+    },
+    "part=villager,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/mossy",
+      "y": 180
+    },
+    "part=villager,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/mossy",
+      "y": 270
+    },
+    "part=angel,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/mossy",
+      "y": 0
+    },
+    "part=angel,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/mossy",
+      "y": 90
+    },
+    "part=angel,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/mossy",
+      "y": 180
+    },
+    "part=angel,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/mossy",
+      "y": 270
+    },
+    "part=creeper,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/mossy",
+      "y": 0
+    },
+    "part=creeper,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/mossy",
+      "y": 90
+    },
+    "part=creeper,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/mossy",
+      "y": 180
+    },
+    "part=creeper,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/mossy",
+      "y": 270
+    },
+    "part=dog,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/mossy",
+      "y": 0
+    },
+    "part=dog,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/mossy",
+      "y": 90
+    },
+    "part=dog,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/mossy",
+      "y": 180
+    },
+    "part=dog,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/mossy",
+      "y": 270
+    },
+    "part=cat,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/mossy",
+      "y": 0
+    },
+    "part=cat,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/mossy",
+      "y": 90
+    },
+    "part=cat,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/mossy",
+      "y": 180
+    },
+    "part=cat,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/mossy",
+      "y": 270
+    },
+    "part=cross,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/iron",
+      "y": 0
+    },
+    "part=cross,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/iron",
+      "y": 90
+    },
+    "part=cross,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/iron",
+      "y": 180
+    },
+    "part=cross,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/iron",
+      "y": 270
+    },
+    "part=obelisk,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/iron",
+      "y": 0
+    },
+    "part=obelisk,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/iron",
+      "y": 90
+    },
+    "part=obelisk,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/iron",
+      "y": 180
+    },
+    "part=obelisk,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/iron",
+      "y": 270
+    },
+    "part=steve,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/iron",
+      "y": 0
+    },
+    "part=steve,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/iron",
+      "y": 90
+    },
+    "part=steve,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/iron",
+      "y": 180
+    },
+    "part=steve,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/iron",
+      "y": 270
+    },
+    "part=villager,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/iron",
+      "y": 0
+    },
+    "part=villager,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/iron",
+      "y": 90
+    },
+    "part=villager,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/iron",
+      "y": 180
+    },
+    "part=villager,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/iron",
+      "y": 270
+    },
+    "part=angel,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/iron",
+      "y": 0
+    },
+    "part=angel,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/iron",
+      "y": 90
+    },
+    "part=angel,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/iron",
+      "y": 180
+    },
+    "part=angel,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/iron",
+      "y": 270
+    },
+    "part=creeper,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/iron",
+      "y": 0
+    },
+    "part=creeper,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/iron",
+      "y": 90
+    },
+    "part=creeper,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/iron",
+      "y": 180
+    },
+    "part=creeper,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/iron",
+      "y": 270
+    },
+    "part=dog,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/iron",
+      "y": 0
+    },
+    "part=dog,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/iron",
+      "y": 90
+    },
+    "part=dog,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/iron",
+      "y": 180
+    },
+    "part=dog,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/iron",
+      "y": 270
+    },
+    "part=cat,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/iron",
+      "y": 0
+    },
+    "part=cat,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/iron",
+      "y": 90
+    },
+    "part=cat,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/iron",
+      "y": 180
+    },
+    "part=cat,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/iron",
+      "y": 270
+    },
+    "part=cross,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/gold",
+      "y": 0
+    },
+    "part=cross,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/gold",
+      "y": 90
+    },
+    "part=cross,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/gold",
+      "y": 180
+    },
+    "part=cross,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/gold",
+      "y": 270
+    },
+    "part=obelisk,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/gold",
+      "y": 0
+    },
+    "part=obelisk,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/gold",
+      "y": 90
+    },
+    "part=obelisk,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/gold",
+      "y": 180
+    },
+    "part=obelisk,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/gold",
+      "y": 270
+    },
+    "part=steve,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/gold",
+      "y": 0
+    },
+    "part=steve,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/gold",
+      "y": 90
+    },
+    "part=steve,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/gold",
+      "y": 180
+    },
+    "part=steve,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/gold",
+      "y": 270
+    },
+    "part=villager,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/gold",
+      "y": 0
+    },
+    "part=villager,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/gold",
+      "y": 90
+    },
+    "part=villager,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/gold",
+      "y": 180
+    },
+    "part=villager,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/gold",
+      "y": 270
+    },
+    "part=angel,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/gold",
+      "y": 0
+    },
+    "part=angel,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/gold",
+      "y": 90
+    },
+    "part=angel,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/gold",
+      "y": 180
+    },
+    "part=angel,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/gold",
+      "y": 270
+    },
+    "part=creeper,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/gold",
+      "y": 0
+    },
+    "part=creeper,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/gold",
+      "y": 90
+    },
+    "part=creeper,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/gold",
+      "y": 180
+    },
+    "part=creeper,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/gold",
+      "y": 270
+    },
+    "part=dog,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/gold",
+      "y": 0
+    },
+    "part=dog,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/gold",
+      "y": 90
+    },
+    "part=dog,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/gold",
+      "y": 180
+    },
+    "part=dog,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/gold",
+      "y": 270
+    },
+    "part=cat,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/gold",
+      "y": 0
+    },
+    "part=cat,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/gold",
+      "y": 90
+    },
+    "part=cat,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/gold",
+      "y": 180
+    },
+    "part=cat,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/gold",
+      "y": 270
+    },
+    "part=cross,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/redstone",
+      "y": 0
+    },
+    "part=cross,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/redstone",
+      "y": 90
+    },
+    "part=cross,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/redstone",
+      "y": 180
+    },
+    "part=cross,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/redstone",
+      "y": 270
+    },
+    "part=obelisk,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redstone",
+      "y": 0
+    },
+    "part=obelisk,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redstone",
+      "y": 90
+    },
+    "part=obelisk,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redstone",
+      "y": 180
+    },
+    "part=obelisk,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/redstone",
+      "y": 270
+    },
+    "part=steve,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/redstone",
+      "y": 0
+    },
+    "part=steve,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/redstone",
+      "y": 90
+    },
+    "part=steve,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/redstone",
+      "y": 180
+    },
+    "part=steve,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/redstone",
+      "y": 270
+    },
+    "part=villager,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/redstone",
+      "y": 0
+    },
+    "part=villager,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/redstone",
+      "y": 90
+    },
+    "part=villager,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/redstone",
+      "y": 180
+    },
+    "part=villager,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/redstone",
+      "y": 270
+    },
+    "part=angel,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/redstone",
+      "y": 0
+    },
+    "part=angel,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/redstone",
+      "y": 90
+    },
+    "part=angel,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/redstone",
+      "y": 180
+    },
+    "part=angel,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/redstone",
+      "y": 270
+    },
+    "part=creeper,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/redstone",
+      "y": 0
+    },
+    "part=creeper,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/redstone",
+      "y": 90
+    },
+    "part=creeper,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/redstone",
+      "y": 180
+    },
+    "part=creeper,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/redstone",
+      "y": 270
+    },
+    "part=dog,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/redstone",
+      "y": 0
+    },
+    "part=dog,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/redstone",
+      "y": 90
+    },
+    "part=dog,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/redstone",
+      "y": 180
+    },
+    "part=dog,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/redstone",
+      "y": 270
+    },
+    "part=cat,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/redstone",
+      "y": 0
+    },
+    "part=cat,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/redstone",
+      "y": 90
+    },
+    "part=cat,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/redstone",
+      "y": 180
+    },
+    "part=cat,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/redstone",
+      "y": 270
+    },
+    "part=cross,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/lapis",
+      "y": 0
+    },
+    "part=cross,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/lapis",
+      "y": 90
+    },
+    "part=cross,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/lapis",
+      "y": 180
+    },
+    "part=cross,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/lapis",
+      "y": 270
+    },
+    "part=obelisk,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/lapis",
+      "y": 0
+    },
+    "part=obelisk,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/lapis",
+      "y": 90
+    },
+    "part=obelisk,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/lapis",
+      "y": 180
+    },
+    "part=obelisk,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/lapis",
+      "y": 270
+    },
+    "part=steve,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/lapis",
+      "y": 0
+    },
+    "part=steve,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/lapis",
+      "y": 90
+    },
+    "part=steve,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/lapis",
+      "y": 180
+    },
+    "part=steve,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/lapis",
+      "y": 270
+    },
+    "part=villager,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/lapis",
+      "y": 0
+    },
+    "part=villager,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/lapis",
+      "y": 90
+    },
+    "part=villager,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/lapis",
+      "y": 180
+    },
+    "part=villager,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/lapis",
+      "y": 270
+    },
+    "part=angel,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/lapis",
+      "y": 0
+    },
+    "part=angel,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/lapis",
+      "y": 90
+    },
+    "part=angel,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/lapis",
+      "y": 180
+    },
+    "part=angel,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/lapis",
+      "y": 270
+    },
+    "part=creeper,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/lapis",
+      "y": 0
+    },
+    "part=creeper,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/lapis",
+      "y": 90
+    },
+    "part=creeper,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/lapis",
+      "y": 180
+    },
+    "part=creeper,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/lapis",
+      "y": 270
+    },
+    "part=dog,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/lapis",
+      "y": 0
+    },
+    "part=dog,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/lapis",
+      "y": 90
+    },
+    "part=dog,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/lapis",
+      "y": 180
+    },
+    "part=dog,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/lapis",
+      "y": 270
+    },
+    "part=cat,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/lapis",
+      "y": 0
+    },
+    "part=cat,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/lapis",
+      "y": 90
+    },
+    "part=cat,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/lapis",
+      "y": 180
+    },
+    "part=cat,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/lapis",
+      "y": 270
+    },
+    "part=cross,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/emerald",
+      "y": 0
+    },
+    "part=cross,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/emerald",
+      "y": 90
+    },
+    "part=cross,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/emerald",
+      "y": 180
+    },
+    "part=cross,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/emerald",
+      "y": 270
+    },
+    "part=obelisk,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/emerald",
+      "y": 0
+    },
+    "part=obelisk,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/emerald",
+      "y": 90
+    },
+    "part=obelisk,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/emerald",
+      "y": 180
+    },
+    "part=obelisk,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/emerald",
+      "y": 270
+    },
+    "part=steve,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/emerald",
+      "y": 0
+    },
+    "part=steve,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/emerald",
+      "y": 90
+    },
+    "part=steve,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/emerald",
+      "y": 180
+    },
+    "part=steve,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/emerald",
+      "y": 270
+    },
+    "part=villager,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/emerald",
+      "y": 0
+    },
+    "part=villager,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/emerald",
+      "y": 90
+    },
+    "part=villager,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/emerald",
+      "y": 180
+    },
+    "part=villager,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/emerald",
+      "y": 270
+    },
+    "part=angel,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/emerald",
+      "y": 0
+    },
+    "part=angel,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/emerald",
+      "y": 90
+    },
+    "part=angel,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/emerald",
+      "y": 180
+    },
+    "part=angel,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/emerald",
+      "y": 270
+    },
+    "part=creeper,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/emerald",
+      "y": 0
+    },
+    "part=creeper,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/emerald",
+      "y": 90
+    },
+    "part=creeper,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/emerald",
+      "y": 180
+    },
+    "part=creeper,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/emerald",
+      "y": 270
+    },
+    "part=dog,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/emerald",
+      "y": 0
+    },
+    "part=dog,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/emerald",
+      "y": 90
+    },
+    "part=dog,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/emerald",
+      "y": 180
+    },
+    "part=dog,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/emerald",
+      "y": 270
+    },
+    "part=cat,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/emerald",
+      "y": 0
+    },
+    "part=cat,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/emerald",
+      "y": 90
+    },
+    "part=cat,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/emerald",
+      "y": 180
+    },
+    "part=cat,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/emerald",
+      "y": 270
+    },
+    "part=cross,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/diamond",
+      "y": 0
+    },
+    "part=cross,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/diamond",
+      "y": 90
+    },
+    "part=cross,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/diamond",
+      "y": 180
+    },
+    "part=cross,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/diamond",
+      "y": 270
+    },
+    "part=obelisk,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diamond",
+      "y": 0
+    },
+    "part=obelisk,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diamond",
+      "y": 90
+    },
+    "part=obelisk,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diamond",
+      "y": 180
+    },
+    "part=obelisk,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/diamond",
+      "y": 270
+    },
+    "part=steve,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/diamond",
+      "y": 0
+    },
+    "part=steve,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/diamond",
+      "y": 90
+    },
+    "part=steve,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/diamond",
+      "y": 180
+    },
+    "part=steve,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/diamond",
+      "y": 270
+    },
+    "part=villager,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/diamond",
+      "y": 0
+    },
+    "part=villager,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/diamond",
+      "y": 90
+    },
+    "part=villager,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/diamond",
+      "y": 180
+    },
+    "part=villager,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/diamond",
+      "y": 270
+    },
+    "part=angel,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/diamond",
+      "y": 0
+    },
+    "part=angel,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/diamond",
+      "y": 90
+    },
+    "part=angel,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/diamond",
+      "y": 180
+    },
+    "part=angel,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/diamond",
+      "y": 270
+    },
+    "part=creeper,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/diamond",
+      "y": 0
+    },
+    "part=creeper,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/diamond",
+      "y": 90
+    },
+    "part=creeper,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/diamond",
+      "y": 180
+    },
+    "part=creeper,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/diamond",
+      "y": 270
+    },
+    "part=dog,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/diamond",
+      "y": 0
+    },
+    "part=dog,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/diamond",
+      "y": 90
+    },
+    "part=dog,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/diamond",
+      "y": 180
+    },
+    "part=dog,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/diamond",
+      "y": 270
+    },
+    "part=cat,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/diamond",
+      "y": 0
+    },
+    "part=cat,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/diamond",
+      "y": 90
+    },
+    "part=cat,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/diamond",
+      "y": 180
+    },
+    "part=cat,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/diamond",
+      "y": 270
+    },
+    "part=cross,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/obsidian",
+      "y": 0
+    },
+    "part=cross,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/obsidian",
+      "y": 90
+    },
+    "part=cross,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/obsidian",
+      "y": 180
+    },
+    "part=cross,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/obsidian",
+      "y": 270
+    },
+    "part=obelisk,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/obsidian",
+      "y": 0
+    },
+    "part=obelisk,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/obsidian",
+      "y": 90
+    },
+    "part=obelisk,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/obsidian",
+      "y": 180
+    },
+    "part=obelisk,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/obsidian",
+      "y": 270
+    },
+    "part=steve,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/obsidian",
+      "y": 0
+    },
+    "part=steve,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/obsidian",
+      "y": 90
+    },
+    "part=steve,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/obsidian",
+      "y": 180
+    },
+    "part=steve,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/obsidian",
+      "y": 270
+    },
+    "part=villager,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/obsidian",
+      "y": 0
+    },
+    "part=villager,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/obsidian",
+      "y": 90
+    },
+    "part=villager,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/obsidian",
+      "y": 180
+    },
+    "part=villager,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/obsidian",
+      "y": 270
+    },
+    "part=angel,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/obsidian",
+      "y": 0
+    },
+    "part=angel,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/obsidian",
+      "y": 90
+    },
+    "part=angel,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/obsidian",
+      "y": 180
+    },
+    "part=angel,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/obsidian",
+      "y": 270
+    },
+    "part=creeper,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/obsidian",
+      "y": 0
+    },
+    "part=creeper,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/obsidian",
+      "y": 90
+    },
+    "part=creeper,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/obsidian",
+      "y": 180
+    },
+    "part=creeper,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/obsidian",
+      "y": 270
+    },
+    "part=dog,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/obsidian",
+      "y": 0
+    },
+    "part=dog,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/obsidian",
+      "y": 90
+    },
+    "part=dog,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/obsidian",
+      "y": 180
+    },
+    "part=dog,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/obsidian",
+      "y": 270
+    },
+    "part=cat,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/obsidian",
+      "y": 0
+    },
+    "part=cat,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/obsidian",
+      "y": 90
+    },
+    "part=cat,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/obsidian",
+      "y": 180
+    },
+    "part=cat,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/obsidian",
+      "y": 270
+    },
+    "part=cross,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/quartz",
+      "y": 0
+    },
+    "part=cross,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/quartz",
+      "y": 90
+    },
+    "part=cross,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/quartz",
+      "y": 180
+    },
+    "part=cross,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/quartz",
+      "y": 270
+    },
+    "part=obelisk,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/quartz",
+      "y": 0
+    },
+    "part=obelisk,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/quartz",
+      "y": 90
+    },
+    "part=obelisk,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/quartz",
+      "y": 180
+    },
+    "part=obelisk,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/quartz",
+      "y": 270
+    },
+    "part=steve,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/quartz",
+      "y": 0
+    },
+    "part=steve,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/quartz",
+      "y": 90
+    },
+    "part=steve,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/quartz",
+      "y": 180
+    },
+    "part=steve,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/quartz",
+      "y": 270
+    },
+    "part=villager,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/quartz",
+      "y": 0
+    },
+    "part=villager,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/quartz",
+      "y": 90
+    },
+    "part=villager,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/quartz",
+      "y": 180
+    },
+    "part=villager,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/quartz",
+      "y": 270
+    },
+    "part=angel,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/quartz",
+      "y": 0
+    },
+    "part=angel,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/quartz",
+      "y": 90
+    },
+    "part=angel,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/quartz",
+      "y": 180
+    },
+    "part=angel,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/quartz",
+      "y": 270
+    },
+    "part=creeper,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/quartz",
+      "y": 0
+    },
+    "part=creeper,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/quartz",
+      "y": 90
+    },
+    "part=creeper,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/quartz",
+      "y": 180
+    },
+    "part=creeper,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/quartz",
+      "y": 270
+    },
+    "part=dog,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/quartz",
+      "y": 0
+    },
+    "part=dog,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/quartz",
+      "y": 90
+    },
+    "part=dog,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/quartz",
+      "y": 180
+    },
+    "part=dog,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/quartz",
+      "y": 270
+    },
+    "part=cat,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/quartz",
+      "y": 0
+    },
+    "part=cat,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/quartz",
+      "y": 90
+    },
+    "part=cat,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/quartz",
+      "y": 180
+    },
+    "part=cat,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/quartz",
+      "y": 270
+    },
+    "part=cross,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/prizmarine",
+      "y": 0
+    },
+    "part=cross,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/prizmarine",
+      "y": 90
+    },
+    "part=cross,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/prizmarine",
+      "y": 180
+    },
+    "part=cross,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/prizmarine",
+      "y": 270
+    },
+    "part=obelisk,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/prizmarine",
+      "y": 0
+    },
+    "part=obelisk,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/prizmarine",
+      "y": 90
+    },
+    "part=obelisk,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/prizmarine",
+      "y": 180
+    },
+    "part=obelisk,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/prizmarine",
+      "y": 270
+    },
+    "part=steve,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/prizmarine",
+      "y": 0
+    },
+    "part=steve,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/prizmarine",
+      "y": 90
+    },
+    "part=steve,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/prizmarine",
+      "y": 180
+    },
+    "part=steve,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/prizmarine",
+      "y": 270
+    },
+    "part=villager,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/prizmarine",
+      "y": 0
+    },
+    "part=villager,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/prizmarine",
+      "y": 90
+    },
+    "part=villager,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/prizmarine",
+      "y": 180
+    },
+    "part=villager,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/prizmarine",
+      "y": 270
+    },
+    "part=angel,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/prizmarine",
+      "y": 0
+    },
+    "part=angel,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/prizmarine",
+      "y": 90
+    },
+    "part=angel,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/prizmarine",
+      "y": 180
+    },
+    "part=angel,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/prizmarine",
+      "y": 270
+    },
+    "part=creeper,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/prizmarine",
+      "y": 0
+    },
+    "part=creeper,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/prizmarine",
+      "y": 90
+    },
+    "part=creeper,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/prizmarine",
+      "y": 180
+    },
+    "part=creeper,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/prizmarine",
+      "y": 270
+    },
+    "part=dog,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/prizmarine",
+      "y": 0
+    },
+    "part=dog,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/prizmarine",
+      "y": 90
+    },
+    "part=dog,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/prizmarine",
+      "y": 180
+    },
+    "part=dog,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/prizmarine",
+      "y": 270
+    },
+    "part=cat,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/prizmarine",
+      "y": 0
+    },
+    "part=cat,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/prizmarine",
+      "y": 90
+    },
+    "part=cat,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/prizmarine",
+      "y": 180
+    },
+    "part=cat,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/prizmarine",
+      "y": 270
+    },
+    "part=cross,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/cross/top/ice",
+      "y": 0
+    },
+    "part=cross,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/cross/top/ice",
+      "y": 90
+    },
+    "part=cross,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/cross/top/ice",
+      "y": 180
+    },
+    "part=cross,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/cross/top/ice",
+      "y": 270
+    },
+    "part=obelisk,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/ice",
+      "y": 0
+    },
+    "part=obelisk,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/ice",
+      "y": 90
+    },
+    "part=obelisk,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/ice",
+      "y": 180
+    },
+    "part=obelisk,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/obelisk/top/ice",
+      "y": 270
+    },
+    "part=steve,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/steve/ice",
+      "y": 0
+    },
+    "part=steve,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/steve/ice",
+      "y": 90
+    },
+    "part=steve,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/steve/ice",
+      "y": 180
+    },
+    "part=steve,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/steve/ice",
+      "y": 270
+    },
+    "part=villager,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/villager/ice",
+      "y": 0
+    },
+    "part=villager,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/villager/ice",
+      "y": 90
+    },
+    "part=villager,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/villager/ice",
+      "y": 180
+    },
+    "part=villager,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/villager/ice",
+      "y": 270
+    },
+    "part=angel,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/angel/ice",
+      "y": 0
+    },
+    "part=angel,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/angel/ice",
+      "y": 90
+    },
+    "part=angel,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/angel/ice",
+      "y": 180
+    },
+    "part=angel,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/angel/ice",
+      "y": 270
+    },
+    "part=creeper,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/creeper/ice",
+      "y": 0
+    },
+    "part=creeper,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/creeper/ice",
+      "y": 90
+    },
+    "part=creeper,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/creeper/ice",
+      "y": 180
+    },
+    "part=creeper,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/creeper/ice",
+      "y": 270
+    },
+    "part=dog,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/dog/ice",
+      "y": 0
+    },
+    "part=dog,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/dog/ice",
+      "y": 90
+    },
+    "part=dog,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/dog/ice",
+      "y": 180
+    },
+    "part=dog,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/dog/ice",
+      "y": 270
+    },
+    "part=cat,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/cat/ice",
+      "y": 0
+    },
+    "part=cat,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/cat/ice",
+      "y": 90
+    },
+    "part=cat,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/cat/ice",
+      "y": 180
+    },
+    "part=cat,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/cat/ice",
+      "y": 270
+    },
+    "part=obelisk_north": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_south": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_west": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_east": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_nw": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_ne": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_sw": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_se": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_shaft": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=obelisk_middle": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_top,material=diamond,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diamond",
+      "y": 0
+    },
+    "part=celtic_top,material=diamond,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diamond",
+      "y": 90
+    },
+    "part=celtic_top,material=diamond,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diamond",
+      "y": 180
+    },
+    "part=celtic_top,material=diamond,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diamond",
+      "y": 270
+    },
+    "part=celtic_cross": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_tip": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_lower_left": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_lower_right": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_left": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_right": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_upper_left": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_upper_right": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=celtic_top,material=diorite,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diorite",
+      "y": 0
+    },
+    "part=celtic_top,material=diorite,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diorite",
+      "y": 90
+    },
+    "part=celtic_top,material=diorite,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diorite",
+      "y": 180
+    },
+    "part=celtic_top,material=diorite,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/diorite",
+      "y": 270
+    },
+    "part=celtic_top,material=emerald,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/emerald",
+      "y": 0
+    },
+    "part=celtic_top,material=emerald,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/emerald",
+      "y": 90
+    },
+    "part=celtic_top,material=emerald,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/emerald",
+      "y": 180
+    },
+    "part=celtic_top,material=emerald,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/emerald",
+      "y": 270
+    },
+    "part=celtic_top,material=gold,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/gold",
+      "y": 0
+    },
+    "part=celtic_top,material=gold,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/gold",
+      "y": 90
+    },
+    "part=celtic_top,material=gold,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/gold",
+      "y": 180
+    },
+    "part=celtic_top,material=gold,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/gold",
+      "y": 270
+    },
+    "part=celtic_top,material=granite,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/granite",
+      "y": 0
+    },
+    "part=celtic_top,material=granite,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/granite",
+      "y": 90
+    },
+    "part=celtic_top,material=granite,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/granite",
+      "y": 180
+    },
+    "part=celtic_top,material=granite,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/granite",
+      "y": 270
+    },
+    "part=celtic_top,material=ice,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/ice",
+      "y": 0
+    },
+    "part=celtic_top,material=ice,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/ice",
+      "y": 90
+    },
+    "part=celtic_top,material=ice,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/ice",
+      "y": 180
+    },
+    "part=celtic_top,material=ice,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/ice",
+      "y": 270
+    },
+    "part=celtic_top,material=iron,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/iron",
+      "y": 0
+    },
+    "part=celtic_top,material=iron,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/iron",
+      "y": 90
+    },
+    "part=celtic_top,material=iron,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/iron",
+      "y": 180
+    },
+    "part=celtic_top,material=iron,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/iron",
+      "y": 270
+    },
+    "part=celtic_top,material=lapis,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/lapis",
+      "y": 0
+    },
+    "part=celtic_top,material=lapis,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/lapis",
+      "y": 90
+    },
+    "part=celtic_top,material=lapis,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/lapis",
+      "y": 180
+    },
+    "part=celtic_top,material=lapis,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/lapis",
+      "y": 270
+    },
+    "part=celtic_top,material=mossy,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/mossy",
+      "y": 0
+    },
+    "part=celtic_top,material=mossy,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/mossy",
+      "y": 90
+    },
+    "part=celtic_top,material=mossy,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/mossy",
+      "y": 180
+    },
+    "part=celtic_top,material=mossy,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/mossy",
+      "y": 270
+    },
+    "part=celtic_top,material=obsidian,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/obsidian",
+      "y": 0
+    },
+    "part=celtic_top,material=obsidian,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/obsidian",
+      "y": 90
+    },
+    "part=celtic_top,material=obsidian,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/obsidian",
+      "y": 180
+    },
+    "part=celtic_top,material=obsidian,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/obsidian",
+      "y": 270
+    },
+    "part=celtic_top,material=prizmarine,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/prizmarine",
+      "y": 0
+    },
+    "part=celtic_top,material=prizmarine,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/prizmarine",
+      "y": 90
+    },
+    "part=celtic_top,material=prizmarine,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/prizmarine",
+      "y": 180
+    },
+    "part=celtic_top,material=prizmarine,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/prizmarine",
+      "y": 270
+    },
+    "part=celtic_top,material=quartz,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/quartz",
+      "y": 0
+    },
+    "part=celtic_top,material=quartz,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/quartz",
+      "y": 90
+    },
+    "part=celtic_top,material=quartz,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/quartz",
+      "y": 180
+    },
+    "part=celtic_top,material=quartz,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/quartz",
+      "y": 270
+    },
+    "part=celtic_top,material=redsandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redsandstone",
+      "y": 0
+    },
+    "part=celtic_top,material=redsandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redsandstone",
+      "y": 90
+    },
+    "part=celtic_top,material=redsandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redsandstone",
+      "y": 180
+    },
+    "part=celtic_top,material=redsandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redsandstone",
+      "y": 270
+    },
+    "part=celtic_top,material=redstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redstone",
+      "y": 0
+    },
+    "part=celtic_top,material=redstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redstone",
+      "y": 90
+    },
+    "part=celtic_top,material=redstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redstone",
+      "y": 180
+    },
+    "part=celtic_top,material=redstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/redstone",
+      "y": 270
+    },
+    "part=celtic_top,material=sandstone,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/sandstone",
+      "y": 0
+    },
+    "part=celtic_top,material=sandstone,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/sandstone",
+      "y": 90
+    },
+    "part=celtic_top,material=sandstone,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/sandstone",
+      "y": 180
+    },
+    "part=celtic_top,material=sandstone,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/sandstone",
+      "y": 270
+    },
+    "part=celtic_top,material=stone,facing=north": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/stone",
+      "y": 0
+    },
+    "part=celtic_top,material=stone,facing=east": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/stone",
+      "y": 90
+    },
+    "part=celtic_top,material=stone,facing=south": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/stone",
+      "y": 180
+    },
+    "part=celtic_top,material=stone,facing=west": {
+      "model": "gravestone_extended:block/memorial/celtic_cross/top/stone",
+      "y": 270
+    },
+    "part=dog_head": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=angel_left": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=angel_right": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=angel_back": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=angel_left_tip": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    },
+    "part=angel_right_tip": {
+      "model": "gravestone_extended:block/memorial/empty/base"
+    }
+  }
+}

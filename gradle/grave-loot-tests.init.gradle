@@ -1,0 +1,27 @@
+// Opt-in integration tests; the test mod is never included in the production jar.
+allprojects {
+    afterEvaluate {
+        def graveLootTests = sourceSets.create('graveLootTests') {
+            java.srcDir 'src/gameTest/java'
+            resources.srcDir 'src/gameTest/resources'
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+        // GameTestServer builds its dimensions from this preset and ignores datapack level stems.
+        tasks.named(graveLootTests.processResourcesTaskName) {
+            def catacombs = project.file('src/main/resources/data/gravestone_extended/dimension/catacombs.json')
+            inputs.file(catacombs)
+            from('src/gameTest/templates/flat_all_dimensions.json.template') {
+                into 'data/minecraft/worldgen/world_preset'
+                rename { 'flat_all_dimensions.json' }
+                expand(catacombs: catacombs.getText('UTF-8'))
+            }
+        }
+        runs.gameTestServer {
+            modSources.add('gravestone_loot_tests', graveLootTests)
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'gravestone_loot_tests'
+            systemProperty 'forge.logging.console.level', 'info'
+            systemProperty 'forge.logging.markers', ''
+        }
+    }
+}

@@ -1,26 +1,30 @@
 package nightkosh.gravestone_extended.item.armor.bone;
 
-import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemArmor;
-import net.minecraft.item.ItemStack;
-import nightkosh.gravestone_extended.core.GSBlock;
-import nightkosh.gravestone_extended.core.GSMaterials;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
+import nightkosh.gravestone_extended.core.GSMaterials.BoneArmorTier;
 
 /**
- * GraveStone mod
+ * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class AbstractBoneArmor extends ItemArmor implements IBoneArmor {
+public abstract class AbstractBoneArmor extends Item implements IBoneArmor {
 
-    public AbstractBoneArmor(EntityEquipmentSlot equipmentSlotIn) {
-        super(GSMaterials.BONE_ARMOR, 1, equipmentSlotIn);
+    protected AbstractBoneArmor(ArmorType type, BoneArmorTier tier) {
+        super(properties(type, tier));
     }
 
-    @Override
-    public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) {
-        return super.getIsRepairable(toRepair, repair) || repair.getItem() == Item.getItemFromBlock(GSBlock.BONE_BLOCK);
+    private static Item.Properties properties(ArmorType type, BoneArmorTier tier) {
+        var properties = new Item.Properties()
+                .setId(ResourceKey.create(Registries.ITEM, tier.itemId(type)))
+                .humanoidArmor(tier.material(type), type);
+        if (tier == BoneArmorTier.NETHERITE) {
+            properties.fireResistant();
+        }
+        return properties;
     }
 }

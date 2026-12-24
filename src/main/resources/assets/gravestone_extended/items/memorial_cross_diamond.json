@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/cross/bottom/diamond",
+        "transformation": {
+          "translation": [0.4050632911, 0.03125, 0.4050632911],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.1898734177, 0.1898734177, 0.1898734177],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/cross/top/diamond",
+        "transformation": {
+          "translation": [0.4050632911, 0.6008702532, 0.4050632911],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.1898734177, 0.1898734177, 0.1898734177],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}

@@ -1,92 +1,152 @@
 package nightkosh.gravestone_extended.teleporter;
 
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.Teleporter;
-import net.minecraft.world.WorldServer;
-import nightkosh.gravestone_extended.core.GSBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
+import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.phys.Vec3;
+import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEBlocks;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 /**
- * GraveStone mod
+ * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class TeleporterCatacombs extends Teleporter {
+public final class TeleporterCatacombs {
+    private static final int LEGACY_EXIT_Y = 151;
+    private static final int PORTAL_HEIGHT = 4;
+    private static final int HALL_WIDTH = 3;
 
-    private final Long2ObjectMap<Teleporter.PortalPosition> destinationCache = new Long2ObjectOpenHashMap<>(4096);
-
-    public TeleporterCatacombs(WorldServer world) {
-        super(world);
+    private TeleporterCatacombs() {
     }
 
-    @Override
-    public void placeInPortal(Entity entity, float rotationYaw) {
-        this.placeInExistingPortal(entity, rotationYaw);
+    public static boolean supports(Level level) {
+        return level.dimension() == Level.OVERWORLD || level.dimension() == GSDimensions.CATACOMBS;
     }
 
-    @Override
-    public boolean placeInExistingPortal(Entity entity, float rotationYaw) {
-        double distance = -1;
-        BlockPos entityPos = entity.getPosition();
-        long chunkPos = ChunkPos.asLong(MathHelper.floor(entity.posX), MathHelper.floor(entity.posZ));
+    public static @Nullable TeleportTransition destination(ServerLevel source, Entity entity, BlockPos pos) {
+        if (!(entity instanceof ServerPlayer player) ||
+                !supports(source) ||
+                player.isVehicle() ||
+                !player.canUsePortal(false) ||
+                !isPortal(source, pos)) {
+            return null;
+        }
+        boolean entering = source.dimension() == Level.OVERWORLD;
+        var target = source.getServer().getLevel(entering ?
+                GSDimensions.CATACOMBS :
+                Level.OVERWORLD);
+        if (target == null || !source.isAllowedToEnterPortal(target) || !player.canTeleport(source, target)) {
+            return null;
+        }
 
-        if (this.destinationCache.containsKey(chunkPos)) {
-            Teleporter.PortalPosition portalPosition = this.destinationCache.get(chunkPos);
-            distance = 0;
-            entityPos = portalPosition;
-            portalPosition.lastUpdateTime = this.world.getTotalWorldTime();
-        } else {
-            for (int x = -16; x <= 16; x++) {
-                BlockPos portalPos;
-                for (int z = -16; z <= 16; z++) {
-                    for (BlockPos blockpos = entityPos.add(x, this.world.getActualHeight() - 1 - entityPos.getY(), z); blockpos.getY() >= 0; blockpos = portalPos) {
-                        portalPos = blockpos.down();
+        var axis = source.getBlockState(pos)
+                .getValue(NetherPortalBlock.AXIS);
+        var across = Direction.get(Direction.AxisDirection.POSITIVE, axis);
+        var anchor = bottomCorner(source, pos, across);
+        if (anchor == null || !target.getWorldBorder().isWithinBounds(anchor)) {
+            return null;
+        }
 
-                        if (this.world.getBlockState(blockpos).getBlock() == GSBlock.CATACOMBS_PORTAL) {
-                            while (this.world.getBlockState(portalPos = blockpos.down()).getBlock() == GSBlock.CATACOMBS_PORTAL) {
-                                blockpos = portalPos;
-                            }
-                            double newDistance = blockpos.distanceSq(entityPos);
-                            if (distance < 0 || newDistance < distance) {
-                                distance = newDistance;
-                                entityPos = blockpos;
-                            }
-                        }
-                    }
+        var exit = entering ?
+                hallExit(target, anchor) :
+                surfaceExit(source, anchor);
+        if (!target.isInsideBuildHeight(exit) || !target.isInsideBuildHeight(exit.above())) {
+            return null;
+        }
+
+        // A standalone creative portal may lead straight into bedrock. Never carve or repair the exit.
+        float yaw = player.getYRot();
+        if (isPortal(target, exit)) {
+            var exitAxis = target.getBlockState(exit)
+                    .getValue(NetherPortalBlock.AXIS);
+            var landing = landing(target, exit, Direction.get(Direction.AxisDirection.POSITIVE, exitAxis));
+            if (landing == null) {
+                return null;
+            }
+            exit = landing.feet();
+            yaw = landing.direction()
+                    .toYRot();
+        }
+        return new TeleportTransition(target, Vec3.atBottomCenterOf(exit), Vec3.ZERO, yaw, player.getXRot(),
+                TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET));
+    }
+
+    private static BlockPos hallExit(ServerLevel caves, BlockPos anchor) {
+        var hall = anchor.atY(GSDimensions.CATACOMBS_EXIT_Y);
+        var legacy = anchor.atY(LEGACY_EXIT_Y);
+        if (!isPortal(caves, hall) && isPortal(caves, legacy)) {
+            return legacy;
+        }
+        return hall;
+    }
+
+    private static BlockPos surfaceExit(ServerLevel caves, BlockPos anchor) {
+        var links = caves.getChunkAt(anchor)
+                .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
+        if (links == null) {
+            return anchor;
+        }
+        return links.stream()
+                .filter(p -> p.getX() == anchor.getX() && p.getZ() == anchor.getZ())
+                .findFirst()
+                .orElse(anchor);
+    }
+
+    private static @Nullable BlockPos bottomCorner(ServerLevel level, BlockPos pos, Direction across) {
+        var corner = pos.immutable();
+        for (int i = 1; i < PORTAL_HEIGHT && isPortal(level, corner.below()); i++) {
+            corner = corner.below();
+        }
+        var previous = across.getOpposite();
+        for (int i = 1; i < HALL_WIDTH && isPortal(level, corner.relative(previous)); i++) {
+            corner = corner.relative(previous);
+        }
+        if (isPortal(level, corner.below()) || isPortal(level, corner.relative(previous))) {
+            return null;
+        }
+        return corner;
+    }
+
+    private static boolean isPortal(ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos)
+                .is(GSEBlocks.PORTAL_CATACOMBS.get());
+    }
+
+    private record Landing(BlockPos feet, Direction direction) {
+    }
+
+    private static @Nullable Landing landing(ServerLevel level, BlockPos corner, Direction across) {
+        for (int lane = 0; lane < HALL_WIDTH; lane++) {
+            var portal = corner.relative(across, lane);
+            if (!isPortal(level, portal)) {
+                break;
+            }
+            for (var direction : List.of(across.getClockWise(), across.getCounterClockWise())) {
+                var feet = portal.relative(direction);
+                var floor = feet.below();
+                if (level.isInsideBuildHeight(feet.above()) && level.getWorldBorder()
+                        .isWithinBounds(feet) && level.getBlockState(floor)
+                        .isFaceSturdy(level, floor, Direction.UP) && clear(level, feet) && clear(level, feet.above())) {
+                    return new Landing(feet, direction);
                 }
             }
-            if (distance >= 0) {
-                this.destinationCache.put(chunkPos, new Teleporter.PortalPosition(entityPos, this.world.getTotalWorldTime()));
-            }
         }
-
-        if (distance >= 0) {
-            entity.motionX = 0;
-            entity.motionZ = 0;
-
-            if (entity instanceof EntityPlayerMP) {
-                ((EntityPlayerMP) entity).connection.setPlayerLocation(entityPos.getX() + 0.5, entityPos.getY() + 0.5, entityPos.getZ() + 0.5, entity.rotationYaw, entity.rotationPitch);
-            } else {
-                entity.setLocationAndAngles(entityPos.getX() + 0.5, entityPos.getY() + 0.5, entityPos.getZ() + 0.5, entity.rotationYaw, entity.rotationPitch);
-            }
-            return true;
-        } else {
-            return false;
-        }
+        return null;
     }
 
-    @Override
-    public boolean makePortal(Entity entity) {
-        return true;
-    }
-
-    @Override
-    public void removeStalePortalLocations(long worldTime) {
+    private static boolean clear(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        return state.isAir() || state.is(Blocks.COBWEB);
     }
 }

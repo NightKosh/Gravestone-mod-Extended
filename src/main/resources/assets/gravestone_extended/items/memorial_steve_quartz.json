@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/pedestal/quartz",
+        "transformation": {
+          "translation": [0.34375, 0.03125, 0.34375],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.3125, 0.3125, 0.3125],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/steve/quartz",
+        "transformation": {
+          "translation": [0.34375, 0.34375, 0.34375],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.3125, 0.3125, 0.3125],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}

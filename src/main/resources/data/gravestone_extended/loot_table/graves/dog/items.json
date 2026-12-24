@@ -1,0 +1,50 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "golden_lead",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "GOLD"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lead",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "diamond_lead",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "DIAMOND"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lead",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "name_tag",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "DIAMOND"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:name_tag",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

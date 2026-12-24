@@ -1,0 +1,21 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "bones",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skeleton_skull",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:zombie_head",
+          "weight": 50
+        }
+      ]
+    }
+  ]
+}

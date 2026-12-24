@@ -1,0 +1,8 @@
+{
+     "variants": {
+         "variant=gallows": { "model": "gravestone_extended:execution" },
+         "variant=gibbet": { "model": "gravestone_extended:execution" },
+         "variant=stocks": { "model": "gravestone_extended:execution" },
+         "variant=burning_stake": { "model": "gravestone_extended:execution" }
+     }
+}

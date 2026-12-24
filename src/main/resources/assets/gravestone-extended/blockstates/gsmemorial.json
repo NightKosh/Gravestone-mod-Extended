@@ -1,8 +1,0 @@
-{
-    "variants": {
-        "facing=east": { "model": "gravestone-extended:memorial" },
-        "facing=west": { "model": "gravestone-extended:memorial" },
-        "facing=south": { "model": "gravestone-extended:memorial" },
-        "facing=north": { "model": "gravestone-extended:memorial" }
-    }
-}

@@ -1,0 +1,15 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "corpse",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "gravestone_extended:corpse_cat"
+        }
+      ]
+    }
+  ]
+}

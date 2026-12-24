@@ -1,0 +1,18 @@
+{
+  "type": "gravestone_extended:catacombs",
+  "generator": {
+    "type": "gravestone_extended:catacombs",
+    "settings": {
+      "biome": "minecraft:the_void",
+      "features": false,
+      "lakes": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 255
+        }
+      ]
+    }
+  }
+}
