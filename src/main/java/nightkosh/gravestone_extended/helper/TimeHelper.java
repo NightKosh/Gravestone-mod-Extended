@@ -50,11 +50,6 @@ public class TimeHelper {
         return level.getOverworldClockTime() % 24000;
     }
 
-//TODO
-//    public static long getDayTime(long time) {
-//        return time % 24000;
-//    }
-
     public static boolean isGraveSpawnTime() {
         return isGraveSpawnTime;
     }
