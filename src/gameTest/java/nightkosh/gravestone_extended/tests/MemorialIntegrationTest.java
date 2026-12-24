@@ -21,7 +21,7 @@ import nightkosh.gravestone.helper.GraveGenerationHelper;
 import nightkosh.gravestone.block.BlockGraveStone;
 import java.util.ArrayList;
 import nightkosh.gravestone.packet.ChiselMessageToServer;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 

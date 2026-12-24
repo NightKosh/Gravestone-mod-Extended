@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEItems;
 import nightkosh.gravestone_extended.item.CemeteryKey;

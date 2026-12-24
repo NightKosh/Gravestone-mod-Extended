@@ -17,7 +17,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.core.GSEItems;
 
 import java.util.ArrayList;

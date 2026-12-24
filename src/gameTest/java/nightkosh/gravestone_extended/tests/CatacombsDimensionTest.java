@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import nightkosh.gravestone_extended.core.GSLootTables;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone.api.grave.EnumGraveType;
