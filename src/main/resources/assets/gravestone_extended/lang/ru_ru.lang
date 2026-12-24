@@ -9,9 +9,6 @@ block.execution.gibbet.name=Виселица
 block.execution.stocks.name=Колодки
 block.execution.burning_stake.name=Костёр инквизиции
 
-## Traps
-block.trap.thunder.name=Грозовой камень
-
 # Items
 ## Shovel
 item.gravestone.bone_shovel.name=Костяная лопата

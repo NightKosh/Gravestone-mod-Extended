@@ -8,9 +8,6 @@ block.execution.gibbet.name=Käfig
 block.execution.stocks.name=Pranger
 block.execution.burning_stake.name=Scheiterhaufen
 
-## Traps
-block.trap.thunder.name=Donnerstein
-
 ## Corpses
 item.corpse.steve=Steveleiche
 item.corpse.player=Spielerleiche

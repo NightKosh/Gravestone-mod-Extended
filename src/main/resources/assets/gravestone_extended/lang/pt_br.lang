@@ -8,9 +8,6 @@ block.execution.gibbet.name=Candafalso
 block.execution.stocks.name=Berlinda
 block.execution.burning_stake.name=Fogueira
 
-## Traps
-block.trap.thunder.name=Pedra do Trovão
-
 # Items
 ## Shovel
 item.gravestone.bone_shovel.name=Pá de Osso

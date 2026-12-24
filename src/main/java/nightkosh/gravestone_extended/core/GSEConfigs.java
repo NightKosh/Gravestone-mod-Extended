@@ -84,6 +84,8 @@ public class GSEConfigs {
     public static ModConfigSpec.BooleanValue ENABLE_NIGHT_STONE;
     public static ModConfigSpec.BooleanValue SHOW_NIGHT_STONE_MESSAGE;
     public static ModConfigSpec.BooleanValue CRAFTABLE_NIGHT_STONE;
+    public static ModConfigSpec.BooleanValue ENABLE_THUNDER_STONE;
+    public static ModConfigSpec.BooleanValue CRAFTABLE_THUNDER_STONE;
 
     static {
         BUILDER.push("Configs for Gravestone mod - Extended");
@@ -94,6 +96,10 @@ public class GSEConfigs {
                 .define("SHOW_NIGHT_STONE_MESSAGE", true);
         CRAFTABLE_NIGHT_STONE = BUILDER.comment("Enable the Night Stone recipe on data reload")
                 .define("CRAFTABLE_NIGHT_STONE", true);
+        ENABLE_THUNDER_STONE = BUILDER.comment("Allow Thunder Stone to start thunderstorms in the Overworld")
+                .define("ENABLE_THUNDER_STONE", true);
+        CRAFTABLE_THUNDER_STONE = BUILDER.comment("Enable the Thunder Stone recipe on data reload")
+                .define("CRAFTABLE_THUNDER_STONE", true);
 
         // corpses
         CREATE_VILLAGERS_CORPSES = BUILDER.comment("Generate villager corpse item at villager death")
@@ -171,15 +177,4 @@ public class GSEConfigs {
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
-
-//TODO
-//    public static boolean enableThunderStone;
-//    public static boolean craftableThunderStone;
-//    private static void otherConfigs() {
-//        // trap blocks
-//        enableThunderStone = config.get(Configuration.CATEGORY_GENERAL, "EnableThunderStone", true).getBoolean();
-//        craftableThunderStone = config.get(CATEGORY_RECIPES, "CraftableThunderStone", true).getBoolean();
-//    }
-//
-
 }

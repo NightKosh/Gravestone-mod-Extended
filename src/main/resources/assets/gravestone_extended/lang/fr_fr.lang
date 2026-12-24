@@ -1,7 +1,3 @@
-# Blocks
-## Traps
-block.trap.thunder.name=Pierre de tonnerre
-
 ## Corpses
 item.corpse.entity_name=Nom
 

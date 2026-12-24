@@ -5,9 +5,6 @@ block.execution.gibbet.name=Шибениця
 block.execution.stocks.name=Колодки
 block.execution.burning_stake.name=Багаття інквізиції
 
-## Traps
-block.trap.thunder.name=Грозовий камінь
-
 # Items
 ## Hoe
 item.gravestone.bone_hoe.name=Кістяна мотика

@@ -19,6 +19,7 @@ public class GSERecipes {
 
     public static void register(IEventBus bus) {
         CONDITIONS.register("craftable_night_stone", () -> NightStoneRecipe.CODEC);
+        CONDITIONS.register("craftable_thunder_stone", () -> ThunderStoneRecipe.CODEC);
         CONDITIONS.register(bus);
     }
 
@@ -36,6 +37,20 @@ public class GSERecipes {
         }
     }
 
+    private record ThunderStoneRecipe() implements ICondition {
+        private static final MapCodec<ThunderStoneRecipe> CODEC = MapCodec.unit(new ThunderStoneRecipe());
+
+        @Override
+        public boolean test(IContext context) {
+            return GSEConfigs.CRAFTABLE_THUNDER_STONE.get();
+        }
+
+        @Override
+        public MapCodec<? extends ICondition> codec() {
+            return CODEC;
+        }
+    }
+    //TODO
 //    public static void registration() {
 //        if (ExtendedConfig.craftableWitherSpawner) {
 //            GameRegistry.addShapedRecipe(new ResourceLocation(ModInfo.ID, "wither_spawner"), GROUP, new ItemStack(GSBlock.SPAWNER, 1, EnumSpawner.WITHER_SPAWNER.ordinal()),
@@ -57,14 +72,6 @@ public class GSERecipes {
 //            GameRegistry.addShapedRecipe(new ResourceLocation(ModInfo.ID, "spider_spawner"), GROUP, new ItemStack(GSBlock.SPAWNER, 1, EnumSpawner.SPIDER_SPAWNER.ordinal()),
 //                    "www", "ses", "www",
 //                    'w', Blocks.WEB, 's', Items.SPIDER_EYE, 'e', Items.ENDER_EYE);
-//        }
-//        if (ExtendedConfig.craftableThunderStone) {
-//            GameRegistry.addShapedRecipe(new ResourceLocation(ModInfo.ID, "thunderstone"), GROUP, new ItemStack(GSBlock.TRAP, 1, 1),
-//                    " p ", "rnr", " s ",
-//                    'n', Blocks.STONEBRICK,
-//                    'p', Blocks.STONE_PRESSURE_PLATE,
-//                    'r', Items.REDSTONE,
-//                    's', Blocks.SOUL_SAND);
 //        }
 //    }
 

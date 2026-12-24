@@ -8,9 +8,6 @@ block.execution.gibbet.name=Gibbet
 block.execution.stocks.name=Stocks
 block.execution.burning_stake.name=Burning Stake
 
-## Traps
-block.trap.thunder.name=Thunder Stone
-
 # Items
 ## Shovel
 item.gravestone.bone_shovel.name=Bone Shovel
