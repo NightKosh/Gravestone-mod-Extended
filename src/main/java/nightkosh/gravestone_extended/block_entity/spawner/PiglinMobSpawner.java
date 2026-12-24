@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.block_entity;
+package nightkosh.gravestone_extended.block_entity.spawner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -7,7 +7,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.player.Player;
-import nightkosh.gravestone_extended.block_entity.spawner.ASpawnerBlockEntity;
 import nightkosh.gravestone_extended.helper.TimeHelper;
 import org.jetbrains.annotations.NotNull;
 
