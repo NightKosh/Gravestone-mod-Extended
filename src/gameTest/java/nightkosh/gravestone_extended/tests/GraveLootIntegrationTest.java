@@ -55,6 +55,7 @@ public class GraveLootIntegrationTest {
         functions.register("catacombs_dimension", () -> CatacombsDimensionTest::check);
         functions.register("catacombs_portal", () -> CatacombsPortalTest::check);
         functions.register("night_stone", () -> NightStoneTest::check);
+        functions.register("execution", () -> ExecutionTest::check);
         functions.register("thunder_stone", () -> ThunderStoneTest::check);
         functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
         functions.register("brewing", () -> BrewingIntegrationTest::check);

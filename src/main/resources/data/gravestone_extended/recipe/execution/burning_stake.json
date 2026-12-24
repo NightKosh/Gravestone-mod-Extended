@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " w ",
+    "www",
+    "hwh"
+  ],
+  "key": {
+    "w": "minecraft:oak_planks",
+    "h": "minecraft:hay_block"
+  },
+  "result": {
+    "id": "gravestone_extended:burning_stake"
+  }
+}

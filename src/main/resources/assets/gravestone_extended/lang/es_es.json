@@ -13,6 +13,10 @@
   "block.gravestone_extended.memorial_cat": "Estatua de gato",
   "block.gravestone_extended.memorial_dog": "Estatua de perro",
 
+  "block.gravestone_extended.gallows": "Horca",
+  "block.gravestone_extended.gibbet": "Jaula colgante",
+  "block.gravestone_extended.stocks": "Cepo",
+  "block.gravestone_extended.burning_stake": "Hoguera",
   "block.gravestone_extended.night_stone": "Piedra nocturna",
   "block.gravestone_extended.thunder_stone": "Piedra del trueno",
 

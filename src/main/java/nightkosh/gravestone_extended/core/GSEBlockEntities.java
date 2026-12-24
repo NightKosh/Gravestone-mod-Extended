@@ -3,6 +3,7 @@ package nightkosh.gravestone_extended.core;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
+import nightkosh.gravestone_extended.block_entity.ExecutionBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -108,6 +109,15 @@ public class GSEBlockEntities {
                             GSEBlocks.CHEST_WITH_BATS.get(),
                             GSEBlocks.CHEST_WITH_SKELETON.get(),
                             GSEBlocks.CHEST_WITH_GHOST.get()));
+
+    // execution
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExecutionBlockEntity>> EXECUTION =
+            BLOCK_ENTITIES_REGISTER.register("execution", () -> new BlockEntityType<>(
+                    ExecutionBlockEntity::new,
+                    GSEBlocks.GALLOWS.get(),
+                    GSEBlocks.GIBBET.get(),
+                    GSEBlocks.STOCKS.get(),
+                    GSEBlocks.BURNING_STAKE.get()));
 
     // altar
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AltarBlockEntity>> ALTAR =

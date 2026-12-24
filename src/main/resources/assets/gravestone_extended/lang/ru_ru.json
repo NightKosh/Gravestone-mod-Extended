@@ -13,6 +13,10 @@
   "block.gravestone_extended.memorial_cat": "Статуя кошки",
   "block.gravestone_extended.memorial_dog": "Статуя собаки",
 
+  "block.gravestone_extended.gallows": "Виселица",
+  "block.gravestone_extended.gibbet": "Подвесная клетка",
+  "block.gravestone_extended.stocks": "Колодки",
+  "block.gravestone_extended.burning_stake": "Костёр инквизиции",
   "block.gravestone_extended.night_stone": "Камень тьмы",
   "block.gravestone_extended.thunder_stone": "Грозовой камень",
 

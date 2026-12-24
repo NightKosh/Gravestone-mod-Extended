@@ -13,6 +13,10 @@
   "block.gravestone_extended.memorial_cat": "Statue de chat",
   "block.gravestone_extended.memorial_dog": "Statue de chien",
 
+  "block.gravestone_extended.gallows": "Potence",
+  "block.gravestone_extended.gibbet": "Cage suspendue",
+  "block.gravestone_extended.stocks": "Carcan",
+  "block.gravestone_extended.burning_stake": "Bûcher",
   "block.gravestone_extended.night_stone": "Pierre nocturne",
   "block.gravestone_extended.thunder_stone": "Pierre de tonnerre",
 
