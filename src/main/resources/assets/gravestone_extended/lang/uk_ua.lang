@@ -6,18 +6,6 @@ block.execution.stocks.name=Колодки
 block.execution.burning_stake.name=Багаття інквізиції
 
 # Items
-## Hoe
-item.gravestone.bone_hoe.name=Кістяна мотика
-item.gravestone.bone_hoe_iron.name=Кістяна залізна мотика
-item.gravestone.bone_hoe_golden.name=Кістяна золота мотика
-item.gravestone.bone_hoe_diamond.name=Кістяна алмазна мотика
-
-## Swords
-item.gravestone.bone_sword.name=Кістяний меч
-item.gravestone.bone_sword_iron.name=Залізний Кістяний меч
-item.gravestone.bone_sword_golden.name=Золотий Кістяний меч
-item.gravestone.bone_sword_diamond.name=Алмазний Кістяний меч
-
 ## Corpses
 item.corpse.steve=Труп Стіва
 item.corpse.player=Труп гравця

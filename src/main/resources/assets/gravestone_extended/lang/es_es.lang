@@ -9,39 +9,6 @@ block.execution.stocks.name=Picota
 block.execution.burning_stake.name=Hoguera
 
 # Items
-item.gravestone.cemetery_key.player=Llave del cementerio
-item.gravestone.cemetery_key.server=Llave del cementerio del servidor
-
-## Shovel
-item.gravestone.bone_shovel.name=Pala de hueso
-item.gravestone.bone_shovel_iron.name=Pala de hueso de hierro
-item.gravestone.bone_shovel_golden.name=Pala de hueso de oro
-item.gravestone.bone_shovel_diamond.name=Pala de hueso de diamante
-
-## Pickaxe
-item.gravestone.bone_pickaxe.name=Pico de hueso
-item.gravestone.bone_pickaxe_iron.name=Pico de hueso de hierro
-item.gravestone.bone_pickaxe_golden.name=Pico de hueso de oro
-item.gravestone.bone_pickaxe_diamond.name=Pico de hueso de diamante
-
-## Axe
-item.gravestone.bone_axe.name=Hacha de hueso
-item.gravestone.bone_axe_iron.name=Hacha de hueso de hierro
-item.gravestone.bone_axe_golden.name=Hacha de hueso de oro
-item.gravestone.bone_axe_diamond.name=Hacha de hueso de diamante
-
-## Hoe
-item.gravestone.bone_hoe.name=Azada de hueso
-item.gravestone.bone_hoe_iron.name=Azada de hueso de hierro
-item.gravestone.bone_hoe_golden.name=Azada de hueso de oro
-item.gravestone.bone_hoe_diamond.name=Azada de hueso de diamante
-
-## Swords
-item.gravestone.bone_sword.name=Espada de hueso
-item.gravestone.bone_sword_iron.name=Espada de hueso de hierro
-item.gravestone.bone_sword_golden.name=Espada de hueso de oro
-item.gravestone.bone_sword_diamond.name=Espada de hueso de diamante
-
 ## Corpses
 item.corpse.steve=Cadáver Steve
 item.corpse.player=Cadáver Jugador

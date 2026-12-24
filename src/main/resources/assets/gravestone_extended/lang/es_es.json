@@ -16,8 +16,8 @@
   "block.gravestone_extended.night_stone": "Piedra nocturna",
   "block.gravestone_extended.thunder_stone": "Piedra del trueno",
 
-  "item.gravestone_extended.cemetery_key": "Cemetery Key",
-  "item.gravestone_extended.cemetery_key_server": "Server Cemetery Key",
+  "item.gravestone_extended.cemetery_key": "Llave del cementerio",
+  "item.gravestone_extended.cemetery_key_server": "Llave del cementerio del servidor",
 
   "item.gravestone_extended.skull_candle_skeleton": "Vela en Cráneo",
   "item.gravestone_extended.skull_candle_zombie": "Vela en Cráneo de Zombi",
