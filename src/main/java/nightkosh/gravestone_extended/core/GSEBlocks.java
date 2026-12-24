@@ -451,6 +451,10 @@ public class GSEBlocks {
             Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "night_stone"));
     public static final DeferredHolder<Block, NightStoneBlock> NIGHT_STONE =
             registerBlock("night_stone", NIGHT_STONE_RK, NightStoneBlock::new);
+    public static final ResourceKey<Block> THUNDER_STONE_RK = ResourceKey.create(
+            Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "thunder_stone"));
+    public static final DeferredHolder<Block, ThunderStoneBlock> THUNDER_STONE =
+            registerBlock("thunder_stone", THUNDER_STONE_RK, ThunderStoneBlock::new);
 
     // portal
     public static final ResourceKey PORTAL_CATACOMBS_RK = ResourceKey.create(

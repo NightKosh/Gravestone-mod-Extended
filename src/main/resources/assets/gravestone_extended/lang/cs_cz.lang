@@ -4,9 +4,6 @@ block.execution.gibbet.name=Šibenice
 block.execution.stocks.name=Pranýř
 block.execution.burning_stake.name=Upalovací hranice
 
-## Traps
-block.trap.thunder.name=Bleskový kámen
-
 ## Corpses
 item.corpse.entity_name=Jméno
 

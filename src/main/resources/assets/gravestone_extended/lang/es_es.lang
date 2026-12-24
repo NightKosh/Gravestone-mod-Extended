@@ -8,9 +8,6 @@ block.execution.gibbet.name=Gibbet
 block.execution.stocks.name=Picota
 block.execution.burning_stake.name=Hoguera
 
-## Traps
-block.trap.thunder.name=Piedra del trueno
-
 # Items
 item.gravestone.cemetery_key.player=Llave del cementerio
 item.gravestone.cemetery_key.server=Llave del cementerio del servidor
