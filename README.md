@@ -22,7 +22,6 @@ For more information visit [official site](http://gravestone.nightkosh.com/) or 
 ## Dependencies - API.
 
 1. [Sophisticated wolves API](https://github.com/NightKosh/Sophisticated-wolves-API) (will be loaded as git submodule)
-2. ~~[Thaumcraft API](https://github.com/Azanor/thaumcraft-api) (will be loaded as git submodule)~~
 
 ## Get started
 
