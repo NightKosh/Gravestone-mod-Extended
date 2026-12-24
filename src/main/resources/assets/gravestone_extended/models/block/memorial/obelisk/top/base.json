@@ -1,0 +1,70 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "name": "pillar2",
+      "from": [2.666667, -16, 2.666667],
+      "to": [13.333333, 10.666667, 13.333333],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 10.666667, 16],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 10.666667, 16],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 10.666667, 16],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 10.666667, 16],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 10.666667, 10.666667],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 10.666667, 10.666667],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar3",
+      "from": [5.333333, 10.666667, 5.333333],
+      "to": [10.666667, 32, 10.666667],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 5.333333, 16],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 5.333333, 16],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 5.333333, 16],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 5.333333, 16],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 5.333333, 5.333333],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 5.333333, 5.333333],
+          "texture": "#texture"
+        }
+      }
+    }
+  ]
+}

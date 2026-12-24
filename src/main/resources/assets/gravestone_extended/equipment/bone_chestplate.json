@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid": [
+      { "texture": "gravestone_extended:bone/chestplate" }
+    ],
+    "humanoid_baby": [
+      { "texture": "gravestone_extended:bone/chestplate" }
+    ]
+  }
+}

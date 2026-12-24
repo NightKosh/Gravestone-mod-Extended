@@ -1,0 +1,295 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "name": "pillar_top",
+      "from": [4.6, 14.92, 4.6],
+      "to": [11.4, 28.52, 11.4],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 6.8, 13.6],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 6.8, 13.6],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 6.8, 13.6],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 6.8, 13.6],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_right",
+      "from": [-15.46, 1.66, 4.6],
+      "to": [-1.86, 8.46, 11.4],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_left",
+      "from": [17.86, 1.66, 4.6],
+      "to": [31.46, 8.46, 11.4],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 13.6, 6.8],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "center",
+      "from": [4.6, 2, 4.6],
+      "to": [11.4, 8.8, 11.4],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [8, 5.4, 4.6]
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 6.8, 6.8],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_small_v",
+      "from": [6.3, -4.8, 6.3],
+      "to": [9.7, 22.4, 9.7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_small_v1",
+      "from": [-5.6, -5.14, 6.3],
+      "to": [-2.2, 15.26, 9.7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3.4, 3.4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_small_v2",
+      "from": [18.2, -5.14, 6.3],
+      "to": [21.6, 15.26, 9.7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3.4, 16],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_small_h",
+      "from": [-2.2, 3.7, 6.3],
+      "to": [18.2, 7.1, 9.7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_small_h1",
+      "from": [-5.6, -8.54, 6.3],
+      "to": [21.6, -5.14, 9.7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 3.4, 3.4],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3.4, 3.4],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "pillar_small_h2",
+      "from": [-5.6, 15.26, 6.3],
+      "to": [21.6, 18.66, 9.7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 3.4, 3.4],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 3.4, 3.4],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 16, 3.4],
+          "texture": "#texture"
+        }
+      }
+    }
+  ]
+}

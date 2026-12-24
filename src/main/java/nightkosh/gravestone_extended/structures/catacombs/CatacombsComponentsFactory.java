@@ -1,174 +1,82 @@
 package nightkosh.gravestone_extended.structures.catacombs;
 
-import net.minecraft.util.EnumFacing;
-import nightkosh.gravestone_extended.structures.catacombs.components.*;
+import net.minecraft.util.RandomSource;
+import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent.ComponentSide;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Random;
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType.*;
 
 /**
- * GraveStone mod
+ * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class CatacombsComponentsFactory {
+public final class CatacombsComponentsFactory {
+    private static final int TREASURY_MIN_COMPONENTS = 30;
 
-    /**
-     * Return component for level
-     */
-    public static Class getNextComponentForLevel(Class componentClass, Random random, int level) {
-        if (componentClass != Corridor.class) {
-            return Corridor.class;
-        } else {
-            int chance = random.nextInt(100);
+    private CatacombsComponentsFactory() {
+    }
 
-            switch (level) {
-                case 1:
-                    if (chance >= 25) {
-                        return getCorridorType(random);
-                    } else if (chance >= 10) {
-                        if (componentClass == Crossing.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return getCrossingType(random);
-                        }
-                    } else if (chance >= 5) {
-                        if (componentClass == SpidersCorridor.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return SpidersCorridor.class;
-                        }
-                    } else {
-                        if (componentClass == EnderHall.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return EnderHall.class;
-                        }
-                    }
-                default:
-                    if (chance >= 55) {
-                        return getCorridorType(random);
-                    } else if (chance >= 40) {
-                        if (componentClass == Crossing.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return getCrossingType(random);
-                        }
-                    } else if (chance >= 30) {
-                        if (componentClass == SpidersCorridor.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return SpidersCorridor.class;
-                        }
-                    } else if (chance >= 20) {
-                        if (componentClass == EnderHall.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return EnderHall.class;
-                        }
-                    } else if (chance >= 10) {
-                        return getHallType(random);
-                    } else if (chance >= 5) {
-                        if (componentClass == Bridge.class) {
-                            return getCorridorType(random);
-                        } else {
-                            return Bridge.class;
-                        }
-                    } else {
-                        return Treasury.class;
-                    }
+    public static RoomType choose(Room.Exit exit, RandomSource random, int level, int placed) {
+        var type = select(exit, random, level);
+        if (type == TREASURY && placed < TREASURY_MIN_COMPONENTS) {
+            return corridor(random);
+        }
+        return type;
+    }
+
+    // Cumulative percentages from the original per-level tables.
+    private static RoomType select(Room.Exit exit, RandomSource random, int level) {
+        if (exit.side() != ComponentSide.FRONT) {
+            return level > 1 && random.nextInt(100) < 5
+                    ? TREASURY
+                    : CORRIDOR;
+        }
+        if (exit.from() != CORRIDOR) {
+            return CORRIDOR;
+        }
+        int roll = random.nextInt(100);
+        if (level == 1) {
+            if (roll < 5) {
+                return ENDER_HALL;
+            } else if (roll < 10) {
+                return SPIDERS_CORRIDOR;
+            } else if (roll < 25) {
+                return crossing(random);
             }
+        } else if (roll < 5) {
+            return TREASURY;
+        } else if (roll < 10) {
+            return BRIDGE;
+        } else if (roll < 20) {
+            return random.nextInt(10) < 2
+                    ? STATUES_HALL
+                    : GRAVE_HALL;
+        } else if (roll < 30) {
+            return ENDER_HALL;
+        } else if (roll < 40) {
+            return SPIDERS_CORRIDOR;
+        } else if (roll < 55) {
+            return crossing(random);
         }
+        return corridor(random);
     }
 
-
-    public static Class getNextComponent(Class componentClass, CatacombsBaseComponent.ComponentSide componentSide, Random random, int level) {
-        if (componentSide == CatacombsBaseComponent.ComponentSide.FRONT) {
-            return CatacombsComponentsFactory.getNextComponentForLevel(componentClass, random, level);
-        } else {
-            if (level == 1 || random.nextInt(100) >= 5) {
-                return Corridor.class;
-            } else {
-                return Treasury.class;
-            }
+    private static RoomType corridor(RandomSource random) {
+        int roll = random.nextInt(100);
+        if (roll < 10) {
+            return TRAP_CORRIDOR;
+        } else if (roll < 65) {
+            return GRAVE_CORRIDOR;
         }
+        return CORRIDOR;
     }
 
-    /**
-     * Return ranfom class of corridor component
-     */
-    public static Class getCorridorType(Random random) {
-        int corridorChance = random.nextInt(100);
-
-        if (corridorChance >= 65) {
-            return Corridor.class;
-        } else if (corridorChance >= 10) {
-            return GraveCorridor.class;
-        } else {
-            return TrapCorridor.class;
-        }
-    }
-
-    /**
-     * Return ranfom class of crossing component
-     */
-    private static Class getCrossingType(Random random) {
-        if (random.nextInt(100) >= 10) {
-            return Crossing.class;
-        } else {
-            return CreeperRoom.class;
-        }
-    }
-
-    private static Class getHallType(Random random) {
-        int hallChance = random.nextInt(10);
-
-        if (hallChance >= 2) {
-            return GraveHall.class;
-        } else {
-            return StatuesHall.class;
-        }
-    }
-
-    public static Class getEndComponent(int level) {
-        if (level == 4) {
-            return WitherHall.class;
-        } else {
-            return Stairs.class;
-        }
-    }
-
-    public static boolean isEnd(int level) {
-        return level == 4;
-    }
-
-    public static Class<CatacombsBaseComponent> getCorridorOrTreasury(Random random, Class componentClass, int componentsCount) {
-        if (componentsCount < 30 && componentClass == Treasury.class) {
-            return getCorridorType(random);
-        }
-        return componentClass;
-    }
-
-    public static CatacombsBaseComponent createComponent(CatacombsBaseComponent.Passage exit, Random random, EnumFacing facing, int level, Class<CatacombsBaseComponent> buildComponent) {
-        CatacombsBaseComponent component = exit.getComponent();
-        if (component != null) {
-            try {
-                Constructor<CatacombsBaseComponent> constructor = buildComponent.getConstructor(EnumFacing.class, int.class, Random.class, int.class, int.class, int.class);
-                component = constructor.newInstance(facing, level, random, component.getXEnd(exit), component.getYEnd(exit), component.getZEnd(exit));
-                return component;
-            } catch (NoSuchMethodException e) {
-                e.printStackTrace();
-            } catch (InstantiationException e) {
-                e.printStackTrace();
-            } catch (IllegalAccessException e) {
-                e.printStackTrace();
-            } catch (InvocationTargetException e) {
-                e.printStackTrace();
-            }
-        }
-
-        return null;
+    private static RoomType crossing(RandomSource random) {
+        return random.nextInt(100) < 10
+                ? CREEPER_ROOM
+                : CROSSING;
     }
 }

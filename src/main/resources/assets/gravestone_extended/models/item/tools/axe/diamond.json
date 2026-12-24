@@ -1,0 +1,7 @@
+{
+    "parent": "gravestone_extended:item/tools/axe/bone",
+	"textures": {
+		"0": "gravestone_extended:items/tools/axe/diamond",
+		"particle": "gravestone_extended:items/tools/axe/diamond"
+	}
+}

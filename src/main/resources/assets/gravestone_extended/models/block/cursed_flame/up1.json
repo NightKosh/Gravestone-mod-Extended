@@ -1,0 +1,7 @@
+{
+    "parent": "gravestone_extended:block/cursed_flame/up",
+    "textures": {
+        "particle": "gravestone_extended:blocks/cursed_flame/layer_1",
+        "fire": "gravestone_extended:blocks/cursed_flame/layer_1"
+    }
+}

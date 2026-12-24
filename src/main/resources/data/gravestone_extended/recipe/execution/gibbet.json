@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ww",
+    "wr",
+    "wi"
+  ],
+  "key": {
+    "w": "minecraft:oak_planks",
+    "r": "minecraft:lead",
+    "i": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "gravestone_extended:gibbet"
+  }
+}

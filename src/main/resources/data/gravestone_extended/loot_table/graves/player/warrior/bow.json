@@ -1,0 +1,43 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "bow",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "arrows",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 16,
+              "max": 32
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

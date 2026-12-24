@@ -1,32 +1,22 @@
 package nightkosh.gravestone_extended.item.tools.pickaxe;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemPickaxe;
-import net.minecraft.item.ItemStack;
-import nightkosh.gravestone_extended.core.GSBlock;
-import nightkosh.gravestone_extended.core.ModInfo;
+import net.minecraft.world.item.Item;
+import nightkosh.gravestone_extended.core.GSMaterials.BoneToolTier;
 
 /**
- * GraveStone mod
+ * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemBonePickaxe extends ItemPickaxe implements IBonePickaxe {
+public class ItemBonePickaxe extends Item implements IBonePickaxe {
 
     public ItemBonePickaxe() {
-        this(Item.ToolMaterial.STONE, "bone_pickaxe");
+        this(BoneToolTier.BASIC);
     }
 
-    public ItemBonePickaxe(Item.ToolMaterial material, String str) {
-        super(material);
-        this.setUnlocalizedName("gravestone." + str);
-        this.setRegistryName(ModInfo.ID, "gs_" + str);
-        this.setCreativeTab(null);
-    }
-
-    @Override
-    public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) {
-        return super.getIsRepairable(toRepair, repair) || repair.getItem() == Item.getItemFromBlock(GSBlock.BONE_BLOCK);
+    public ItemBonePickaxe(BoneToolTier tier) {
+        super(tier.properties("pickaxe")
+                .pickaxe(tier.material(), 1.0F, -2.8F));
     }
 }

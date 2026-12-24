@@ -1,0 +1,140 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "corpse",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:corpse_content_type",
+        "value": "CORPSE"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/corpse/corpse",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "bones_and_flesh",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:corpse_content_type",
+        "value": "BONES_AND_FLESH"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/corpse/bones_and_flesh",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "skull_and_bones_and_flesh",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:corpse_content_type",
+        "value": "SKULL_BONES_AND_FLESH"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/corpse/skull_and_bones_and_flesh",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "adventurer",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:content_type",
+        "value": "ADVENTURER"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/adventurer",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "miner",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:content_type",
+        "value": "MINER"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/miner",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "treasury",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:content_type",
+        "value": "TREASURY"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/treasury",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "warrior",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:content_type",
+        "value": "WARRIOR"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/warrior",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "wizard",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:content_type",
+        "value": "WIZARD"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/wizard",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:content_type",
+        "value": "WORKER"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/worker",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

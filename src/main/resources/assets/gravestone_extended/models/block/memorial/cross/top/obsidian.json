@@ -1,0 +1,6 @@
+{
+  "parent": "gravestone_extended:block/memorial/cross/top/base",
+  "textures": {
+    "texture": "minecraft:block/obsidian"
+  }
+}

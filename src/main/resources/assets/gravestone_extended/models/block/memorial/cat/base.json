@@ -1,0 +1,395 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [6, 0.2, 6],
+      "to": [10, 12.2, 11],
+      "rotation": {
+        "axis": "x",
+        "angle": -45,
+        "origin": [8, 6.2, 8.5]
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 4, 12],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 5, 12],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 4, 12],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 5, 12],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 4, 5],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 4, 5],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "hind_leg_left",
+      "from": [5.9, 0, 7],
+      "to": [7.9, 2, 13],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 6, 2],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 6, 2],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 2, 6],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 2, 6],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "hind_leg_right",
+      "from": [8.1, 0, 7],
+      "to": [10.1, 2, 13],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 6, 2],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 6, 2],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 2, 6],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 2, 6],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "front_leg_left",
+      "from": [5.8, 0.1564, 3.8],
+      "to": [7.8, 10.1564, 5.8],
+      "rotation": {
+        "axis": "x",
+        "angle": 9,
+        "origin": [6.8, 0.1564, 4.8]
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "front_leg_right",
+      "from": [8.2, 0.1564, 3.8],
+      "to": [10.2, 10.1564, 5.8],
+      "rotation": {
+        "axis": "x",
+        "angle": 9,
+        "origin": [9.2, 0.1564, 4.8]
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 2, 10],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 2, 2],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "from": [5.5, 10.3, 2],
+      "to": [10.5, 14.3, 7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 5, 4],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 5, 4],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 5, 4],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 5, 4],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 5, 5],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 5, 5],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "muzzle",
+      "from": [6.5, 10.3, 1],
+      "to": [9.5, 12.3, 2],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 3, 2],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 1, 2],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3, 2],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 1, 2],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3, 1],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 3, 1],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "ear_left",
+      "from": [6, 14.3, 5],
+      "to": [7, 15.3, 7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 2, 1],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 2, 1],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 1, 2],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 1, 2],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "ear_right",
+      "from": [9, 14.3, 5],
+      "to": [10, 15.3, 7],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 2, 1],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 2, 1],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 1, 2],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 1, 2],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "tail_base",
+      "from": [7.5, 0, 12],
+      "to": [8.5, 1, 14.5],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 2.5, 1],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 2.5, 1],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 1, 2.5],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 1, 2.5],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "tail_bend",
+      "from": [8.5, 0, 13.5],
+      "to": [12, 1, 14.5],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 3.5, 1],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 3.5, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 3.5, 1],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 3.5, 1],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "name": "tail_tip",
+      "from": [11, 0, 5],
+      "to": [12, 1, 13.5],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 8.5, 1],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 1, 1],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 8.5, 1],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 1, 8.5],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 1, 8.5],
+          "texture": "#texture"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "gravestone_extended:gallows",
+    "gravestone_extended:gibbet",
+    "gravestone_extended:stocks",
+    "gravestone_extended:burning_stake",
+    "gravestone_extended:execution_part",
+    "gravestone_extended:chest_with_bats",
+    "gravestone_extended:chest_with_skeleton",
+    "gravestone_extended:chest_with_ghost"
+  ]
+}

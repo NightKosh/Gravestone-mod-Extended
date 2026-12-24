@@ -1,0 +1,113 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "iron_axe_or_shovel",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "IRON"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_axe",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.5
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_shovel",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "golden_axe_or_shovel",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "GOLD"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_axe",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.7
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_shovel",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "diamond_axe_or_shovel",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "DIAMOND"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_axe",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_shovel",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

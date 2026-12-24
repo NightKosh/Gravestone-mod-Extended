@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "from": [-16, 0, -16],
+      "to": [32, 6, 32],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "from": [-8, 6, -8],
+      "to": [24, 12, 24],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 16, 6],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#texture"
+        }
+      }
+    },
+    {
+      "from": [3, 12, 3],
+      "to": [13, 32, 13],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 10, 16],
+          "texture": "#texture"
+        },
+        "east": {
+          "uv": [0, 0, 10, 16],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [0, 0, 10, 16],
+          "texture": "#texture"
+        },
+        "west": {
+          "uv": [0, 0, 10, 16],
+          "texture": "#texture"
+        },
+        "up": {
+          "uv": [0, 0, 10, 10],
+          "texture": "#texture"
+        },
+        "down": {
+          "uv": [0, 0, 10, 10],
+          "texture": "#texture"
+        }
+      }
+    }
+  ]
+}

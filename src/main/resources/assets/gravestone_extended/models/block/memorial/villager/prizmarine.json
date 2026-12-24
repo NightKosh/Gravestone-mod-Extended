@@ -1,0 +1,6 @@
+{
+  "parent": "gravestone_extended:block/memorial/villager/base",
+  "textures": {
+    "texture": "minecraft:block/prismarine_bricks"
+  }
+}

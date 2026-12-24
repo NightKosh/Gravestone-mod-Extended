@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/celtic_cross/bottom/quartz",
+        "transformation": {
+          "translation": [0.376074025, 0.03125, 0.376074025],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.24785195, 0.24785195, 0.24785195],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "gravestone_extended:block/memorial/celtic_cross/top/quartz",
+        "transformation": {
+          "translation": [0.376074025, 0.5269539, 0.376074025],
+          "left_rotation": [0, 0, 0, 1],
+          "scale": [0.24785195, 0.24785195, 0.24785195],
+          "right_rotation": [0, 0, 0, 1]
+        }
+      }
+    ]
+  }
+}

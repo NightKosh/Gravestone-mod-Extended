@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "wsw",
+    "w w"
+  ],
+  "key": {
+    "w": "minecraft:oak_planks",
+    "s": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "gravestone_extended:stocks"
+  }
+}

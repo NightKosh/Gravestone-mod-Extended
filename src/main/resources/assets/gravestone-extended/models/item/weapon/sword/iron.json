@@ -1,7 +1,0 @@
-{
-    "parent": "gravestone-extended:item/weapon/sword/bone",
-	"textures": {
-		"0": "gravestone-extended:items/weapon/sword/iron",
-		"particle": "gravestone-extended:items/weapon/sword/iron"
-	}
-}

@@ -1,80 +1,40 @@
 package nightkosh.gravestone_extended.dimension.catacombs;
 
-import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.init.Blocks;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
-import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.chunk.ChunkPrimer;
-import net.minecraft.world.gen.IChunkGenerator;
-
-import javax.annotation.Nullable;
-import java.util.Collections;
-import java.util.List;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 
 /**
- * GraveStone mod
+ * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ChunkGeneratorCatacombs implements IChunkGenerator {
+public final class ChunkGeneratorCatacombs extends FlatLevelSource {
+    public static final MapCodec<ChunkGeneratorCatacombs> CODEC = FlatLevelGeneratorSettings.CODEC
+            .fieldOf("settings")
+            .xmap(ChunkGeneratorCatacombs::new, ChunkGeneratorCatacombs::settings);
 
-    private final World world;
+    // FlatLevelSource otherwise reports the Overworld's generation depth and a sea level of -63.
+    private static final int HEIGHT = 256;
+    private static final int SEA_LEVEL = 150;
 
-    public ChunkGeneratorCatacombs(World world) {
-        super();
-        this.world = world;
-        this.world.setSeaLevel(150);
+    private ChunkGeneratorCatacombs(FlatLevelGeneratorSettings settings) {
+        super(settings);
     }
 
     @Override
-    public Chunk generateChunk(int x, int z) {
-        ChunkPrimer chunkprimer = new ChunkPrimer();
-        this.setBlocksInChunk(x, z, chunkprimer);
-
-        return new Chunk(this.world, chunkprimer, x, z);
-    }
-
-    public void setBlocksInChunk(int x, int z, ChunkPrimer primer) {
-        for (int xPos = 0; xPos < 16; xPos++) {
-            for (int zPos = 0; zPos < 16; zPos++) {
-                for (int y = 0; y < 255; y++) {
-                    primer.setBlockState(xPos, y, zPos, Blocks.BEDROCK.getDefaultState());
-                }
-            }
-        }
+    protected MapCodec<ChunkGeneratorCatacombs> codec() {
+        return CODEC;
     }
 
     @Override
-    public void populate(int x, int z) {
-
+    public int getGenDepth() {
+        return HEIGHT;
     }
 
     @Override
-    public boolean generateStructures(Chunk chunk, int x, int z) {
-        return false;
-    }
-
-    @Override
-    public List<Biome.SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, BlockPos pos) {
-        return Collections.emptyList();
-    }
-
-    @Nullable
-    @Override
-    public BlockPos getNearestStructurePos(World world, String structureName, BlockPos position, boolean findUnexplored) {
-        return null;
-    }
-
-    @Override
-    public void recreateStructures(Chunk chunk, int x, int z) {
-
-    }
-
-    @Override
-    public boolean isInsideStructure(World world, String structureName, BlockPos pos) {
-        return false;
+    public int getSeaLevel() {
+        return SEA_LEVEL;
     }
 }

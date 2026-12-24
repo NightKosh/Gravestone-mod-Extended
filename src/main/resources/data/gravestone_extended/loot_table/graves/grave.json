@@ -1,0 +1,80 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "dog",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_type",
+        "value": "DOGS_GRAVES"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/dog",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "cat",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_type",
+        "value": "CATS_GRAVES"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/cat",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "horse",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_type",
+        "value": "HORSE_GRAVES"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/horse",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "player",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_type",
+        "value": "PLAYER_GRAVES"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "villager",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_type",
+        "value": "VILLAGERS_GRAVES"
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/villager",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

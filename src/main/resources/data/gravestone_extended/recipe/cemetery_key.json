@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbs",
+    "ppn"
+  ],
+  "key": {
+    "b": "gravestone_extended:bone_block",
+    "p": "gravestone_extended:pile_of_bones",
+    "s": "minecraft:skeleton_skull",
+    "n": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "gravestone_extended:cemetery_key"
+  }
+}

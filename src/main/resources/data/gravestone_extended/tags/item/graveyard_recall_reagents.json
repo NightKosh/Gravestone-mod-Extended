@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "gravestone:grave_stone_gold",
+    "gravestone:grave_plate_gold",
+    "gravestone:cross_gold",
+    "gravestone:obelisk_gold",
+    "gravestone:celtic_cross_gold",
+    "gravestone:dog_grave_stone_gold",
+    "gravestone:cat_grave_stone_gold",
+    "gravestone:horse_grave_stone_gold",
+    "gravestone:villager_grave_stone_gold"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid": [
+      { "texture": "gravestone_extended:swamp_thing_costume/helmet" }
+    ],
+    "humanoid_baby": [
+      { "texture": "gravestone_extended:swamp_thing_costume/helmet" }
+    ]
+  }
+}

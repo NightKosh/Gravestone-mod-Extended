@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "gravestone_extended:craftable_thunder_stone"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " p ",
+    "rnr",
+    " s "
+  ],
+  "key": {
+    "p": "minecraft:stone_pressure_plate",
+    "r": "minecraft:redstone",
+    "n": "minecraft:stone_bricks",
+    "s": "minecraft:soul_sand"
+  },
+  "result": {
+    "id": "gravestone_extended:thunder_stone"
+  }
+}

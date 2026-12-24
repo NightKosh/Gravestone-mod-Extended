@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "minecraft:netherite_chestplate",
+  "addition": "gravestone_extended:bone_chestplate",
+  "result": {
+    "id": "gravestone_extended:netherite_bone_chestplate"
+  }
+}
