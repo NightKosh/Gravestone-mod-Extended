@@ -1,11 +1,17 @@
 package nightkosh.gravestone_extended.core.event;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import nightkosh.gravestone.helper.AdvancementsHelper;
+import nightkosh.gravestone_extended.core.GSEAdvancements;
 import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.core.GSEItems;
 import nightkosh.gravestone_extended.core.ModInfo;
 import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
 
@@ -29,6 +35,16 @@ public class GSEEventsHandler {
 ////            }
 ////        }
 //    }
+
+    @SubscribeEvent
+    public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
+        if (event.getSlot() == EquipmentSlot.HEAD && event.getEntity() instanceof ServerPlayer player) {
+            var helmet = GSEItems.DIVING_HELMET.get();
+            if (event.getTo().is(helmet) && !event.getFrom().is(helmet)) {
+                AdvancementsHelper.giveAdvancement(player, player.level(), GSEAdvancements.IRON_LUNG);
+            }
+        }
+    }
 
     @SubscribeEvent
     public static void onLivingShieldBlockEvent(LivingShieldBlockEvent event) {

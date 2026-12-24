@@ -22,7 +22,8 @@ public class GSMaterials {
 
     public enum Costume {
         MUMMY("mummy_"),
-        SWAMP_THING("swamp_thing_");
+        SWAMP_THING("swamp_thing_"),
+        DIVING("diving_");
 
         private final String prefix;
 
@@ -31,11 +32,14 @@ public class GSMaterials {
         }
 
         public Item.Properties properties(ArmorType type) {
+            return properties(type, ArmorMaterials.LEATHER);
+        }
+
+        public Item.Properties properties(ArmorType type, ArmorMaterial reference) {
             var id = Identifier.fromNamespaceAndPath(ModInfo.ID, prefix + type.getName());
-            var leather = ArmorMaterials.LEATHER;
-            var material = new ArmorMaterial(leather.durability(), leather.defense(), leather.enchantmentValue(),
-                    leather.equipSound(), leather.toughness(), leather.knockbackResistance(),
-                    leather.repairIngredient(), ResourceKey.create(EquipmentAssets.ROOT_ID, id));
+            var material = new ArmorMaterial(reference.durability(), reference.defense(), reference.enchantmentValue(),
+                    reference.equipSound(), reference.toughness(), reference.knockbackResistance(),
+                    reference.repairIngredient(), ResourceKey.create(EquipmentAssets.ROOT_ID, id));
             return new Item.Properties()
                     .setId(ResourceKey.create(Registries.ITEM, id))
                     .humanoidArmor(material, type);
