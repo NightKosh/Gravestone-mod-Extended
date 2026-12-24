@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.block_entity;
+package nightkosh.gravestone_extended.block_entity.spawner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -8,7 +8,6 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.lighting.LightEngine;
-import nightkosh.gravestone_extended.block_entity.spawner.ASpawnerBlockEntity;
 
 import javax.annotation.Nonnull;
 import java.util.Optional;

@@ -7,7 +7,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.block.state.BlockState;
-import nightkosh.gravestone_extended.block_entity.PiglinMobSpawner;
 import nightkosh.gravestone_extended.core.GSEBlockEntities;
 
 import static nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility.*;

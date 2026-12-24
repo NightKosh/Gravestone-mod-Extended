@@ -1,7 +1,5 @@
 package nightkosh.gravestone_extended.gui.container;
 
-import nightkosh.gravestone_extended.block_entity.TileEntityExecution;
-
 /**
  * Gravestone mod - Extended
  *
@@ -10,7 +8,7 @@ import nightkosh.gravestone_extended.block_entity.TileEntityExecution;
  */
 public class ExecutionContainer {//TODO extends Container {
 
-    protected TileEntityExecution tileEntity;
+//    protected TileEntityExecution tileEntity;
     public static final int PLAYER_INVENTORY_ROWS_COUNT = 3;
     public static final int COLUMNS_COUNT = 9;
     public static final int SLOT_WIDTH = 18;

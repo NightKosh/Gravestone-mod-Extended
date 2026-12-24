@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
+import nightkosh.gravestone_extended.block_entity.spawner.MobSpawner;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.helper.TimeHelper;
@@ -25,7 +26,6 @@ import static nightkosh.gravestone_extended.core.compatibility.WitheredLandsComp
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class GraveStoneSpawn extends MobSpawner {
-
 
     private static final WeightedList<EntityType<?>> HUMAN_GRAVE_MOBS = WeightedList.<EntityType<?>>builder()
             .add(EntityTypes.ZOMBIE, 10)

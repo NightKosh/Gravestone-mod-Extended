@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.block_entity;
+package nightkosh.gravestone_extended.block_entity.spawner;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.BlockPos;
