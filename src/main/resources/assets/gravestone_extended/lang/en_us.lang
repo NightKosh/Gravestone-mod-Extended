@@ -9,36 +9,6 @@ block.execution.stocks.name=Stocks
 block.execution.burning_stake.name=Burning Stake
 
 # Items
-## Shovel
-item.gravestone.bone_shovel.name=Bone Shovel
-item.gravestone.bone_shovel_iron.name=Iron Bone Shovel
-item.gravestone.bone_shovel_golden.name=Golden Bone Shovel
-item.gravestone.bone_shovel_diamond.name=Diamond Bone Shovel
-
-## Pickaxe
-item.gravestone.bone_pickaxe.name=Bone Pickaxe
-item.gravestone.bone_pickaxe_iron.name=Iron Bone Pickaxe
-item.gravestone.bone_pickaxe_golden.name=Golden Bone Pickaxe
-item.gravestone.bone_pickaxe_diamond.name=Diamond Bone Pickaxe
-
-## Axe
-item.gravestone.bone_axe.name=Bone Axe
-item.gravestone.bone_axe_iron.name=Iron Bone Axe
-item.gravestone.bone_axe_golden.name=Golden Bone Axe
-item.gravestone.bone_axe_diamond.name=Diamond Bone Axe
-
-## Hoe
-item.gravestone.bone_hoe.name=Bone Hoe
-item.gravestone.bone_hoe_iron.name=Iron Bone Hoe
-item.gravestone.bone_hoe_golden.name=Golden Bone Hoe
-item.gravestone.bone_hoe_diamond.name=Diamond Bone Hoe
-
-## Swords
-item.gravestone.bone_sword.name=Bone Sword
-item.gravestone.bone_sword_iron.name=Iron Bone Sword
-item.gravestone.bone_sword_golden.name=Golden Bone Sword
-item.gravestone.bone_sword_diamond.name=Diamond Bone Sword
-
 ## Corpses
 item.corpse.steve=Steve Corpse
 item.corpse.player=Player Corpse

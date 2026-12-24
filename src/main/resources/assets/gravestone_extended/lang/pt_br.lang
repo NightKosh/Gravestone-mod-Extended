@@ -9,37 +9,6 @@ block.execution.stocks.name=Berlinda
 block.execution.burning_stake.name=Fogueira
 
 # Items
-## Shovel
-item.gravestone.bone_shovel.name=Pá de Osso
-item.gravestone.bone_shovel_iron.name=Pá de Osso de Ferro
-item.gravestone.bone_shovel_golden.name=Pá de Osso de Ouro
-item.gravestone.bone_shovel_diamond.name=Pá de Osso de Diamante
-
-## Pickaxe
-item.gravestone.bone_pickaxe.name=Picareta de Osso
-item.gravestone.bone_pickaxe_iron.name=Picareta de Osso de Ferro
-item.gravestone.bone_pickaxe_golden.name=Picareta de Osso de Ouro
-item.gravestone.bone_pickaxe_diamond.name=Picareta de Osso de Diamante
-
-## Axe
-item.gravestone.bone_axe.name=Machado de Osso
-item.gravestone.bone_axe_iron.name=Machado de Osso de Ferro
-item.gravestone.bone_axe_golden.name=Machado de Osso de Ouro
-item.gravestone.bone_axe_diamond.name=Machado de Osso de Diamante
-
-## Hoe
-item.gravestone.bone_hoe.name=Enxada de Osso
-item.gravestone.bone_hoe_iron.name=Enxada de Osso de Ferro
-item.gravestone.bone_hoe_golden.name=Enxada de Osso de Ouro
-item.gravestone.bone_hoe_diamond.name=Enxada de Osso de Diamante
-
-## Swords
-item.gravestone.bone_sword.name=Espada de Osso
-item.gravestone.bone_sword_iron.name=Espada de Osso de Ferro
-item.gravestone.bone_sword_golden.name=Espada de Osso de Ouro
-item.gravestone.bone_sword_diamond.name=Espada de Osso de Diamante
-
-
 ## Corpses
 item.corpse.steve=Cadáver de Steve
 item.corpse.player=Cadáver de Jogador

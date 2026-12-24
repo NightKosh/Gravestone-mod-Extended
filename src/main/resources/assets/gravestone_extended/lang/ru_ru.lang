@@ -10,36 +10,6 @@ block.execution.stocks.name=Колодки
 block.execution.burning_stake.name=Костёр инквизиции
 
 # Items
-## Shovel
-item.gravestone.bone_shovel.name=Костяная лопата
-item.gravestone.bone_shovel_iron.name=Железная костяная лопата
-item.gravestone.bone_shovel_golden.name=Золотая костяная лопата
-item.gravestone.bone_shovel_diamond.name=Алмазная костяная лопата
-
-## Pickaxe
-item.gravestone.bone_pickaxe.name=Костяная кирка
-item.gravestone.bone_pickaxe_iron.name=Железная костяная кирка
-item.gravestone.bone_pickaxe_golden.name=Золотая костяная кирка
-item.gravestone.bone_pickaxe_diamond.name=Алмазная костяная кирка
-
-## Axe
-item.gravestone.bone_axe.name=Костяной топор
-item.gravestone.bone_axe_iron.name=Железный костяной топор
-item.gravestone.bone_axe_golden.name=Золотой костяной топор
-item.gravestone.bone_axe_diamond.name=Алмазный костяной топор
-
-## Hoe
-item.gravestone.bone_hoe.name=Костяная мотыга
-item.gravestone.bone_hoe_iron.name=Железная костяная мотыга
-item.gravestone.bone_hoe_golden.name=Золотая костяная мотыга
-item.gravestone.bone_hoe_diamond.name=Алмазная костяная мотыга
-
-## Swords
-item.gravestone.bone_sword.name=Костяной мечь
-item.gravestone.bone_sword_iron.name=Железный Костяной мечь
-item.gravestone.bone_sword_golden.name=Золотой Костяной мечь
-item.gravestone.bone_sword_diamond.name=Алмазный Костяной мечь
-
 ## Corpses
 item.corpse.steve=Труп Стива
 item.corpse.player=Труп игрока
