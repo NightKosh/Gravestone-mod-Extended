@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench, a free, modern block model editor by JannisX11",
 	"textures": {
-		"0": "gravestone_extended:items/tools/axe/bone",
-		"particle": "gravestone_extended:items/tools/axe/bone"
+		"0": "gravestone_extended:item/tools/axe/bone",
+		"particle": "gravestone_extended:item/tools/axe/bone"
 	},
 	"elements": [
 		{
@@ -31,7 +31,7 @@
 			"faces": {
 				"north": {
 					"uv": [0, 0, 3, 2.5],
-					"texture": "#missing"
+					"texture": "#0"
 				},
 				"east": {
 					"uv": [11, 12, 11.5, 14.5],
@@ -1039,7 +1039,7 @@
 					"uv": [4, 3.75, 5.25, 6.75],
 					"texture": "#0"
 				},
-				"up": {"uv": [0, 0, 0.5, 2], "texture": "#missing"},
+				"up": {"uv": [0, 0, 0.5, 2], "texture": "#0"},
 				"down": {
 					"uv": [3.75, 3.75, 4, 5.75],
 					"texture": "#0"
@@ -1079,7 +1079,7 @@
 				},
 				"down": {
 					"uv": [0, 0, 0.5, 1.5],
-					"texture": "#missing"
+					"texture": "#0"
 				}
 			},
 			"rotation": {
@@ -1116,7 +1116,7 @@
 				},
 				"down": {
 					"uv": [0, 0, 0.5, 1.5],
-					"texture": "#missing"
+					"texture": "#0"
 				}
 			},
 			"rotation": {
@@ -1170,7 +1170,7 @@
 			"faces": {
 				"north": {
 					"uv": [0, 0, 0.5, 7],
-					"texture": "#missing"
+					"texture": "#0"
 				},
 				"east": {"uv": [8, 4, 9, 11], "texture": "#0"},
 				"south": {"uv": [8, 4, 8.25, 11], "texture": "#0"},
@@ -1192,7 +1192,7 @@
 			"faces": {
 				"north": {
 					"uv": [0, 0, 0.5, 6],
-					"texture": "#missing"
+					"texture": "#0"
 				},
 				"east": {"uv": [8, 4, 9, 11], "texture": "#0"},
 				"south": {"uv": [8, 4, 8.25, 10], "texture": "#0"},
@@ -1214,7 +1214,7 @@
 			"faces": {
 				"north": {
 					"uv": [0, 0, 0.5, 4.100000000000001],
-					"texture": "#missing"
+					"texture": "#0"
 				},
 				"east": {"uv": [8, 4, 9, 11], "texture": "#0"},
 				"south": {

@@ -16,6 +16,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import java.util.Map;
 import nightkosh.gravestone_extended.core.GSMaterials.BoneArmorTier;
+import nightkosh.gravestone_extended.core.GSMaterials.BoneToolTier;
 import nightkosh.gravestone_extended.item.CemeteryKey;
 import nightkosh.gravestone_extended.item.Corpse;
 import nightkosh.gravestone_extended.item.EnchantedSkeletonSkull;
@@ -42,6 +43,11 @@ import nightkosh.gravestone_extended.item.compass.ImpSkull;
 import nightkosh.gravestone_extended.item.compass.SlimeChunk;
 import nightkosh.gravestone_extended.item.tools.ItemBoneFishingPole;
 import nightkosh.gravestone_extended.item.tools.ItemWitheredFishingPole;
+import nightkosh.gravestone_extended.item.weapon.ItemBoneSword;
+import nightkosh.gravestone_extended.item.tools.pickaxe.ItemBonePickaxe;
+import nightkosh.gravestone_extended.item.tools.axe.ItemBoneAxe;
+import nightkosh.gravestone_extended.item.tools.shovel.ItemBoneShovel;
+import nightkosh.gravestone_extended.item.tools.hoe.ItemBoneHoe;
 import nightkosh.gravestone_extended.item.weapon.BoneShield;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
@@ -63,6 +69,27 @@ public class GSEItems {
 
     public static final DeferredRegister<Item> ITEMS_REGISTER =
             DeferredRegister.create(Registries.ITEM, ModInfo.ID);
+
+    public static final DeferredHolder<Item, Item> BONE_SWORD =
+            ITEMS_REGISTER.register("bone_sword", () -> new ItemBoneSword());
+    public static final DeferredHolder<Item, Item> BONE_PICKAXE =
+            ITEMS_REGISTER.register("bone_pickaxe", () -> new ItemBonePickaxe());
+    public static final DeferredHolder<Item, Item> BONE_AXE =
+            ITEMS_REGISTER.register("bone_axe", () -> new ItemBoneAxe());
+    public static final DeferredHolder<Item, Item> BONE_SHOVEL =
+            ITEMS_REGISTER.register("bone_shovel", () -> new ItemBoneShovel());
+    public static final DeferredHolder<Item, Item> BONE_HOE =
+            ITEMS_REGISTER.register("bone_hoe", () -> new ItemBoneHoe());
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_SWORD =
+            ITEMS_REGISTER.register("netherite_bone_sword", () -> new ItemBoneSword(BoneToolTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_PICKAXE =
+            ITEMS_REGISTER.register("netherite_bone_pickaxe", () -> new ItemBonePickaxe(BoneToolTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_AXE =
+            ITEMS_REGISTER.register("netherite_bone_axe", () -> new ItemBoneAxe(BoneToolTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_SHOVEL =
+            ITEMS_REGISTER.register("netherite_bone_shovel", () -> new ItemBoneShovel(BoneToolTier.NETHERITE));
+    public static final DeferredHolder<Item, Item> NETHERITE_BONE_HOE =
+            ITEMS_REGISTER.register("netherite_bone_hoe", () -> new ItemBoneHoe(BoneToolTier.NETHERITE));
 
     public static final DeferredHolder<Item, Item> BONE_SHIELD = ITEMS_REGISTER.register("bone_shield", BoneShield::new);
 
@@ -168,32 +195,6 @@ public class GSEItems {
             () -> new Item(new Item.Properties()
                     .setId(ResourceKey.create(Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "blizzard")))));
 
-//    public static final Item BONE_SWORD = new ItemBoneSword();
-//    public static final Item BONE_SWORD_IRON = new ItemIronBoneSword();
-//    public static final Item BONE_SWORD_GOLDEN = new ItemGoldenBoneSword();
-//    public static final Item BONE_SWORD_DIAMOND = new ItemDiamondBoneSword();
-//
-//    public static Item BONE_FISHING_POLE;
-//    public static final Item BONE_HOE = new ItemBoneHoe();
-//    public static final Item BONE_HOE_IRON = new ItemIronBoneHoe();
-//    public static final Item BONE_HOE_GOLDEN = new ItemGoldenBoneHoe();
-//    public static final Item BONE_HOE_DIAMOND = new ItemDiamondBoneHoe();
-//
-//    public static final Item BONE_SHOVEL = new ItemBoneShovel();
-//    public static final Item BONE_SHOVEL_IRON = new ItemIronBoneShovel();
-//    public static final Item BONE_SHOVEL_GOLDEN = new ItemGoldenBoneShovel();
-//    public static final Item BONE_SHOVEL_DIAMOND = new ItemDiamondBoneShovel();
-//
-//    public static final Item BONE_AXE = new ItemBoneAxe();
-//    public static final Item BONE_AXE_IRON = new ItemIronBoneAxe();
-//    public static final Item BONE_AXE_GOLDEN = new ItemGoldenBoneAxe();
-//    public static final Item BONE_AXE_DIAMOND = new ItemDiamondBoneAxe();
-//
-//    public static final Item BONE_PICKAXE = new ItemBonePickaxe();
-//    public static final Item BONE_PICKAXE_IRON = new ItemIronBonePickaxe();
-//    public static final Item BONE_PICKAXE_GOLDEN = new ItemGoldenBonePickaxe();
-//    public static final Item BONE_PICKAXE_DIAMOND = new ItemDiamondBonePickaxe();
-//
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PLAYER_CEMETERIES =
             ATTACHMENTS.register("player_cemeteries", GSEItems::cemeteries);
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PET_CEMETERIES =

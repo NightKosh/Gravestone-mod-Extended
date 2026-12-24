@@ -1,27 +1,30 @@
 package nightkosh.gravestone_extended.item.tools.axe;
 
+import net.minecraft.world.item.Item;
+import nightkosh.gravestone_extended.core.GSMaterials.BoneToolTier;
+
 /**
  * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemBoneAxe {//TODO extends ItemAxe implements IBoneAxe {
-//
-//    public ItemBoneAxe() {
-//        this(Item.ToolMaterial.STONE);
-//        this.setUnlocalizedName("gravestone.bone_axe");
-//        this.setRegistryName(ModInfo.ID, "gs_bone_axe");
-//        this.setCreativeTab(null);
-//    }
-//
-//    public ItemBoneAxe(Item.ToolMaterial material) {
-//        super(material);
-////        this.setCreativeTab(GSTabs.otherItemsTab);
-//    }
-//
-//    @Override
-//    public boolean getIsRepairable(ItemStack toRepair, ItemStack repair) {
-//        return super.getIsRepairable(toRepair, repair) || repair.getItem() == Item.getItemFromBlock(GSBlock.BONE_BLOCK);
-//    }
+public class ItemBoneAxe extends Item implements IBoneAxe {
+
+    public ItemBoneAxe() {
+        this(BoneToolTier.BASIC);
+    }
+
+    public ItemBoneAxe(BoneToolTier tier) {
+        super(properties(tier));
+    }
+
+    // Vanilla axe attack damage and speed depend on the material.
+    private static Properties properties(BoneToolTier tier) {
+        var properties = tier.properties("axe");
+        if (tier == BoneToolTier.NETHERITE) {
+            return properties.axe(tier.material(), 5.0F, -3.0F);
+        }
+        return properties.axe(tier.material(), 7.0F, -3.2F);
+    }
 }

@@ -33,6 +33,16 @@
       "gravestone_extended:armor/bone/netherite_chestplate",
       "gravestone_extended:armor/bone/netherite_leggings",
       "gravestone_extended:armor/bone/netherite_boots",
+      "gravestone_extended:tools/bone_sword",
+      "gravestone_extended:tools/netherite_bone_sword",
+      "gravestone_extended:tools/bone_pickaxe",
+      "gravestone_extended:tools/netherite_bone_pickaxe",
+      "gravestone_extended:tools/bone_axe",
+      "gravestone_extended:tools/netherite_bone_axe",
+      "gravestone_extended:tools/bone_shovel",
+      "gravestone_extended:tools/netherite_bone_shovel",
+      "gravestone_extended:tools/bone_hoe",
+      "gravestone_extended:tools/netherite_bone_hoe",
       "gravestone_extended:weapon/bone_shield"
     ]
   }

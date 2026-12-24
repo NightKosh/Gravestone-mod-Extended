@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "pbp",
+    "sbs",
+    " w "
+  ],
+  "key": {
+    "b": "gravestone_extended:bone_block",
+    "s": "minecraft:skeleton_skull",
+    "p": "gravestone_extended:pile_of_bones",
+    "w": "minecraft:stick"
+  },
+  "result": {
+    "id": "gravestone_extended:bone_sword"
+  }
+}
