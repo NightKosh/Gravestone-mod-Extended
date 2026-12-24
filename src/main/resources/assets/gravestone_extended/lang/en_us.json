@@ -13,6 +13,10 @@
   "block.gravestone_extended.memorial_cat": "Cat Statue",
   "block.gravestone_extended.memorial_dog": "Dog Statue",
 
+  "block.gravestone_extended.gallows": "Gallows",
+  "block.gravestone_extended.gibbet": "Gibbet",
+  "block.gravestone_extended.stocks": "Stocks",
+  "block.gravestone_extended.burning_stake": "Burning Stake",
   "block.gravestone_extended.night_stone": "Night Stone",
   "block.gravestone_extended.thunder_stone": "Thunder Stone",
 

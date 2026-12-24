@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "gravestone_extended:block/execution/gibbet",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "gravestone_extended:block/execution/gibbet",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "gravestone_extended:block/execution/gibbet",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "gravestone_extended:block/execution/gibbet",
+      "y": 270
+    }
+  }
+}

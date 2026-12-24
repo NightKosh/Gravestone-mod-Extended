@@ -1,8 +1,5 @@
 package nightkosh.gravestone_extended.renderer.item;
 
-import nightkosh.gravestone_extended.block.enums.EnumExecution;
-import nightkosh.gravestone_extended.renderer.tileentity.TileEntityExecutionRenderer;
-
 /**
  * Gravestone mod - Extended
  *

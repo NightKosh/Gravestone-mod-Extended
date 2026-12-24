@@ -14,6 +14,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.block.*;
+import nightkosh.gravestone_extended.block.execution.BlockExecution;
+import nightkosh.gravestone_extended.block.execution.EnumExecution;
+import nightkosh.gravestone_extended.block.execution.ExecutionPartBlock;
 import nightkosh.gravestone_extended.block.haunted_chest.*;
 import nightkosh.gravestone_extended.block.bone_block.*;
 import nightkosh.gravestone_extended.block.fluid.BlightwaterBlock;
@@ -446,6 +449,20 @@ public class GSEBlocks {
                             .mapColor(MapColor.STONE)
                             .setId(BLIGHTWATER_CAULDRON_RK)));
 
+    public static final DeferredHolder<Block, ExecutionPartBlock> EXECUTION_PART =
+            registerBlock("execution_part", () -> new ExecutionPartBlock(ResourceKey.create(
+                    Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "execution_part"))));
+    public static final DeferredHolder<Block, BlockExecution> GALLOWS = registerExecution(EnumExecution.GALLOWS);
+    public static final DeferredHolder<Block, BlockExecution> GIBBET = registerExecution(EnumExecution.GIBBET);
+    public static final DeferredHolder<Block, BlockExecution> STOCKS = registerExecution(EnumExecution.STOCKS);
+    public static final DeferredHolder<Block, BlockExecution> BURNING_STAKE = registerExecution(EnumExecution.BURNING_STAKE);
+
+    private static DeferredHolder<Block, BlockExecution> registerExecution(EnumExecution type) {
+        var path = type.getSerializedName();
+        var id = ResourceKey.create(Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, path));
+        return registerBlock(path, id, () -> new BlockExecution(id, type));
+    }
+
     // traps
     public static final ResourceKey<Block> NIGHT_STONE_RK = ResourceKey.create(
             Registries.BLOCK, fromNamespaceAndPath(ModInfo.ID, "night_stone"));
@@ -510,16 +527,6 @@ public class GSEBlocks {
         }
         return List.copyOf(memorials);
     }
-
-//
-//    public static final BlockExecution EXECUTION = new BlockExecution();
-//    public static final ItemBlock EXECUTION_IB = new IBExecution(EXECUTION);
-//
-//    public static final BlockTrap TRAP = new BlockTrap();
-//    public static final ItemBlock TRAP_IB = new IBTrap(TRAP);
-//
-//    public static final Block CURSED_FLAME = new BlockCursedFlame();
-//    public static final ItemBlock CURSED_FLAME_IB = new IBCursedFlame(CURSED_FLAME);
 
     public static void register(IEventBus eventBus) {
         BLOCKS_REGISTER.register(eventBus);

@@ -160,6 +160,10 @@ public class GSETabs {
                         output.accept(GSEBlocks.PORTAL_CATACOMBS.get());
                         output.accept(GSEBlocks.NIGHT_STONE.get());
                         output.accept(GSEBlocks.THUNDER_STONE.get());
+                        output.accept(GSEBlocks.GALLOWS.get());
+                        output.accept(GSEBlocks.GIBBET.get());
+                        output.accept(GSEBlocks.STOCKS.get());
+                        output.accept(GSEBlocks.BURNING_STAKE.get());
 
                         // pile of bones
                         output.accept(GSEBlocks.PILE_OF_BONES.get());
