@@ -5,6 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -77,10 +78,37 @@ public class GSMaterials {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, BONE_PREFIX + type.getName());
     }
 
-//    public static Item.ToolMaterial BONE_TOOL;
-//
-//
-//    public static void registration() {
-//        BONE_TOOL = EnumHelper.addToolMaterial("gs_bone", 3, 1800, 12, 4, 25);
-//    }
+    private static ToolMaterial basicToolMaterial() {
+        var stone = ToolMaterial.STONE;
+        return new ToolMaterial(stone.incorrectBlocksForDrops(), stone.durability(), stone.speed(),
+                stone.attackDamageBonus(), stone.enchantmentValue(),
+                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, "repairs_bone_tools")));
+    }
+
+    public enum BoneToolTier {
+        BASIC(BONE_PREFIX, basicToolMaterial()),
+        NETHERITE("netherite_bone_", ToolMaterial.NETHERITE);
+
+        private final String prefix;
+        private final ToolMaterial material;
+
+        BoneToolTier(String prefix, ToolMaterial material) {
+            this.prefix = prefix;
+            this.material = material;
+        }
+
+        public Item.Properties properties(String tool) {
+            var id = Identifier.fromNamespaceAndPath(ModInfo.ID, prefix + tool);
+            var properties = new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, id));
+            if (this == NETHERITE) {
+                properties.fireResistant();
+            }
+            return properties;
+        }
+
+        public ToolMaterial material() {
+            return material;
+        }
+    }
 }

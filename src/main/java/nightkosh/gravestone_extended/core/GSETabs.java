@@ -58,7 +58,18 @@ public class GSETabs {
                     .displayItems((parameters, output) -> {
 
                         // tools and armor
+                        output.accept(GSEItems.BONE_SWORD.get());
+                        output.accept(GSEItems.NETHERITE_BONE_SWORD.get());
                         output.accept(GSEItems.BONE_SHIELD.get());
+
+                        output.accept(GSEItems.BONE_PICKAXE.get());
+                        output.accept(GSEItems.NETHERITE_BONE_PICKAXE.get());
+                        output.accept(GSEItems.BONE_AXE.get());
+                        output.accept(GSEItems.NETHERITE_BONE_AXE.get());
+                        output.accept(GSEItems.BONE_SHOVEL.get());
+                        output.accept(GSEItems.NETHERITE_BONE_SHOVEL.get());
+                        output.accept(GSEItems.BONE_HOE.get());
+                        output.accept(GSEItems.NETHERITE_BONE_HOE.get());
                         output.accept(GSEItems.BONE_FISHING_POLE.get());
                         output.accept(GSEItems.WITHERED_FISHING_POLE.get());
 
