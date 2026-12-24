@@ -9,6 +9,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.core.GSEItems;
+import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingHelmet;
 import nightkosh.gravestone_extended.core.GSDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
 import nightkosh.gravestone_extended.core.GSEEnchantments;
@@ -71,6 +73,10 @@ public class GSETickEventHandler {
                 }
             } else {
                 FogHandler.update(player);
+                if (player.isUnderWater() && player.getItemBySlot(EquipmentSlot.HEAD)
+                        .is(GSEItems.DIVING_HELMET.get())) {
+                    DivingHelmet.spawnBubbles(player);
+                }
             }
         }
     }

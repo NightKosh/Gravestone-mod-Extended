@@ -16,7 +16,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -43,7 +42,6 @@ import nightkosh.gravestone_extended.renderer.item.SlimeChunkPulse;
 import nightkosh.gravestone_extended.renderer.block.MemorialPartModel;
 import nightkosh.gravestone_extended.renderer.entity.projectile.BoneFishHookRenderer;
 import nightkosh.gravestone_extended.renderer.entity.projectile.WitheredFishHookRenderer;
-import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
@@ -154,13 +152,6 @@ public class GSEEventsClient {
 
             private DivingHelmetModel<?> cached;
 
-            @Override
-            public Identifier getArmorTexture(
-                    @Nonnull ItemStack stack, @Nonnull EquipmentClientInfo.LayerType type,
-                    @Nonnull EquipmentClientInfo.Layer layer, @Nonnull Identifier identifier) {
-                return GSETextures.DIVING_HELMET;
-            }
-
             @Nonnull
             @Override
             public Model getHumanoidArmorModel(
@@ -180,39 +171,6 @@ public class GSEEventsClient {
                 }
             }
         }, GSEItems.DIVING_HELMET.get());
-
-        event.registerItem(new IClientItemExtensions() {
-
-            @Override
-            public @Nullable Identifier getArmorTexture(
-                    @Nonnull ItemStack stack, @Nonnull EquipmentClientInfo.LayerType type,
-                    @Nonnull EquipmentClientInfo.Layer layer, @Nonnull Identifier identifier) {
-                return GSETextures.DIVING_CHESTPLATE;
-            }
-
-        }, GSEItems.DIVING_CHESTPLATE.get());
-
-        event.registerItem(new IClientItemExtensions() {
-
-            @Override
-            public @Nullable Identifier getArmorTexture(
-                    @Nonnull ItemStack stack, @Nonnull EquipmentClientInfo.LayerType type,
-                    @Nonnull EquipmentClientInfo.Layer layer, @Nonnull Identifier identifier) {
-                return GSETextures.DIVING_LEGGINGS;
-            }
-
-        }, GSEItems.DIVING_LEGGINGS.get());
-
-        event.registerItem(new IClientItemExtensions() {
-
-            @Override
-            public @Nullable Identifier getArmorTexture(
-                    @Nonnull ItemStack stack, @Nonnull EquipmentClientInfo.LayerType type,
-                    @Nonnull EquipmentClientInfo.Layer layer, @Nonnull Identifier identifier) {
-                return GSETextures.DIVING_BOOTS;
-            }
-
-        }, GSEItems.DIVING_BOOTS.get());
     }
 
 }

@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "humanoid": [
+      { "texture": "gravestone_extended:phantom_diver/helmet" }
+    ],
+    "humanoid_baby": [
+      { "texture": "gravestone_extended:phantom_diver/helmet" }
+    ]
+  }
+}
