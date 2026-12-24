@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.helper.GraveGenerationHelper;

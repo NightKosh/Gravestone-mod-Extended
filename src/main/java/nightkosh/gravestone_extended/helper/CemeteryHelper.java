@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import nightkosh.gravestone.api.GraveStoneAPI;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.api.grave_position.IGravePositionHandler;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.core.GSEItems;
 

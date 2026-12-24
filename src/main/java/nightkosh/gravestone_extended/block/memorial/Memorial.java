@@ -18,7 +18,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 
