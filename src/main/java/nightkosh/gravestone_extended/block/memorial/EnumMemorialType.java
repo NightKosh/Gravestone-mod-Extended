@@ -1,6 +1,4 @@
-package nightkosh.gravestone_extended.block.enums;
-
-import nightkosh.gravestone_extended.block.memorial.MemorialPart;
+package nightkosh.gravestone_extended.block.memorial;
 
 import java.util.List;
 import java.util.Locale;

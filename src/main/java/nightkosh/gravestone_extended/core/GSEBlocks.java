@@ -23,7 +23,7 @@ import nightkosh.gravestone_extended.block.pile_of_bones.*;
 import nightkosh.gravestone_extended.block.spawner.*;
 
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
-import nightkosh.gravestone_extended.block.enums.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
 import nightkosh.gravestone_extended.block_item.MemorialBlockItem;
 
 import java.util.ArrayList;
