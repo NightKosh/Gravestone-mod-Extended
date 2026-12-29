@@ -20,9 +20,9 @@ import nightkosh.gravestone_extended.loot.condition.*;
  */
 public final class GSEGraveLoot {
     private static final DeferredRegister<MapCodec<? extends LootItemCondition>> CONDITIONS =
-            DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, GSEModInfo.ID);
     private static final DeferredRegister<ContextKeySet> CONTEXTS =
-            DeferredRegister.create(Registries.CONTEXT_KEY_SET, ModInfo.ID);
+            DeferredRegister.create(Registries.CONTEXT_KEY_SET, GSEModInfo.ID);
 
     public static final DeferredHolder<ContextKeySet, ContextKeySet> GRAVE = CONTEXTS.register("grave",
             () -> new ContextKeySet.Builder()

@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.structure.Structure.GenerationContext;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 
 /**
  * Gravestone mod - Extended
@@ -23,7 +23,7 @@ import nightkosh.gravestone_extended.core.ModInfo;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public record CatacombsSites(GenerationContext context, ChunkGeneratorStructureState state, BlockPos spawn) {
-    private static final Identifier ID = Identifier.fromNamespaceAndPath(ModInfo.ID, "catacombs");
+    private static final Identifier ID = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "catacombs");
 
     public static final int CATACOMBS_DISTANCE = 1500;
     public static final int DISTANCE_FROM_SPAWN = 1000;

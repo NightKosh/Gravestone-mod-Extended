@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nightkosh.gravestone_extended.block_entity.AltarBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.item.Corpse;
 import nightkosh.gravestone_extended.helper.CorpseHelper;
 
@@ -28,7 +28,7 @@ public record ResurrectionMessageToServer(String playerId, int xPos, int yPos,
                                           int zPos) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<ResurrectionMessageToServer> TYPE =
-            new CustomPacketPayload.Type<>(fromNamespaceAndPath(ModInfo.ID, "altar_resurrection"));
+            new CustomPacketPayload.Type<>(fromNamespaceAndPath(GSEModInfo.ID, "altar_resurrection"));
 
     public static final StreamCodec<ByteBuf, ResurrectionMessageToServer> STREAM_CODEC =
             StreamCodec.composite(

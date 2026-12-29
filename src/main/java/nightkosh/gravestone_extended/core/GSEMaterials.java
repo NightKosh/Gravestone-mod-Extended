@@ -17,7 +17,7 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GSMaterials {
+public class GSEMaterials {
 
     private static final String BONE_PREFIX = "bone_";
 
@@ -37,7 +37,7 @@ public class GSMaterials {
         }
 
         public Item.Properties properties(ArmorType type, ArmorMaterial reference) {
-            var id = Identifier.fromNamespaceAndPath(ModInfo.ID, prefix + type.getName());
+            var id = Identifier.fromNamespaceAndPath(GSEModInfo.ID, prefix + type.getName());
             var material = new ArmorMaterial(reference.durability(), reference.defense(), reference.enchantmentValue(),
                     reference.equipSound(), reference.toughness(), reference.knockbackResistance(),
                     reference.repairIngredient(), ResourceKey.create(EquipmentAssets.ROOT_ID, id));
@@ -49,7 +49,7 @@ public class GSMaterials {
 
     public enum BoneArmorTier {
         BASIC(BONE_PREFIX, ArmorMaterials.LEATHER,
-                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, "repairs_bone_armor"))),
+                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(GSEModInfo.ID, "repairs_bone_armor"))),
         NETHERITE("netherite_bone_", ArmorMaterials.NETHERITE, ArmorMaterials.NETHERITE.repairIngredient());
 
         private final String prefix;
@@ -63,7 +63,7 @@ public class GSMaterials {
         }
 
         public Identifier itemId(ArmorType type) {
-            return Identifier.fromNamespaceAndPath(ModInfo.ID, prefix + type.getName());
+            return Identifier.fromNamespaceAndPath(GSEModInfo.ID, prefix + type.getName());
         }
 
         public ArmorMaterial material(ArmorType type) {
@@ -75,14 +75,14 @@ public class GSMaterials {
 
     // Both tiers share one equipment asset per slot.
     public static Identifier boneArmorId(ArmorType type) {
-        return Identifier.fromNamespaceAndPath(ModInfo.ID, BONE_PREFIX + type.getName());
+        return Identifier.fromNamespaceAndPath(GSEModInfo.ID, BONE_PREFIX + type.getName());
     }
 
     private static ToolMaterial basicToolMaterial() {
         var stone = ToolMaterial.STONE;
         return new ToolMaterial(stone.incorrectBlocksForDrops(), stone.durability(), stone.speed(),
                 stone.attackDamageBonus(), stone.enchantmentValue(),
-                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModInfo.ID, "repairs_bone_tools")));
+                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(GSEModInfo.ID, "repairs_bone_tools")));
     }
 
     public enum BoneToolTier {
@@ -98,7 +98,7 @@ public class GSMaterials {
         }
 
         public Item.Properties properties(String tool) {
-            var id = Identifier.fromNamespaceAndPath(ModInfo.ID, prefix + tool);
+            var id = Identifier.fromNamespaceAndPath(GSEModInfo.ID, prefix + tool);
             var properties = new Item.Properties()
                     .setId(ResourceKey.create(Registries.ITEM, id));
             if (this == NETHERITE) {

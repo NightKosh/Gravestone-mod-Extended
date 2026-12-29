@@ -11,7 +11,7 @@ import nightkosh.advanced_fishing.core.AFEnchantments;
 import nightkosh.advanced_fishing.entity.projectile.AFishHook;
 import nightkosh.advanced_fishing.item.AbstractFishingRod;
 import nightkosh.gravestone_extended.core.GSETags;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.entity.projectile.BoneFishHook;
 import nightkosh.gravestone_extended.entity.projectile.WitheredFishHook;
 import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
@@ -30,7 +30,7 @@ public class ItemBoneFishingPole extends AbstractFishingRod implements IBoneFish
 
     private static final ResourceKey RK = ResourceKey.create(
             Registries.ITEM,
-            fromNamespaceAndPath(ModInfo.ID, "fishing_pole_bone"));
+            fromNamespaceAndPath(GSEModInfo.ID, "fishing_pole_bone"));
 
     public ItemBoneFishingPole() {
         super(new Item.Properties()

@@ -9,7 +9,7 @@ import net.minecraft.world.item.Rarity;
 import nightkosh.advanced_fishing.entity.projectile.AFishHook;
 import nightkosh.advanced_fishing.item.AbstractFishingRod;
 import nightkosh.gravestone_extended.core.GSETags;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.entity.projectile.WitheredFishHook;
 
 import javax.annotation.Nonnull;
@@ -26,7 +26,7 @@ public class ItemWitheredFishingPole extends AbstractFishingRod implements IBone
 
     private static final ResourceKey RK = ResourceKey.create(
             Registries.ITEM,
-            fromNamespaceAndPath(ModInfo.ID, "fishing_pole_withered"));
+            fromNamespaceAndPath(GSEModInfo.ID, "fishing_pole_withered"));
 
     public ItemWitheredFishingPole() {
         super(new Properties()

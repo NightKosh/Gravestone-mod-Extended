@@ -4,7 +4,7 @@ import net.minecraft.data.worldgen.ProcessorLists;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 
 /**
  * Gravestone mod - Extended
@@ -32,9 +32,9 @@ public enum VillageType {
         var root = "village/" + name;
         houses = Identifier.withDefaultNamespace(root + "/houses");
         zombieHouses = Identifier.withDefaultNamespace(root + "/zombie/houses");
-        cemetery = Identifier.fromNamespaceAndPath(ModInfo.ID, root + "/houses/cemetery");
-        memorialPool = Identifier.fromNamespaceAndPath(ModInfo.ID, "memorial/" + name);
-        undertaker = Identifier.fromNamespaceAndPath(ModInfo.ID, root + "/houses/undertaker");
+        cemetery = Identifier.fromNamespaceAndPath(GSEModInfo.ID, root + "/houses/cemetery");
+        memorialPool = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "memorial/" + name);
+        undertaker = Identifier.fromNamespaceAndPath(GSEModInfo.ID, root + "/houses/undertaker");
     }
 
     public Identifier houses() {

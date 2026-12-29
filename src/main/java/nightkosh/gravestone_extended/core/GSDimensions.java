@@ -28,7 +28,7 @@ public final class GSDimensions {
     public static final int CATACOMBS_EXIT_Y = 220;
     private static final String CATACOMBS_PATH = "catacombs";
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModInfo.ID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, GSEModInfo.ID);
     public static final Supplier<AttachmentType<BlockPos>> GRAVE_GROUP_CENTER =
             ATTACHMENTS.register("grave_group_center", () -> AttachmentType.builder(() -> BlockPos.ZERO)
                     .serialize(BlockPos.CODEC.fieldOf("center"))
@@ -47,10 +47,10 @@ public final class GSDimensions {
                             .fieldOf("portals"))
                     .build());
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> GENERATORS =
-            DeferredRegister.create(Registries.CHUNK_GENERATOR, ModInfo.ID);
+            DeferredRegister.create(Registries.CHUNK_GENERATOR, GSEModInfo.ID);
 
     public static final ResourceKey<Level> CATACOMBS = ResourceKey.create(
-            Registries.DIMENSION, Identifier.fromNamespaceAndPath(ModInfo.ID, CATACOMBS_PATH));
+            Registries.DIMENSION, Identifier.fromNamespaceAndPath(GSEModInfo.ID, CATACOMBS_PATH));
 
     private GSDimensions() {
     }

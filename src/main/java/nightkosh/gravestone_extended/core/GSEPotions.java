@@ -21,7 +21,7 @@ import static nightkosh.gravestone_extended.core.compatibility.WitheredLandsComp
 public class GSEPotions {
 
     public static final DeferredRegister<Potion> POTIONS =
-            DeferredRegister.create(Registries.POTION, ModInfo.ID);
+            DeferredRegister.create(Registries.POTION, GSEModInfo.ID);
 
     public static final DeferredHolder<Potion, Potion> HUNGER_POTION =
             POTIONS.register("hunger", () ->

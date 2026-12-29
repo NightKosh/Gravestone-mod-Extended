@@ -15,8 +15,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import java.util.Map;
-import nightkosh.gravestone_extended.core.GSMaterials.BoneArmorTier;
-import nightkosh.gravestone_extended.core.GSMaterials.BoneToolTier;
+import nightkosh.gravestone_extended.core.GSEMaterials.BoneArmorTier;
+import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
 import nightkosh.gravestone_extended.item.CemeteryKey;
 import nightkosh.gravestone_extended.item.Corpse;
 import nightkosh.gravestone_extended.item.EnchantedSkeletonSkull;
@@ -61,14 +61,14 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 public class GSEItems {
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ModInfo.ID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, GSEModInfo.ID);
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> IN_SLIME_CHUNK =
             ATTACHMENTS.register("in_slime_chunk", () -> AttachmentType.builder(() -> false)
                     .sync(ByteBufCodecs.BOOL)
                     .build());
 
     public static final DeferredRegister<Item> ITEMS_REGISTER =
-            DeferredRegister.create(Registries.ITEM, ModInfo.ID);
+            DeferredRegister.create(Registries.ITEM, GSEModInfo.ID);
 
     public static final DeferredHolder<Item, Item> BONE_SWORD =
             ITEMS_REGISTER.register("bone_sword", () -> new ItemBoneSword());
@@ -147,22 +147,22 @@ public class GSEItems {
 
     // corpse
     private static final ResourceKey<Item> CORPSE_VILLAGER_RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "corpse_villager"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "corpse_villager"));
     public static final DeferredHolder<Item, Item> CORPSE_VILLAGER = ITEMS_REGISTER.register(
             "corpse_villager", () -> new Corpse(CORPSE_VILLAGER_RK));
 
     private static final ResourceKey<Item> CORPSE_DOG_RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "corpse_dog"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "corpse_dog"));
     public static final DeferredHolder<Item, Item> CORPSE_DOG = ITEMS_REGISTER.register(
             "corpse_dog", () -> new Corpse(CORPSE_DOG_RK));
 
     private static final ResourceKey<Item> CORPSE_CAT_RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "corpse_cat"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "corpse_cat"));
     public static final DeferredHolder<Item, Item> CORPSE_CAT = ITEMS_REGISTER.register(
             "corpse_cat", () -> new Corpse(CORPSE_CAT_RK));
 
     private static final ResourceKey<Item> CORPSE_HORSE_RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "corpse_horse"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "corpse_horse"));
     public static final DeferredHolder<Item, Item> CORPSE_HORSE = ITEMS_REGISTER.register(
             "corpse_horse", () -> new Corpse(CORPSE_HORSE_RK));
 
@@ -174,7 +174,7 @@ public class GSEItems {
 
     // fluids
     private static final ResourceKey<Item> BLIGHTWATER_BUCKET_RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "blightwater_bucket"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "blightwater_bucket"));
     public static final DeferredHolder<Item, Item> BLIGHTWATER_BUCKET = ITEMS_REGISTER.register(
             "blightwater_bucket",
             () -> new BucketItem(
@@ -188,12 +188,12 @@ public class GSEItems {
     public static final DeferredHolder<Item, Item> INFERNO = ITEMS_REGISTER.register(
             "inferno",
             () -> new Item(new Item.Properties()
-                    .setId(ResourceKey.create(Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "inferno")))));
+                    .setId(ResourceKey.create(Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "inferno")))));
 
     public static final DeferredHolder<Item, Item> BLIZZARD = ITEMS_REGISTER.register(
             "blizzard",
             () -> new Item(new Item.Properties()
-                    .setId(ResourceKey.create(Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "blizzard")))));
+                    .setId(ResourceKey.create(Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "blizzard")))));
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PLAYER_CEMETERIES =
             ATTACHMENTS.register("player_cemeteries", GSEItems::cemeteries);

@@ -6,7 +6,7 @@ package nightkosh.gravestone_extended.core;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ModInfo {
+public class GSEModInfo {
 
     public static final String ID = "gravestone_extended";
 

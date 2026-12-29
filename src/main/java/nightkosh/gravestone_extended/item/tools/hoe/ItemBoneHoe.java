@@ -1,7 +1,7 @@
 package nightkosh.gravestone_extended.item.tools.hoe;
 
 import net.minecraft.world.item.Item;
-import nightkosh.gravestone_extended.core.GSMaterials.BoneToolTier;
+import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
 
 /**
  * Gravestone mod - Extended

@@ -22,13 +22,13 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 public class GSEEntities {
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES_REGISTER =
-            DeferredRegister.create(Registries.ENTITY_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.ENTITY_TYPE, GSEModInfo.ID);
 
     public static final String BONE_FISH_HOOK_ID = "bone_fish_hook";
-    public static final Identifier BONE_FISH_HOOK_NAME = fromNamespaceAndPath(ModInfo.ID, BONE_FISH_HOOK_ID);
+    public static final Identifier BONE_FISH_HOOK_NAME = fromNamespaceAndPath(GSEModInfo.ID, BONE_FISH_HOOK_ID);
 
     public static final String WITHERED_FISH_HOOK_ID = "withered_fish_hook";
-    public static final Identifier WITHERED_FISH_HOOK_NAME = fromNamespaceAndPath(ModInfo.ID, WITHERED_FISH_HOOK_ID);
+    public static final Identifier WITHERED_FISH_HOOK_NAME = fromNamespaceAndPath(GSEModInfo.ID, WITHERED_FISH_HOOK_ID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<BoneFishHook>> BONE_FISH_HOOK =
             ENTITY_TYPES_REGISTER.register(BONE_FISH_HOOK_ID,

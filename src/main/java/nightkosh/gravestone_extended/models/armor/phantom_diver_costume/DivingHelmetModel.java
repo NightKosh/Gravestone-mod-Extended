@@ -8,7 +8,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 
 /**
  * Gravestone mod - Extended
@@ -19,7 +19,7 @@ import nightkosh.gravestone_extended.core.ModInfo;
 public class DivingHelmetModel<T extends LivingEntity> extends HumanoidModel<HumanoidRenderState> {
 
     public static final ModelLayerLocation LAYER =
-            new ModelLayerLocation(Identifier.fromNamespaceAndPath(ModInfo.ID, "diving_helmet"), "main");
+            new ModelLayerLocation(Identifier.fromNamespaceAndPath(GSEModInfo.ID, "diving_helmet"), "main");
 
     public DivingHelmetModel(ModelPart root) {
         super(root);

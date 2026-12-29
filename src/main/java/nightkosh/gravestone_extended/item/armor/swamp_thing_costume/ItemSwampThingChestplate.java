@@ -2,7 +2,7 @@ package nightkosh.gravestone_extended.item.armor.swamp_thing_costume;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorType;
-import nightkosh.gravestone_extended.core.GSMaterials.Costume;
+import nightkosh.gravestone_extended.core.GSEMaterials.Costume;
 
 /**
  * Gravestone mod - Extended
