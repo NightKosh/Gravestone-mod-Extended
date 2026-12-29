@@ -31,7 +31,7 @@ import static nightkosh.gravestone_extended.block.execution.Execution.FACING;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class ExecutionPartBlock extends Block {
+public final class ExecutionPart extends Block {
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     public static final EnumProperty<EnumExecution> TYPE = EnumProperty.create("type", EnumExecution.class);
 
@@ -72,7 +72,7 @@ public final class ExecutionPartBlock extends Block {
         }
     }
 
-    public ExecutionPartBlock(ResourceKey<Block> id) {
+    public ExecutionPart(ResourceKey<Block> id) {
         super(Execution.properties(id).noLootTable());
     }
 

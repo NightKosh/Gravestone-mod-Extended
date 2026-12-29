@@ -1,7 +1,7 @@
 package nightkosh.gravestone_extended.block.execution;
 
 import net.minecraft.util.StringRepresentable;
-import nightkosh.gravestone_extended.block.execution.ExecutionPartBlock.Part;
+import nightkosh.gravestone_extended.block.execution.ExecutionPart.Part;
 
 import java.util.List;
 

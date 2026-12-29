@@ -67,12 +67,12 @@ public final class Execution extends Block implements EntityBlock {
         return new ExecutionBlockEntity(pos, state);
     }
 
-    private BlockState partState(ExecutionPartBlock.Part part, Direction facing) {
+    private BlockState partState(ExecutionPart.Part part, Direction facing) {
         return GSEBlocks.EXECUTION_PART.get()
                 .defaultBlockState()
                 .setValue(FACING, facing)
-                .setValue(ExecutionPartBlock.TYPE, type)
-                .setValue(ExecutionPartBlock.PART, part);
+                .setValue(ExecutionPart.TYPE, type)
+                .setValue(ExecutionPart.PART, part);
     }
 
     @Override

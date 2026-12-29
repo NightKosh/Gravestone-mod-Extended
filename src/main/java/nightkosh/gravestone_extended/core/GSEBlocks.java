@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.block.*;
 import nightkosh.gravestone_extended.block.execution.Execution;
 import nightkosh.gravestone_extended.block.execution.EnumExecution;
-import nightkosh.gravestone_extended.block.execution.ExecutionPartBlock;
+import nightkosh.gravestone_extended.block.execution.ExecutionPart;
 import nightkosh.gravestone_extended.block.haunted_chest.*;
 import nightkosh.gravestone_extended.block.bone_block.*;
 import nightkosh.gravestone_extended.block.fluid.BlightwaterBlock;
@@ -449,8 +449,8 @@ public class GSEBlocks {
                             .mapColor(MapColor.STONE)
                             .setId(BLIGHTWATER_CAULDRON_RK)));
 
-    public static final DeferredHolder<Block, ExecutionPartBlock> EXECUTION_PART =
-            registerBlock("execution_part", () -> new ExecutionPartBlock(ResourceKey.create(
+    public static final DeferredHolder<Block, ExecutionPart> EXECUTION_PART =
+            registerBlock("execution_part", () -> new ExecutionPart(ResourceKey.create(
                     Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "execution_part"))));
     public static final DeferredHolder<Block, Execution> GALLOWS = registerExecution(EnumExecution.GALLOWS);
     public static final DeferredHolder<Block, Execution> GIBBET = registerExecution(EnumExecution.GIBBET);
