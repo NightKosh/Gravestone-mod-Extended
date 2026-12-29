@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DelegateBlockStateModel;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
-import nightkosh.gravestone_extended.block.memorial.MemorialPartBlock;
+import nightkosh.gravestone_extended.block.memorial.MemorialPart;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 
 import java.util.EnumMap;
@@ -38,7 +38,7 @@ public final class MemorialPartModel extends DelegateBlockStateModel {
                 .getStateDefinition()
                 .getPossibleStates();
         for (var state : states) {
-            var material = state.getValue(MemorialPartBlock.MATERIAL);
+            var material = state.getValue(MemorialPart.MATERIAL);
             var source = material.getBlock()
                     .defaultBlockState();
             var particle = result.getBlockStateModel(source)

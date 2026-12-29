@@ -31,11 +31,11 @@ import nightkosh.gravestone_extended.gui.MemorialChiselScreen;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class AMemorialBlock extends Block {
+public abstract class AMemorial extends Block {
 
     protected static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
-    protected AMemorialBlock(ResourceKey<Block> id) {
+    protected AMemorial(ResourceKey<Block> id) {
         super(Properties.of()
                 .setId(id)
                 .strength(1)
@@ -108,4 +108,5 @@ public abstract class AMemorialBlock extends Block {
         }
         return InteractionResult.SUCCESS;
     }
+
 }

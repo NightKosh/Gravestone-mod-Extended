@@ -39,7 +39,11 @@ public class TimeHelper {
     public static final int FOG_END_TIME = 24000;
 
     public static final int SUN_SET = 13000;
+    public static final int LATE_NIGHT = 20000;
     public static final int SUN_RISING = 23000;
+
+    public static final int STORM_DURATION_TICKS = 10000;
+    public static final int RENEW_STORM_BELOW_TICKS = 1000;
 
     public static final int GRAVE_SPAWN_START_TIME = 13500;
     public static final int GRAVE_SPAWN_END_TIME = 22500;

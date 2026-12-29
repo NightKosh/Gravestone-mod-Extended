@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
+import nightkosh.gravestone_extended.helper.TimeHelper;
 
 /**
  * Gravestone mod - Extended
@@ -17,11 +18,9 @@ import nightkosh.gravestone_extended.core.GSEConfigs;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class ThunderStoneBlock extends Block {
-    private static final int STORM_DURATION_TICKS = 10000;
-    private static final int RENEW_BELOW_TICKS = 1000;
+public final class ThunderStone extends Block {
 
-    public ThunderStoneBlock() {
+    public ThunderStone() {
         super(Properties.ofFullCopy(Blocks.STONE_BRICKS)
                 .strength(4.5F, 5)
                 .setId(GSEBlocks.THUNDER_STONE_RK));
@@ -33,10 +32,13 @@ public final class ThunderStoneBlock extends Block {
                 entity instanceof Player && GSEConfigs.ENABLE_THUNDER_STONE.get()) {
             var weather = server.getWeatherData();
             // The visual storm strength takes time to catch up with the weather flags.
-            if (!weather.isRaining() || !weather.isThundering() || weather.getThunderTime() < RENEW_BELOW_TICKS) {
-                server.getServer().setWeatherParameters(0, STORM_DURATION_TICKS, true, true);
+            if (!weather.isRaining() || !weather.isThundering() ||
+                    weather.getThunderTime() < TimeHelper.RENEW_STORM_BELOW_TICKS) {
+                server.getServer().setWeatherParameters(
+                        0, TimeHelper.STORM_DURATION_TICKS, true, true);
             }
         }
         super.stepOn(level, pos, state, entity);
     }
+
 }

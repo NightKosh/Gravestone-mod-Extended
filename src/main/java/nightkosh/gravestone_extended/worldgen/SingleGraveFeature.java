@@ -26,7 +26,7 @@ import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.ModGravestoneExtended;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 
@@ -174,7 +174,7 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
                     return false;
                 }
                 generated.fill(grave);
-                groupCenter.ifPresent(center -> grave.setData(GSDimensions.GRAVE_GROUP_CENTER.get(), center));
+                groupCenter.ifPresent(center -> grave.setData(GSEDimensions.GRAVE_GROUP_CENTER.get(), center));
                 level.getChunk(pos).markUnsaved();
                 if (level instanceof ServerLevel server) {
                     grave.setChanged();

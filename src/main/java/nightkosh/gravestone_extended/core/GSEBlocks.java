@@ -21,7 +21,7 @@ import nightkosh.gravestone_extended.block.haunted_chest.*;
 import nightkosh.gravestone_extended.block.bone_block.*;
 import nightkosh.gravestone_extended.block.fluid.BlightwaterBlock;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
-import nightkosh.gravestone_extended.block.memorial.MemorialPartBlock;
+import nightkosh.gravestone_extended.block.memorial.MemorialPart;
 import nightkosh.gravestone_extended.block.pile_of_bones.*;
 import nightkosh.gravestone_extended.block.spawner.*;
 
@@ -466,19 +466,19 @@ public class GSEBlocks {
     // traps
     public static final ResourceKey<Block> NIGHT_STONE_RK = ResourceKey.create(
             Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "night_stone"));
-    public static final DeferredHolder<Block, NightStoneBlock> NIGHT_STONE =
-            registerBlock("night_stone", NIGHT_STONE_RK, NightStoneBlock::new);
+    public static final DeferredHolder<Block, NightStone> NIGHT_STONE =
+            registerBlock("night_stone", NIGHT_STONE_RK, NightStone::new);
     public static final ResourceKey<Block> THUNDER_STONE_RK = ResourceKey.create(
             Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "thunder_stone"));
-    public static final DeferredHolder<Block, ThunderStoneBlock> THUNDER_STONE =
-            registerBlock("thunder_stone", THUNDER_STONE_RK, ThunderStoneBlock::new);
+    public static final DeferredHolder<Block, ThunderStone> THUNDER_STONE =
+            registerBlock("thunder_stone", THUNDER_STONE_RK, ThunderStone::new);
 
     // portal
     public static final ResourceKey PORTAL_CATACOMBS_RK = ResourceKey.create(
             Registries.BLOCK,
             fromNamespaceAndPath(GSEModInfo.ID, "portal_catacombs"));
     public static final DeferredHolder<Block, Block> PORTAL_CATACOMBS =
-            registerBlock("portal_catacombs", PORTAL_CATACOMBS_RK, PortalCatacombsBlock::new);
+            registerBlock("portal_catacombs", PORTAL_CATACOMBS_RK, PortalCatacombs::new);
 
     // other
     public static final ResourceKey FROZEN_LAVA_RK = ResourceKey.create(
@@ -502,8 +502,8 @@ public class GSEBlocks {
         return block;
     }
 
-    public static final DeferredHolder<Block, MemorialPartBlock> MEMORIAL_PART =
-            registerBlock("memorial_part", () -> new MemorialPartBlock(ResourceKey.create(
+    public static final DeferredHolder<Block, MemorialPart> MEMORIAL_PART =
+            registerBlock("memorial_part", () -> new MemorialPart(ResourceKey.create(
                     Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "memorial_part"))));
     public static final List<DeferredHolder<Block, Memorial>> MEMORIALS = registerMemorials();
 

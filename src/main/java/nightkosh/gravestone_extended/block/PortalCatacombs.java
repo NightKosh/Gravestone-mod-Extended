@@ -32,9 +32,9 @@ import org.jspecify.annotations.Nullable;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class PortalCatacombsBlock extends NetherPortalBlock {
+public class PortalCatacombs extends NetherPortalBlock {
 
-    public PortalCatacombsBlock() {
+    public PortalCatacombs() {
         super(BlockBehaviour.Properties.of()
                 .noCollision()
                 .randomTicks()
@@ -100,10 +100,10 @@ public class PortalCatacombsBlock extends NetherPortalBlock {
             if (!level.getBlockState(pos.west()).is(this) &&
                     !level.getBlockState(pos.east()).is(this)) {
                 d0 = pos.getX() + 0.5 + 0.25 * j;
-                d3 = random.nextFloat() * 2.0F * j;
+                d3 = random.nextFloat() * 2 * j;
             } else {
                 d2 = pos.getZ() + 0.5 + 0.25 * j;
-                d5 = random.nextFloat() * 2.0F * j;
+                d5 = random.nextFloat() * 2 * j;
             }
 
             level.addParticle(GSEParticles.CATACOMBS_PORTAL.get(), d0, d1, d2, d3, d4, d5);

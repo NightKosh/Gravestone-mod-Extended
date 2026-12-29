@@ -20,10 +20,9 @@ import nightkosh.gravestone_extended.helper.TimeHelper;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class NightStoneBlock extends Block {
-    private static final int LATE_NIGHT = 20000;
+public final class NightStone extends Block {
 
-    public NightStoneBlock() {
+    public NightStone() {
         super(Properties.ofFullCopy(Blocks.NETHER_BRICKS)
                 .strength(4.5F, 5)
                 .setId(GSEBlocks.NIGHT_STONE_RK));
@@ -35,7 +34,7 @@ public final class NightStoneBlock extends Block {
             if (server.dimension() == Level.OVERWORLD) {
                 changeTime(server, player);
             }
-            // TODO Restore the curse when its effect is available.
+            // TODO Restore the curse
             // player.addEffect(new MobEffectInstance(GSEMobEffects.CURSE, TimeHelper.SECONDS_60));
         }
         super.stepOn(level, pos, state, entity);
@@ -53,8 +52,9 @@ public final class NightStoneBlock extends Block {
             if (GSEConfigs.SHOW_NIGHT_STONE_MESSAGE.get()) {
                 player.sendSystemMessage(Component.translatable("message.gravestone_extended.night_stone"));
             }
-        } else if (time > LATE_NIGHT && time < TimeHelper.PRE_MORNING) {
+        } else if (time > TimeHelper.LATE_NIGHT && time < TimeHelper.PRE_MORNING) {
             clocks.setTotalTicks(clock, dayStart + TimeHelper.NIGHT);
         }
     }
+
 }

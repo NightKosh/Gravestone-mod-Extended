@@ -29,7 +29,7 @@ import java.util.List;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class Memorial extends AMemorialBlock implements EntityBlock {
+public class Memorial extends AMemorial implements EntityBlock {
 
     public final EnumMemorialType type;
     public final EnumGraveMaterial material;
@@ -42,7 +42,7 @@ public class Memorial extends AMemorialBlock implements EntityBlock {
         shape = switch (type) {
             case OBELISK -> Shapes.block();
             case CROSS -> Shapes.or(box(0, 0, 0, 16, 12, 16), box(3, 12, 3, 13, 16, 13));
-            case CELTIC_CROSS -> MemorialPart.CelticCross.BASE;
+            case CELTIC_CROSS -> EMemorialPart.CelticCross.BASE;
             default -> Shapes.or(box(0, 0, 0, 16, 2, 16), box(2, 2, 2, 14, 14, 14),
                     box(0, 14, 0, 16, 16, 16));
         };
@@ -79,12 +79,12 @@ public class Memorial extends AMemorialBlock implements EntityBlock {
                 .setValue(FACING, facing);
     }
 
-    public BlockState partState(MemorialPart part, Direction facing) {
+    public BlockState partState(EMemorialPart part, Direction facing) {
         return GSEBlocks.MEMORIAL_PART.get()
                 .defaultBlockState()
                 .setValue(FACING, facing)
-                .setValue(MemorialPartBlock.PART, part)
-                .setValue(MemorialPartBlock.MATERIAL, material);
+                .setValue(MemorialPart.PART, part)
+                .setValue(MemorialPart.MATERIAL, material);
     }
 
     @Override
