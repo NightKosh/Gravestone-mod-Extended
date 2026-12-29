@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.helper.GraveGenerationHelper;
@@ -25,8 +25,8 @@ import java.util.List;
  */
 public final class MemorialStructureProcessor implements StructureProcessor {
     public static final MapCodec<MemorialStructureProcessor> CODEC = MapCodec.unit(new MemorialStructureProcessor());
-    private static final List<EnumMemorialType> PLAYER_TYPES = List.of(EnumMemorialType.CROSS,
-            EnumMemorialType.OBELISK, EnumMemorialType.CELTIC_CROSS, EnumMemorialType.STEVE, EnumMemorialType.ANGEL);
+    private static final List<EMemorialType> PLAYER_TYPES = List.of(EMemorialType.CROSS,
+            EMemorialType.OBELISK, EMemorialType.CELTIC_CROSS, EMemorialType.STEVE, EMemorialType.ANGEL);
 
     @Override
     public MapCodec<MemorialStructureProcessor> codec() {
@@ -79,11 +79,11 @@ public final class MemorialStructureProcessor implements StructureProcessor {
         return result;
     }
 
-    private static EnumMemorialType selectType(RandomSource random) {
+    private static EMemorialType selectType(RandomSource random) {
         return switch (GraveGenerationHelper.getRandomGraveType(random)) {
-            case VILLAGERS_GRAVES -> EnumMemorialType.VILLAGER;
-            case DOGS_GRAVES -> EnumMemorialType.DOG;
-            case CATS_GRAVES -> EnumMemorialType.CAT;
+            case VILLAGERS_GRAVES -> EMemorialType.VILLAGER;
+            case DOGS_GRAVES -> EMemorialType.DOG;
+            case CATS_GRAVES -> EMemorialType.CAT;
             default -> PLAYER_TYPES.get(random.nextInt(PLAYER_TYPES.size()));
         };
     }

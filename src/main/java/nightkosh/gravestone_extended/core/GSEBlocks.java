@@ -14,7 +14,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.block.*;
-import nightkosh.gravestone_extended.block.execution.BlockExecution;
+import nightkosh.gravestone_extended.block.execution.Execution;
 import nightkosh.gravestone_extended.block.execution.EnumExecution;
 import nightkosh.gravestone_extended.block.execution.ExecutionPartBlock;
 import nightkosh.gravestone_extended.block.haunted_chest.*;
@@ -26,7 +26,7 @@ import nightkosh.gravestone_extended.block.pile_of_bones.*;
 import nightkosh.gravestone_extended.block.spawner.*;
 
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block_item.MemorialBlockItem;
 
 import java.util.ArrayList;
@@ -112,19 +112,19 @@ public class GSEBlocks {
     public static final ResourceKey CHEST_WITH_BATS_RK = ResourceKey.create(
             Registries.BLOCK,
             fromNamespaceAndPath(GSEModInfo.ID, "chest_with_bats"));
-    public static final DeferredHolder<Block, ABlockHauntedChest> CHEST_WITH_BATS =
+    public static final DeferredHolder<Block, AHauntedChest> CHEST_WITH_BATS =
             registerBlock("chest_with_bats", CHEST_WITH_BATS_RK, HauntedChestBats::new);
 
     public static final ResourceKey CHEST_WITH_SKELETON_RK = ResourceKey.create(
             Registries.BLOCK,
             fromNamespaceAndPath(GSEModInfo.ID, "chest_with_skeleton"));
-    public static final DeferredHolder<Block, ABlockHauntedChest> CHEST_WITH_SKELETON =
+    public static final DeferredHolder<Block, AHauntedChest> CHEST_WITH_SKELETON =
             registerBlock("chest_with_skeleton", CHEST_WITH_SKELETON_RK, HauntedChestSkeleton::new);
 
     public static final ResourceKey CHEST_WITH_GHOST_RK = ResourceKey.create(
             Registries.BLOCK,
             fromNamespaceAndPath(GSEModInfo.ID, "chest_with_ghost"));
-    public static final DeferredHolder<Block, ABlockHauntedChest> CHEST_WITH_GHOST =
+    public static final DeferredHolder<Block, AHauntedChest> CHEST_WITH_GHOST =
             registerBlock("chest_with_ghost", CHEST_WITH_GHOST_RK, HauntedChestGhost::new);
 
     // spawners
@@ -452,15 +452,15 @@ public class GSEBlocks {
     public static final DeferredHolder<Block, ExecutionPartBlock> EXECUTION_PART =
             registerBlock("execution_part", () -> new ExecutionPartBlock(ResourceKey.create(
                     Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "execution_part"))));
-    public static final DeferredHolder<Block, BlockExecution> GALLOWS = registerExecution(EnumExecution.GALLOWS);
-    public static final DeferredHolder<Block, BlockExecution> GIBBET = registerExecution(EnumExecution.GIBBET);
-    public static final DeferredHolder<Block, BlockExecution> STOCKS = registerExecution(EnumExecution.STOCKS);
-    public static final DeferredHolder<Block, BlockExecution> BURNING_STAKE = registerExecution(EnumExecution.BURNING_STAKE);
+    public static final DeferredHolder<Block, Execution> GALLOWS = registerExecution(EnumExecution.GALLOWS);
+    public static final DeferredHolder<Block, Execution> GIBBET = registerExecution(EnumExecution.GIBBET);
+    public static final DeferredHolder<Block, Execution> STOCKS = registerExecution(EnumExecution.STOCKS);
+    public static final DeferredHolder<Block, Execution> BURNING_STAKE = registerExecution(EnumExecution.BURNING_STAKE);
 
-    private static DeferredHolder<Block, BlockExecution> registerExecution(EnumExecution type) {
+    private static DeferredHolder<Block, Execution> registerExecution(EnumExecution type) {
         var path = type.getSerializedName();
         var id = ResourceKey.create(Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, path));
-        return registerBlock(path, id, () -> new BlockExecution(id, type));
+        return registerBlock(path, id, () -> new Execution(id, type));
     }
 
     // traps
@@ -507,7 +507,7 @@ public class GSEBlocks {
                     Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "memorial_part"))));
     public static final List<DeferredHolder<Block, Memorial>> MEMORIALS = registerMemorials();
 
-    public static Optional<Memorial> findMemorial(EnumMemorialType type, EnumGraveMaterial material) {
+    public static Optional<Memorial> findMemorial(EMemorialType type, EnumGraveMaterial material) {
         return MEMORIALS.stream()
                 .map(holder -> holder.get())
                 .filter(candidate -> candidate.type == type && candidate.material == material)
@@ -516,7 +516,7 @@ public class GSEBlocks {
 
     private static List<DeferredHolder<Block, Memorial>> registerMemorials() {
         var memorials = new ArrayList<DeferredHolder<Block, Memorial>>();
-        for (var type : EnumMemorialType.values()) {
+        for (var type : EMemorialType.values()) {
             for (var material : EnumGraveMaterial.values()) {
                 var name = type.path + "_" + material.getSerializedName();
                 var id = ResourceKey.create(Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, name));

@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.entity.LidBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import nightkosh.gravestone_extended.block.haunted_chest.ABlockHauntedChest;
+import nightkosh.gravestone_extended.block.haunted_chest.AHauntedChest;
 import nightkosh.gravestone_extended.core.GSEBlockEntities;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 
@@ -52,14 +52,14 @@ public class HauntedChestBlockEntity extends BlockEntity implements LidBlockEnti
             chest.openTicks--;
             chest.setChanged();
             if (chest.openTicks == OPEN_DURATION_TICKS - SPAWN_DELAY_TICKS
-                    && state.getBlock() instanceof ABlockHauntedChest hauntedChest) {
+                    && state.getBlock() instanceof AHauntedChest hauntedChest) {
                 hauntedChest.spawnMobs((ServerLevel) level, pos);
             }
             if (chest.openTicks == 0) {
                 level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, SOUND_VOLUME, 1);
                 if (GSEConfigs.REPLACE_HAUNTED_CHEST.get()) {
                     level.setBlock(pos, Blocks.CHEST.defaultBlockState()
-                            .setValue(ChestBlock.FACING, state.getValue(ABlockHauntedChest.FACING)), Block.UPDATE_ALL);
+                            .setValue(ChestBlock.FACING, state.getValue(AHauntedChest.FACING)), Block.UPDATE_ALL);
                 } else {
                     chest.sync();
                 }

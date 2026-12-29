@@ -9,7 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.helper.GraveGenerationHelper;
@@ -24,8 +24,8 @@ import java.util.List;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public final class GeneratedStatue {
-    private static final List<EnumMemorialType> HUMAN_STATUES = List.of(
-            EnumMemorialType.STEVE, EnumMemorialType.VILLAGER, EnumMemorialType.ANGEL);
+    private static final List<EMemorialType> HUMAN_STATUES = List.of(
+            EMemorialType.STEVE, EMemorialType.VILLAGER, EMemorialType.ANGEL);
 
     private GeneratedStatue() {
     }
@@ -35,7 +35,7 @@ public final class GeneratedStatue {
                 .forkPositional()
                 .at(pos);
         var type = room == RoomType.CREEPER_ROOM
-                ? EnumMemorialType.CREEPER
+                ? EMemorialType.CREEPER
                 : HUMAN_STATUES.get(random.nextInt(HUMAN_STATUES.size()));
         // Both legacy rooms commemorate a human, independently of the statue model.
         var victim = GraveGenerationHelper.getRandomHumanGraveType(random);
