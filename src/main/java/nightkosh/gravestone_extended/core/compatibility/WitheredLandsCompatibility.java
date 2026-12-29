@@ -51,8 +51,10 @@ public class WitheredLandsCompatibility extends ACompatibility {
     // mobs - horses
     public static final Identifier SKELETON_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "horse_skeleton");
     public static final Identifier ZOMBIE_HORSE = fromNamespaceAndPath(WITHERED_LANDS_ID, "horse_zombie");
-    //mobs - ghosts
+    // mobs - ghosts
     public static final Identifier GHOST_LOST_SOUL = fromNamespaceAndPath(WITHERED_LANDS_ID, "ghost_lost_soul");
+    // mobs - creepers
+    public static final Identifier CREEPER_CAVE = fromNamespaceAndPath(WITHERED_LANDS_ID, "creeper_cave");
     // mobs - other
     public static final Identifier SHIELD_SKELETON = fromNamespaceAndPath(WITHERED_LANDS_ID, "skeleton");
     public static final Identifier MUMMY = fromNamespaceAndPath(WITHERED_LANDS_ID, "mummy");

@@ -1,6 +1,10 @@
 package nightkosh.gravestone_extended.structures.catacombs.dimension;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility;
 
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BLIGHTWATER;
@@ -90,9 +94,16 @@ final class CreeperRoom {
         b.masonry(0, yStart + 1, 4, 0, yStart + 3, 6);
         b.masonry(10, yStart + 1, 4, 10, yStart + 3, 6);
         b.fill(4, yStart + 1, 0, 6, yStart + 3, 0, AIR);
-        b.spawner(5, yStart, 5, EntityTypes.CREEPER);
-        b.statue(5, yStart + 1, 5, b.forward()
-                .getOpposite());
+        b.spawner(5, yStart, 5, getCreeper());
+        b.statue(5, yStart + 1, 5, b.forward().getOpposite());
         b.fill(1, 1, 1, 9, 2, 9, BLIGHTWATER);
     }
+
+    private static EntityType<?> getCreeper() {
+        return BuiltInRegistries.ENTITY_TYPE
+                .get(WitheredLandsCompatibility.CREEPER_CAVE)
+                .<EntityType<?>>map(Holder::value)
+                .orElse(EntityTypes.CREEPER);
+    }
+
 }
