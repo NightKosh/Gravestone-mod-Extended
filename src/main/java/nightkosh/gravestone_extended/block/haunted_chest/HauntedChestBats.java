@@ -17,7 +17,7 @@ import static net.minecraft.resources.Identifier.withDefaultNamespace;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class HauntedChestBats extends ABlockHauntedChest {
+public class HauntedChestBats extends AHauntedChest {
 
     private static final Identifier[] BATS = {
             withDefaultNamespace("bat"),

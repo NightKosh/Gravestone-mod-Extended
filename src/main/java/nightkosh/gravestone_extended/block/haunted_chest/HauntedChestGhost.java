@@ -13,7 +13,7 @@ import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibili
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class HauntedChestGhost extends ABlockHauntedChest {
+public class HauntedChestGhost extends AHauntedChest {
 
     private static final int GHOSTS_COUNT = 10;
 

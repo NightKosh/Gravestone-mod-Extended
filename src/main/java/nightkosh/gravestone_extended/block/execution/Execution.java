@@ -29,11 +29,11 @@ import org.jspecify.annotations.Nullable;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class BlockExecution extends Block implements EntityBlock {
+public final class Execution extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public final EnumExecution type;
 
-    public BlockExecution(ResourceKey<Block> id, EnumExecution type) {
+    public Execution(ResourceKey<Block> id, EnumExecution type) {
         super(properties(id));
         this.type = type;
     }
@@ -78,21 +78,21 @@ public final class BlockExecution extends Block implements EntityBlock {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         var level = context.getLevel();
-        var facing = context.getHorizontalDirection()
-                .getOpposite();
+        var facing = context.getHorizontalDirection().getOpposite();
         var border = level.getWorldBorder();
         if (context.getClickedFace() == Direction.DOWN) {
             return null;
         }
         for (var part : type.parts) {
             var pos = part.position(context.getClickedPos(), facing);
-            if (!level.isInWorldBounds(pos) || !border.isWithinBounds(pos) ||
-                    !level.isEmptyBlock(pos) || !level.isUnobstructed(partState(part, facing), pos, CollisionContext.empty())) {
+            if (!level.isInWorldBounds(pos) ||
+                    !border.isWithinBounds(pos) ||
+                    !level.isEmptyBlock(pos) ||
+                    !level.isUnobstructed(partState(part, facing), pos, CollisionContext.empty())) {
                 return null;
             }
         }
-        return defaultBlockState()
-                .setValue(FACING, facing);
+        return defaultBlockState().setValue(FACING, facing);
     }
 
     @Override
@@ -116,4 +116,5 @@ public final class BlockExecution extends Block implements EntityBlock {
             }
         }
     }
+
 }

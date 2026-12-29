@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Locale;
 
-import static nightkosh.gravestone_extended.block.execution.BlockExecution.FACING;
+import static nightkosh.gravestone_extended.block.execution.Execution.FACING;
 
 /**
  * Gravestone mod - Extended
@@ -68,14 +68,12 @@ public final class ExecutionPartBlock extends Block {
 
         @Override
         public String getSerializedName() {
-            return name()
-                    .toLowerCase(Locale.ROOT);
+            return name().toLowerCase(Locale.ROOT);
         }
     }
 
     public ExecutionPartBlock(ResourceKey<Block> id) {
-        super(BlockExecution.properties(id)
-                .noLootTable());
+        super(Execution.properties(id).noLootTable());
     }
 
     @Override
@@ -93,9 +91,8 @@ public final class ExecutionPartBlock extends Block {
         if (mirror == Mirror.NONE) {
             return state;
         }
-        var part = state.getValue(PART);
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)))
-                .setValue(PART, part.mirrored());
+                .setValue(PART, state.getValue(PART).mirrored());
     }
 
     @Override
@@ -111,9 +108,9 @@ public final class ExecutionPartBlock extends Block {
         }
         // Only the inner half of each side cell belongs to the stocks.
         var facing = state.getValue(FACING);
-        var inward = part.right > 0
-                ? facing.getCounterClockWise()
-                : facing.getClockWise();
+        var inward = part.right > 0 ?
+                facing.getCounterClockWise() :
+                facing.getClockWise();
         return switch (inward) {
             case NORTH -> box(0, 0, 0, 16, 16, 8);
             case SOUTH -> box(0, 0, 8, 16, 16, 16);
@@ -124,14 +121,14 @@ public final class ExecutionPartBlock extends Block {
     }
 
     private BlockPos base(BlockState state, BlockPos pos) {
-        var part = state.getValue(PART);
-        return pos.subtract(part.position(BlockPos.ZERO, state.getValue(FACING)));
+        return pos.subtract(state.getValue(PART)
+                .position(BlockPos.ZERO, state.getValue(FACING)));
     }
 
     @Override
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         var root = level.getBlockState(base(state, pos));
-        if (root.getBlock() instanceof BlockExecution block && block.type == state.getValue(TYPE)) {
+        if (root.getBlock() instanceof Execution block && block.type == state.getValue(TYPE)) {
             return new ItemStack(block);
         }
         return ItemStack.EMPTY;
@@ -154,9 +151,12 @@ public final class ExecutionPartBlock extends Block {
     private void removeBase(BlockState state, ServerLevel level, BlockPos pos, boolean drop) {
         var origin = base(state, pos);
         var root = level.getBlockState(origin);
-        if (root.getBlock() instanceof BlockExecution block && block.type == state.getValue(TYPE) &&
-                root.getValue(FACING) == state.getValue(FACING) && block.type.parts.contains(state.getValue(PART))) {
+        if (root.getBlock() instanceof Execution block &&
+                block.type == state.getValue(TYPE) &&
+                root.getValue(FACING) == state.getValue(FACING) &&
+                block.type.parts.contains(state.getValue(PART))) {
             level.destroyBlock(origin, drop);
         }
     }
+
 }

@@ -31,18 +31,18 @@ import nightkosh.gravestone_extended.core.GSEBlockEntities;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class ABlockHauntedChest extends BaseEntityBlock {
+public abstract class AHauntedChest extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 14, 15);
 
-    public ABlockHauntedChest(ResourceKey resourceKey) {
+    public AHauntedChest(ResourceKey resourceKey) {
         this(BlockBehaviour.Properties
                 .ofFullCopy(Blocks.CHEST)
                 .setId(resourceKey));
     }
 
-    protected ABlockHauntedChest(BlockBehaviour.Properties properties) {
+    protected AHauntedChest(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition
                 .any()

@@ -31,11 +31,11 @@ import java.util.List;
  */
 public class Memorial extends AMemorial implements EntityBlock {
 
-    public final EnumMemorialType type;
+    public final EMemorialType type;
     public final EnumGraveMaterial material;
     private final VoxelShape shape;
 
-    public Memorial(ResourceKey<Block> id, EnumMemorialType type, EnumGraveMaterial material) {
+    public Memorial(ResourceKey<Block> id, EMemorialType type, EnumGraveMaterial material) {
         super(id);
         this.type = type;
         this.material = material;

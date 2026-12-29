@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import nightkosh.gravestone.api.GraveStoneAPI;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.api.grave_position.IGravePositionHandler;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.core.GSEItems;
 
@@ -35,8 +35,8 @@ public class CemeteryHelper {
     private static final int MAX_SLOPE = 2;
 
     public static boolean isPet(Memorial memorial) {
-        return memorial.type == EnumMemorialType.DOG ||
-                memorial.type == EnumMemorialType.CAT;
+        return memorial.type == EMemorialType.DOG ||
+                memorial.type == EMemorialType.CAT;
     }
 
     public static void bind(ServerLevel level, BlockPos pos, boolean pets, String owner) {

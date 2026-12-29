@@ -14,7 +14,7 @@ import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibili
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class HauntedChestSkeleton extends ABlockHauntedChest {
+public class HauntedChestSkeleton extends AHauntedChest {
 
     public HauntedChestSkeleton() {
         super(GSEBlocks.CHEST_WITH_SKELETON_RK);
