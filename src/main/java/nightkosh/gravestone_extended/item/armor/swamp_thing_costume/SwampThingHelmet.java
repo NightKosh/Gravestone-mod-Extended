@@ -10,9 +10,9 @@ import nightkosh.gravestone_extended.core.GSEMaterials.Costume;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemSwampThingLeggings extends Item {
+public class SwampThingHelmet extends Item {
 
-    public ItemSwampThingLeggings() {
-        super(Costume.SWAMP_THING.properties(ArmorType.LEGGINGS));
+    public SwampThingHelmet() {
+        super(Costume.SWAMP_THING.properties(ArmorType.HELMET));
     }
 }

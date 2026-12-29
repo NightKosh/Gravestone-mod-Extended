@@ -12,9 +12,9 @@ import nightkosh.gravestone_extended.core.GSEMaterials.BoneArmorTier;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class AbstractBoneArmor extends Item implements IBoneArmor {
+public abstract class ABoneArmor extends Item implements IBoneArmor {
 
-    protected AbstractBoneArmor(ArmorType type, BoneArmorTier tier) {
+    protected ABoneArmor(ArmorType type, BoneArmorTier tier) {
         super(properties(type, tier));
     }
 

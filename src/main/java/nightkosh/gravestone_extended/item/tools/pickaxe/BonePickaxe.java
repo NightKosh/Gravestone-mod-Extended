@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.item.tools.shovel;
+package nightkosh.gravestone_extended.item.tools.pickaxe;
 
 import net.minecraft.world.item.Item;
 import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
@@ -9,14 +9,14 @@ import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemBoneShovel extends Item implements IBoneShovel {
+public class BonePickaxe extends Item implements IBonePickaxe {
 
-    public ItemBoneShovel() {
+    public BonePickaxe() {
         this(BoneToolTier.BASIC);
     }
 
-    public ItemBoneShovel(BoneToolTier tier) {
-        super(tier.properties("shovel")
-                .shovel(tier.material(), 1.5F, -3.0F));
+    public BonePickaxe(BoneToolTier tier) {
+        super(tier.properties("pickaxe")
+                .pickaxe(tier.material(), 1, -2.8F));
     }
 }

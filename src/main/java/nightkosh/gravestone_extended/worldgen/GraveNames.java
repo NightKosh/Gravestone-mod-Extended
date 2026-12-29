@@ -104,10 +104,9 @@ public final class GraveNames extends SimplePreparableReloadListener<Map<GraveNa
     private static List<String> readNames(Identifier id, Resource resource) {
         try (var reader = resource.openAsReader()) {
             var result = NAMES_CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader));
-            result.error()
-                    .ifPresent(error -> LOGGER.warn("Invalid grave names {} in {}: {}", id, resource.sourcePackId(), error.message()));
-            var decoded = result.result()
-                    .orElse(List.of());
+            result.error().ifPresent(error ->
+                    LOGGER.warn("Invalid grave names {} in {}: {}", id, resource.sourcePackId(), error.message()));
+            var decoded = result.result().orElse(List.of());
             var validNames = decoded.stream()
                     .map(String::strip)
                     .filter(name -> !name.isEmpty())

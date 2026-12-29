@@ -37,4 +37,5 @@ public final class ChunkGeneratorCatacombs extends FlatLevelSource {
     public int getSeaLevel() {
         return SEA_LEVEL;
     }
+
 }

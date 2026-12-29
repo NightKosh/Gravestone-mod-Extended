@@ -40,7 +40,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class CorpseHelper {
+public final class CorpseHelper {
 
     public static final String CUSTOM_NAME = "CUSTOM_NAME";
     public static final String WOLF_TYPE = "variant";

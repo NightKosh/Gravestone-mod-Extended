@@ -30,9 +30,6 @@ public final class GraveStructureProcessor implements StructureProcessor {
     public static final GraveStructureProcessor INSTANCE = new GraveStructureProcessor();
     public static final MapCodec<GraveStructureProcessor> CODEC = MapCodec.unit(INSTANCE);
 
-    private GraveStructureProcessor() {
-    }
-
     @Override
     public MapCodec<GraveStructureProcessor> codec() {
         return CODEC;
@@ -53,8 +50,8 @@ public final class GraveStructureProcessor implements StructureProcessor {
         var result = new ArrayList<StructureBlockInfo>(blocks.size());
         for (var block : blocks) {
             var pos = block.pos();
-            if ((bounds == null || bounds.isInside(pos)) && !level.getBlockState(pos)
-                    .hasBlockEntity()) {
+            if ((bounds == null || bounds.isInside(pos)) &&
+                    !level.getBlockState(pos).hasBlockEntity()) {
                 if (block.state().getBlock() instanceof BlockGraveStone) {
                     var ground = states.get(pos.below());
                     if (ground == null) {
@@ -72,8 +69,7 @@ public final class GraveStructureProcessor implements StructureProcessor {
     private static StructureBlockInfo generate(WorldGenLevel level, StructureBlockInfo marker, BlockState ground) {
         var pos = marker.pos();
         // Vanilla rotates the returned state after processing. Keep the template facing here.
-        var facing = marker.state()
-                .getValue(BlockGraveStone.FACING);
+        var facing = marker.state().getValue(BlockGraveStone.FACING);
         var random = RandomSource.create(level.getSeed())
                 .forkPositional()
                 .at(pos);
@@ -84,4 +80,5 @@ public final class GraveStructureProcessor implements StructureProcessor {
         LOGGER.info("Grave pos {}", pos.toShortString());
         return new StructureBlockInfo(pos, generated.state(), grave.saveWithoutMetadata(level.registryAccess()));
     }
+
 }

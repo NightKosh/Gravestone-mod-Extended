@@ -12,7 +12,7 @@ import nightkosh.gravestone_extended.core.GSEModInfo;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public enum VillageType {
+public enum EVillageType {
     PLAINS("plains", ProcessorLists.ZOMBIE_PLAINS),
     DESERT("desert", ProcessorLists.ZOMBIE_DESERT),
     SAVANNA("savanna", ProcessorLists.ZOMBIE_SAVANNA),
@@ -27,7 +27,7 @@ public enum VillageType {
 
     private final ResourceKey<StructureProcessorList> zombieProcessors;
 
-    VillageType(String name, ResourceKey<StructureProcessorList> zombieProcessors) {
+    EVillageType(String name, ResourceKey<StructureProcessorList> zombieProcessors) {
         this.zombieProcessors = zombieProcessors;
         var root = "village/" + name;
         houses = Identifier.withDefaultNamespace(root + "/houses");
@@ -60,4 +60,5 @@ public enum VillageType {
     public Identifier undertaker() {
         return undertaker;
     }
+
 }

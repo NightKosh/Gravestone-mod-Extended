@@ -61,11 +61,9 @@ public final class MemorialStructureProcessor implements StructureProcessor {
                         .getValue(BlockStateProperties.HORIZONTAL_FACING);
                 var state = memorial.defaultBlockState()
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
-                // TODO Generate a memorial inscription. Leave the block entity blank for now.
+                // TODO inscription
                 result.add(new StructureBlockInfo(pos, state, null));
-                // Vanilla rotates states after processing, but positions are already in world space.
-                var direction = settings.getRotation()
-                        .rotate(facing);
+                var direction = settings.getRotation().rotate(facing);
                 for (var part : memorial.type.parts) {
                     var target = pos.offset(part.offset(direction));
                     parts.add(new StructureBlockInfo(target, memorial.partState(part, facing), null));
@@ -87,4 +85,5 @@ public final class MemorialStructureProcessor implements StructureProcessor {
             default -> PLAYER_TYPES.get(random.nextInt(PLAYER_TYPES.size()));
         };
     }
+
 }

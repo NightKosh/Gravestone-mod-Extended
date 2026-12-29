@@ -15,7 +15,7 @@ import nightkosh.gravestone_extended.core.GSEConfigs;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GraveSpawnerHelper extends nightkosh.gravestone.helper.GraveSpawnerHelper {
+public final class GraveSpawnerHelper extends nightkosh.gravestone.helper.GraveSpawnerHelper {
 
     public static void setGraveSpawnerHelper() {
         GraveStoneBlockEntity.graveSpawnerHelper = new GraveSpawnerHelper();

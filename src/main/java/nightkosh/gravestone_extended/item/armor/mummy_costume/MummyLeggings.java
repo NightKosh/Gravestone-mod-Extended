@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.item.armor.swamp_thing_costume;
+package nightkosh.gravestone_extended.item.armor.mummy_costume;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -10,9 +10,9 @@ import nightkosh.gravestone_extended.core.GSEMaterials.Costume;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemSwampThingHelmet extends Item {
+public class MummyLeggings extends Item {
 
-    public ItemSwampThingHelmet() {
-        super(Costume.SWAMP_THING.properties(ArmorType.HELMET));
+    public MummyLeggings() {
+        super(Costume.MUMMY.properties(ArmorType.LEGGINGS));
     }
 }

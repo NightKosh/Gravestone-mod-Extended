@@ -19,17 +19,18 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public record CatacombsRoomFeature(RoomType room, int level, Direction facing) implements Feature {
+public record CatacombsRoomFeature(ERoomType room, int level, Direction facing) implements Feature {
+
     public static final MapCodec<CatacombsRoomFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            StringRepresentable.fromEnum(RoomType::values)
+            StringRepresentable.fromEnum(ERoomType::values)
                     .fieldOf("room")
                     .forGetter(CatacombsRoomFeature::room),
             Codec.intRange(1, CatacombsUnderground.LEVELS_COUNT)
                     .optionalFieldOf("level", 1)
                     .forGetter(CatacombsRoomFeature::level),
             Direction.CODEC.optionalFieldOf("facing", Direction.SOUTH)
-                    .forGetter(CatacombsRoomFeature::facing)
-    ).apply(instance, CatacombsRoomFeature::new));
+                    .forGetter(CatacombsRoomFeature::facing))
+            .apply(instance, CatacombsRoomFeature::new));
 
     @Override
     public MapCodec<CatacombsRoomFeature> codec() {
@@ -47,10 +48,9 @@ public record CatacombsRoomFeature(RoomType room, int level, Direction facing) i
         if (!builder.fits()) {
             return false;
         }
-        if (room == RoomType.PORTAL) {
+        if (room == ERoomType.PORTAL) {
             // Invert Room.portal: the anchor is the lower portal block with the smaller horizontal coordinate.
-            var across = Direction.get(Direction.AxisDirection.POSITIVE, facing.getClockWise()
-                    .getAxis());
+            var across = Direction.get(Direction.AxisDirection.POSITIVE, facing.getClockWise().getAxis());
             var portal = origin.above()
                     .relative(facing)
                     .relative(across.getOpposite());
@@ -60,4 +60,5 @@ public record CatacombsRoomFeature(RoomType room, int level, Direction facing) i
         }
         return true;
     }
+
 }

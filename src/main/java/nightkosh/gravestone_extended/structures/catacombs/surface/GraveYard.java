@@ -36,7 +36,7 @@ public final class GraveYard extends StructurePiece {
     private static final int[] OFFSETS = {-36, -24, -12, 15, 27, 39};
     private static final int CENTRAL_ROW = 2;
 
-    GraveYard(int x, int floor, int z, Direction direction) {
+    public GraveYard(int x, int floor, int z, Direction direction) {
         super(GSEFeatures.CATACOMBS_GRAVEYARD.get(), 0, makeBoundingBox(x - MARGIN, floor, z - MARGIN,
                 direction, SIZE, 1, SIZE));
         setOrientation(direction);
@@ -57,9 +57,8 @@ public final class GraveYard extends StructurePiece {
         build(level, bounds);
     }
 
-    void build(WorldGenLevel level, BoundingBox bounds) {
-        var random = RandomSource.create(level.getSeed())
-                .forkPositional();
+    public void build(WorldGenLevel level, BoundingBox bounds) {
+        var random = RandomSource.create(level.getSeed()).forkPositional();
         int x = boundingBox.minX() + MARGIN;
         int z = boundingBox.minZ() + MARGIN;
         var direction = getOrientation();
@@ -77,18 +76,14 @@ public final class GraveYard extends StructurePiece {
         }
         // The original north and west layouts have asymmetric offsets.
         if (direction != Direction.EAST) {
-            int west = direction == Direction.WEST
-                    ? -11
-                    : -12;
+            int west = (direction == Direction.WEST) ? -11 : -12;
             plot(level, bounds, random, x + west, z + CENTRAL_ROW, direction);
         }
         if (direction != Direction.WEST) {
             plot(level, bounds, random, x + 15, z + CENTRAL_ROW, direction);
         }
         if (direction != Direction.SOUTH) {
-            int north = direction == Direction.NORTH
-                    ? -13
-                    : -12;
+            int north = (direction == Direction.NORTH) ? -13 : -12;
             plot(level, bounds, random, x + CENTRAL_ROW, z + north, direction);
         }
         if (direction != Direction.NORTH) {
@@ -102,8 +97,7 @@ public final class GraveYard extends StructurePiece {
         if (!bounds.intersects(x, z, x + PLOT - 1, z + PLOT - 1)) {
             return;
         }
-        var across = Direction.get(Direction.AxisDirection.POSITIVE, direction.getClockWise()
-                .getAxis());
+        var across = Direction.get(Direction.AxisDirection.POSITIVE, direction.getClockWise().getAxis());
         // Use the same anchor across all chunks of this plot, even on uneven terrain.
         var center = new BlockPos(x + PLOT / 2, boundingBox.minY(), z + PLOT / 2);
         var first = new BlockPos(x, 0, z);
@@ -115,8 +109,8 @@ public final class GraveYard extends StructurePiece {
             for (int v = 0; v < PLOT; v += SPACING) {
                 var cell = row.relative(direction, v);
                 decorate(level, bounds, random, cell, direction.getOpposite(), true, center);
-                decorate(level, bounds, random, cell.relative(direction)
-                        .relative(across), direction.getOpposite(), false, center);
+                decorate(level, bounds, random, cell.relative(direction).relative(across),
+                        direction.getOpposite(), false, center);
             }
         }
     }
@@ -129,9 +123,9 @@ public final class GraveYard extends StructurePiece {
             return;
         }
         var roll = random.at(cell);
-        double chance = grave
-                ? GRAVE_CHANCE
-                : BUSH_CHANCE;
+        double chance = grave ?
+                GRAVE_CHANCE :
+                BUSH_CHANCE;
         if (roll.nextDouble() < chance) {
             var pos = surface(level, x, z);
             if (level.isInsideBuildHeight(pos) && level.ensureCanWrite(pos)) {
@@ -147,13 +141,13 @@ public final class GraveYard extends StructurePiece {
         }
     }
 
-    static BlockPos surface(WorldGenLevel level, int x, int z) {
+    public static BlockPos surface(WorldGenLevel level, int x, int z) {
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         var pos = new BlockPos(x, y, z);
-        while (pos.getY() > level.getMinY() && level.getBlockState(pos.below())
-                .is(BlockTags.LOGS)) {
+        while (pos.getY() > level.getMinY() && level.getBlockState(pos.below()).is(BlockTags.LOGS)) {
             pos = pos.below();
         }
         return pos;
     }
+
 }

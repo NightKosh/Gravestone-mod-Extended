@@ -42,4 +42,5 @@ public record GraveYardFeature(Direction facing) implements Feature {
         yard.build(level, box);
         return true;
     }
+
 }

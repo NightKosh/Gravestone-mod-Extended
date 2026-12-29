@@ -6,9 +6,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 import static nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity.HUMAN_GRAVES;
 import static nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType.RANDOM;
-import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
-import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BLIGHTWATER;
-import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.*;
 
 /**
  * Gravestone mod - Extended
@@ -16,13 +14,10 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class Bridge {
+public final class Bridge {
     private static final int BROKEN_BRIDGE_PERCENT = 40;
 
-    private Bridge() {
-    }
-
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(3, 3, 1, 9, 12, 6, AIR);
         b.fill(1, 9, 1, 2, 10, 6, AIR);
         b.fill(10, 9, 1, 11, 10, 6, AIR);
@@ -45,7 +40,8 @@ final class Bridge {
         b.masonry(10, 9, 0, 11, 10, 0);
         b.masonry(10, 9, 7, 11, 10, 7);
         b.fill(3, 1, 1, 9, 2, 6, BLIGHTWATER);
-        var slab = Blocks.NETHER_BRICK_SLAB.defaultBlockState()
+        var slab = Blocks.NETHER_BRICK_SLAB
+                .defaultBlockState()
                 .setValue(SlabBlock.TYPE, SlabType.TOP);
         b.fill(6, 8, 1, 6, 8, 6, slab);
         if (b.roll(BROKEN_BRIDGE_PERCENT)) {
@@ -59,4 +55,5 @@ final class Bridge {
             b.grave(11, 9, z, left, HUMAN_GRAVES, RANDOM);
         }
     }
+
 }

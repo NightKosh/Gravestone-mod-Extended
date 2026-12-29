@@ -22,7 +22,7 @@ import static net.minecraft.world.level.storage.loot.BuiltInLootTables.*;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class CatacombsChest {
+public final class CatacombsChest {
 
     private static final int CORRIDOR_CHANCE_PERCENT = 40;
     private static final int HAUNTED_CHANCE_DENOMINATOR = 7;
@@ -36,28 +36,27 @@ final class CatacombsChest {
     private static final List<Block> HAUNTED = List.of(GSEBlocks.CHEST_WITH_BATS.get(),
             GSEBlocks.CHEST_WITH_SKELETON.get(), GSEBlocks.CHEST_WITH_GHOST.get());
 
-    private CatacombsChest() {
-    }
-
-    static void place(ServerLevel level, BlockPos pos, Direction facing, RoomType room, RandomSource random) {
-        if (room == RoomType.GRAVE_CORRIDOR && random.nextInt(100) >= CORRIDOR_CHANCE_PERCENT) {
+    public static void place(ServerLevel level, BlockPos pos, Direction facing, ERoomType room, RandomSource random) {
+        if (room == ERoomType.GRAVE_CORRIDOR && random.nextInt(100) >= CORRIDOR_CHANCE_PERCENT) {
             return;
         }
-        if (room != RoomType.TREASURY && random.nextInt(HAUNTED_CHANCE_DENOMINATOR) == 0) {
+        if (room != ERoomType.TREASURY && random.nextInt(HAUNTED_CHANCE_DENOMINATOR) == 0) {
             // Haunted chests release mobs instead of holding a vanilla inventory.
             var haunted = HAUNTED.get(random.nextInt(HAUNTED.size()));
-            level.setBlock(pos, haunted.defaultBlockState()
-                    .setValue(BlockStateProperties.HORIZONTAL_FACING, facing), Block.UPDATE_CLIENTS);
+            level.setBlock(pos,
+                    haunted.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing),
+                    Block.UPDATE_CLIENTS);
         } else {
-            var chest = (room == RoomType.GRAVE_CORRIDOR) ?
+            var chest = (room == ERoomType.GRAVE_CORRIDOR) ?
                     Blocks.CHEST :
                     Blocks.TRAPPED_CHEST;
-            var tables = (room == RoomType.TREASURY) ?
+            var tables = (room == ERoomType.TREASURY) ?
                     TREASURE :
                     COMMON;
             var loot = tables.get(random.nextInt(tables.size()));
-            level.setBlock(pos, chest.defaultBlockState()
-                    .setValue(BlockStateProperties.HORIZONTAL_FACING, facing), Block.UPDATE_CLIENTS);
+            level.setBlock(pos,
+                    chest.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing),
+                    Block.UPDATE_CLIENTS);
             RandomizableContainer.setBlockEntityLootTable(level, random, pos, loot);
         }
     }

@@ -16,7 +16,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEFeatures;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -24,25 +24,29 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class MausoleumPortal extends CatacombsPiece {
+public final class MausoleumPortal extends ACatacombsPiece {
     private static final int WIDTH = 22;
     private static final int HEIGHT = 14;
     private static final int DEPTH = 15;
     private static final int BRIDGE_Y = 7;
     private static final int ENTRANCE_X = 9;
     private static final BlockState LANTERN = Blocks.SEA_LANTERN.defaultBlockState();
-    private static final BlockState GLASS = Blocks.STAINED_GLASS.lime()
+    private static final BlockState GLASS = Blocks.STAINED_GLASS
+            .lime()
             .defaultBlockState();
-    private static final BlockState ARCH = Blocks.NETHER_BRICK_STAIRS.defaultBlockState()
+    private static final BlockState ARCH = Blocks.NETHER_BRICK_STAIRS
+            .defaultBlockState()
             .setValue(StairBlock.HALF, Half.TOP);
     private static final BlockState FRONT = ARCH.setValue(StairBlock.FACING, Direction.SOUTH);
     private static final BlockState BACK = ARCH.setValue(StairBlock.FACING, Direction.NORTH);
     private static final BlockState LEFT = ARCH.setValue(StairBlock.FACING, Direction.EAST);
     private static final BlockState RIGHT = ARCH.setValue(StairBlock.FACING, Direction.WEST);
 
-    static MausoleumPortal create(BlockPos landing, Direction direction) {
-        var box = BoundingBox.orientBox(landing.getX(), landing.getY(), landing.getZ(),
-                -ENTRANCE_X, -BRIDGE_Y, 0, WIDTH, HEIGHT, DEPTH, direction);
+    public static MausoleumPortal create(BlockPos landing, Direction direction) {
+        var box = BoundingBox.orientBox(
+                landing.getX(), landing.getY(), landing.getZ(),
+                -ENTRANCE_X, -BRIDGE_Y, 0,
+                WIDTH, HEIGHT, DEPTH, direction);
         return new MausoleumPortal(box, direction);
     }
 
@@ -54,13 +58,12 @@ public final class MausoleumPortal extends CatacombsPiece {
         super(GSEFeatures.MAUSOLEUM_PORTAL.get(), tag);
     }
 
-    int bridgeY() {
+    public int bridgeY() {
         return getWorldY(BRIDGE_Y);
     }
 
-    BlockPos portalCorner() {
-        return getWorldPos(10, BRIDGE_Y + 1, 13)
-                .immutable();
+    public BlockPos portalCorner() {
+        return getWorldPos(10, BRIDGE_Y + 1, 13).immutable();
     }
 
     @Override
@@ -99,8 +102,7 @@ public final class MausoleumPortal extends CatacombsPiece {
     }
 
     private void walls(WorldGenLevel level, BoundingBox bounds, RandomSource random, StoneBricks bricks) {
-        var water = GSEBlocks.BLIGHTWATER.get()
-                .defaultBlockState();
+        var water = GSEBlocks.BLIGHTWATER.get().defaultBlockState();
         fill(level, bounds, 2, 2, 2, 19, 3, 12, water);
         for (int x : new int[]{1, 20}) {
             generateBox(level, bounds, x, 2, 2, x, 12, 12, false, random, bricks);
@@ -109,9 +111,7 @@ public final class MausoleumPortal extends CatacombsPiece {
                 fill(level, bounds, x, 2, z, x, 12, z, NETHER_BRICK);
                 placeBlock(level, GLASS, x, 7, z, bounds);
                 placeBlock(level, water, x, 10, z, bounds);
-                int outsideX = x == 1
-                        ? 0
-                        : 21;
+                int outsideX = (x == 1) ? 0 : 21;
                 placeBlock(level, LANTERN, outsideX, 7, z, bounds);
             }
         }
@@ -124,9 +124,7 @@ public final class MausoleumPortal extends CatacombsPiece {
             for (int x : new int[]{5, 16}) {
                 placeBlock(level, GLASS, x, 7, z, bounds);
                 placeBlock(level, water, x, 10, z, bounds);
-                int outsideZ = z == 1
-                        ? 0
-                        : 14;
+                int outsideZ = (z == 1) ? 0 : 14;
                 placeBlock(level, LANTERN, x, 7, outsideZ, bounds);
             }
         }
@@ -215,4 +213,5 @@ public final class MausoleumPortal extends CatacombsPiece {
 
         fill(level, bounds, 10, 12, 3, 11, 12, 11, NETHERBRICK_SLAB_TOP);
     }
+
 }

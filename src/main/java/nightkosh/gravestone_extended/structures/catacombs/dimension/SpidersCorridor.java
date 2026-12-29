@@ -12,11 +12,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class SpidersCorridor {
-    private SpidersCorridor() {
-    }
+public final class SpidersCorridor {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 0, 3, 3, 11, AIR);
         for (int z = 0; z < 12; z += 4) {
             b.masonry(0, 0, 1 + z, 4, 0, 3 + z);
@@ -32,4 +30,5 @@ final class SpidersCorridor {
         b.place(GSEBlocks.SPAWNER_SPIDER.get()
                 .defaultBlockState(), 2, 1, 6);
     }
+
 }

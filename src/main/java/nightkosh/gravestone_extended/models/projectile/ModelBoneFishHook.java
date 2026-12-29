@@ -16,17 +16,17 @@ public class ModelBoneFishHook {//TODO extends ModelBase {
 //        this.textureWidth = 32;
 //        this.textureHeight = 32;
 //        this.hook = new ModelRenderer(this, 0, 0);
-//        this.hook.setRotationPoint(-0.5F, 8.0F, 0.0F);
-//        this.hook.addBox(0.0F, 0.0F, 0.0F, 1, 6, 1, 0.0F);
+//        this.hook.setRotationPoint(-0.5F, 8, 0);
+//        this.hook.addBox(0, 0, 0, 1, 6, 1, 0);
 //        this.skull = new ModelRenderer(this, 0, 0);
-//        this.skull.setRotationPoint(-4.0F, 0.0F, -4.0F);
-//        this.skull.addBox(0.0F, 0.0F, 0.0F, 8, 8, 8, 0.0F);
+//        this.skull.setRotationPoint(-4, 0, -4);
+//        this.skull.addBox(0, 0, 0, 8, 8, 8, 0);
 //        this.hook2 = new ModelRenderer(this, 0, 0);
 //        this.hook2.setRotationPoint(-0.5F, 13.5F, -2.5F);
-//        this.hook2.addBox(0.0F, 0.0F, 0.0F, 1, 1, 3, 0.0F);
+//        this.hook2.addBox(0, 0, 0, 1, 1, 3, 0);
 //        this.hook4 = new ModelRenderer(this, 0, 0);
-//        this.hook4.setRotationPoint(-0.5F, 12.0F, -3.0F);
-//        this.hook4.addBox(0.0F, 0.0F, 0.0F, 1, 2, 1, 0.0F);
+//        this.hook4.setRotationPoint(-0.5F, 12, -3);
+//        this.hook4.addBox(0, 0, 0, 1, 2, 1, 0);
 //    }
 //
 //    public void render() {

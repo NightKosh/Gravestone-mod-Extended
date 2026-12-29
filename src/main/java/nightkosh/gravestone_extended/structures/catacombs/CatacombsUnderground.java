@@ -12,7 +12,7 @@ import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,9 +38,6 @@ public final class CatacombsUnderground {
                 Codec.BOOL.fieldOf("checked").forGetter(Construction::checked),
                 Codec.INT.fieldOf("next").forGetter(Construction::next))
                 .apply(instance, Construction::new));
-    }
-
-    private CatacombsUnderground() {
     }
 
     public static void build(ServerLevel surface, BlockPos entrance, Direction direction) {
@@ -108,7 +105,7 @@ public final class CatacombsUnderground {
                 if (next == 0 || rooms.get(next - 1).level() != room.level()) {
                     LOGGER.info("Starting catacombs level {} at {}", room.level(), room.entrance());
                 }
-                if (room.type() == RoomType.PORTAL) {
+                if (room.type() == ERoomType.PORTAL) {
                     var exit = job.entrance().atY(GSEDimensions.CATACOMBS_EXIT_Y);
                     if (!CatacombsPortal.create(level, exit, room.forward())) {
                         LOGGER.warn("Cannot place catacombs portal at {}", exit);

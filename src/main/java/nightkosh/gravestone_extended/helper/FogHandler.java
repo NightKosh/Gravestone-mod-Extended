@@ -22,7 +22,7 @@ import nightkosh.gravestone_extended.core.GSEDimensions;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class FogHandler {
+public final class FogHandler {
 
     private static final int GRAVES_RANGE = 30;
     private static final int GRAVES_RANGE_SQ = GRAVES_RANGE * GRAVES_RANGE;

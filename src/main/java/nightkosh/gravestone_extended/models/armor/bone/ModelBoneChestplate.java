@@ -10,9 +10,6 @@ import net.minecraft.world.item.equipment.ArmorType;
 public final class ModelBoneChestplate {
     public static final ModelLayerLocation LAYER = BoneArmorExtension.layer(ArmorType.CHESTPLATE);
 
-    private ModelBoneChestplate() {
-    }
-
     public static LayerDefinition createLayerDefinition() {
         var mesh = BoneArmorExtension.emptyMesh();
         var root = mesh.getRoot();
@@ -21,7 +18,7 @@ public final class ModelBoneChestplate {
                 .addOrReplaceChild("skullRight",
                         CubeListBuilder.create()
                                 .texOffs(0, 0)
-                                .addBox(-4.3F, -2.8F, -3.0F, 6, 4, 6),
+                                .addBox(-4.3F, -2.8F, -3, 6, 4, 6),
                         PartPose.ZERO);
         skullRight.addOrReplaceChild("teethRight",
                 CubeListBuilder.create()
@@ -31,7 +28,7 @@ public final class ModelBoneChestplate {
         skullRight.addOrReplaceChild("horn11",
                 CubeListBuilder.create()
                         .texOffs(28, 0)
-                        .addBox(-3.4F, -5.0F, 0.6F, 2, 2, 2),
+                        .addBox(-3.4F, -5, 0.6F, 2, 2, 2),
                 PartPose.rotation(0, 0, -0.385F));
         skullRight.addOrReplaceChild("horn12",
                 CubeListBuilder.create()
@@ -46,7 +43,7 @@ public final class ModelBoneChestplate {
         skullRight.addOrReplaceChild("horn21",
                 CubeListBuilder.create()
                         .texOffs(28, 0)
-                        .addBox(-3.4F, -5.0F, -2.7F, 2, 2, 2),
+                        .addBox(-3.4F, -5, -2.7F, 2, 2, 2),
                 PartPose.rotation(0, 0, -0.385F));
         skullRight.addOrReplaceChild("horn22",
                 CubeListBuilder.create()
@@ -61,26 +58,26 @@ public final class ModelBoneChestplate {
         skullRight.addOrReplaceChild("armRight",
                 CubeListBuilder.create()
                         .texOffs(48, 0)
-                        .addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.2F)),
+                        .addBox(-3, -2, -2, 4, 12, 4, new CubeDeformation(0.2F)),
                 PartPose.ZERO);
         skullRight.addOrReplaceChild("gloveRight",
                 CubeListBuilder.create()
                         .texOffs(22, 9)
                         .mirror()
-                        .addBox(-3.6F, 6.0F, -2.5F, 5, 5, 5),
+                        .addBox(-3.6F, 6, -2.5F, 5, 5, 5),
                 PartPose.ZERO);
 
         var armLeft = root.getChild("left_arm")
                 .addOrReplaceChild("armLeft",
                         CubeListBuilder.create()
                                 .texOffs(48, 0)
-                                .addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, new CubeDeformation(0.20F)),
+                                .addBox(-1, -2, -2, 4, 12, 4, new CubeDeformation(0.20F)),
                         PartPose.ZERO);
         armLeft.addOrReplaceChild("armPlate11",
                 CubeListBuilder.create()
                         .texOffs(0, 12)
                         .mirror()
-                        .addBox(-0.9F, -3.8F, -2.0F, 3, 1, 4),
+                        .addBox(-0.9F, -3.8F, -2, 3, 1, 4),
                 PartPose.rotation(-0.558F, 0, 0));
         armLeft.addOrReplaceChild("armPlate12",
                 CubeListBuilder.create()
@@ -97,12 +94,12 @@ public final class ModelBoneChestplate {
         armLeft.addOrReplaceChild("armPlate21",
                 CubeListBuilder.create()
                         .texOffs(0, 12)
-                        .addBox(-0.9F, -4.0F, -2.2F, 3, 1, 4),
+                        .addBox(-0.9F, -4, -2.2F, 3, 1, 4),
                 PartPose.rotation(0.558F, 0, 0));
         armLeft.addOrReplaceChild("armPlate22",
                 CubeListBuilder.create()
                         .texOffs(0, 18)
-                        .addBox(0.7F, -3.9F, -2.0F, 2, 1, 4),
+                        .addBox(0.7F, -3.9F, -2, 2, 1, 4),
                 PartPose.rotation(0.558F, 0, 0.349F));
         armLeft.addOrReplaceChild("armPlate23",
                 CubeListBuilder.create()
@@ -112,14 +109,14 @@ public final class ModelBoneChestplate {
         armLeft.addOrReplaceChild("gloveLeft",
                 CubeListBuilder.create()
                         .texOffs(22, 9)
-                        .addBox(-1.4F, 6.0F, -2.5F, 5, 5, 5),
+                        .addBox(-1.4F, 6, -2.5F, 5, 5, 5),
                 PartPose.ZERO);
 
         var body = root.getChild("body")
                 .addOrReplaceChild("body",
                         CubeListBuilder.create()
                                 .texOffs(40, 16)
-                                .addBox(-4.0F, 0, -2.0F, 8, 12, 4, new CubeDeformation(0.15F)),
+                                .addBox(-4, 0, -2, 8, 12, 4, new CubeDeformation(0.15F)),
                         PartPose.ZERO);
         body.addOrReplaceChild("rib0",
                 CubeListBuilder.create()
@@ -129,45 +126,45 @@ public final class ModelBoneChestplate {
         body.addOrReplaceChild("rib11",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
-                        .addBox(0, 0.2F, -3.0F, 5, 1, 1),
+                        .addBox(0, 0.2F, -3, 5, 1, 1),
                 PartPose.rotation(0, 0, -0.09774593461356461F));
         body.addOrReplaceChild("rib12",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
-                        .addBox(-0.2F, 1.5F, -3.0F, 5, 1, 1),
+                        .addBox(-0.2F, 1.5F, -3, 5, 1, 1),
                 PartPose.rotation(-0.008994344241520959F, 0, -0.08726646259971647F));
         body.addOrReplaceChild("rib13",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
-                        .addBox(-0.3F, 2.8F, -3.0F, 5, 1, 1),
+                        .addBox(-0.3F, 2.8F, -3, 5, 1, 1),
                 PartPose.rotation(0, 0, -0.08726646259971647F));
         body.addOrReplaceChild("rib14",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
-                        .addBox(-0.4F, 4.1F, -3.0F, 5, 1, 1),
+                        .addBox(-0.4F, 4.1F, -3, 5, 1, 1),
                 PartPose.rotation(0, 0, -0.08726646259971647F));
         body.addOrReplaceChild("rib15",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
-                        .addBox(1.4F, 5.4F, -3.0F, 3, 1, 1),
+                        .addBox(1.4F, 5.4F, -3, 3, 1, 1),
                 PartPose.rotation(0, 0, -0.08726646259971647F));
         body.addOrReplaceChild("rib21",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
                         .mirror()
-                        .addBox(-4.8F, 0.2F, -3.0F, 5, 1, 1),
+                        .addBox(-4.8F, 0.2F, -3, 5, 1, 1),
                 PartPose.rotation(0, 0, 0.08726646259971647F));
         body.addOrReplaceChild("rib22",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
                         .mirror()
-                        .addBox(-4.6F, 1.5F, -3.0F, 5, 1, 1),
+                        .addBox(-4.6F, 1.5F, -3, 5, 1, 1),
                 PartPose.rotation(0, 0, 0.08726646259971647F));
         body.addOrReplaceChild("rib23",
                 CubeListBuilder.create()
                         .texOffs(27, 20)
                         .mirror()
-                        .addBox(-4.5F, 2.8F, -3.0F, 5, 1, 1),
+                        .addBox(-4.5F, 2.8F, -3, 5, 1, 1),
                 PartPose.rotation(0, 0, 0.08726646259971647F));
         body.addOrReplaceChild("rib24",
                 CubeListBuilder.create()
@@ -358,4 +355,5 @@ public final class ModelBoneChestplate {
                 PartPose.rotation(0, 0.7853981633974483F, 0));
         return LayerDefinition.create(mesh, 64, 32);
     }
+
 }

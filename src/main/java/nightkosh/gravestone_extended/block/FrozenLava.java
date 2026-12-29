@@ -47,6 +47,7 @@ public class FrozenLava extends Block {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
+
     public FrozenLava() {
         this(Properties.of()
                 .setId(GSEBlocks.FROZEN_LAVA_RK)
@@ -66,7 +67,6 @@ public class FrozenLava extends Block {
 
         super.stepOn(level, pos, state, entity);
     }
-
 
     @Override
     public void onPlace(@Nonnull BlockState state, Level level, @Nonnull BlockPos blockPos,

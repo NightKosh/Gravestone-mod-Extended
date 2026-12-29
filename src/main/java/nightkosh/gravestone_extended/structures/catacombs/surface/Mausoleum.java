@@ -15,7 +15,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEFeatures;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -23,7 +23,7 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class Mausoleum extends CatacombsPiece {
+public final class Mausoleum extends ACatacombsPiece {
     private static final int HEIGHT = 9;
 
     public Mausoleum(int x, int floor, int z, Direction direction) {
@@ -87,8 +87,7 @@ public final class Mausoleum extends CatacombsPiece {
         generateBox(level, bounds, 11, 0, 6, 11, 4, 7, false, random, stoneBricks);
         generateBox(level, bounds, 11, 0, 9, 11, 4, 10, false, random, stoneBricks);
 
-        fill(level, bounds, 6, 0, 2, 7, 0, 2, GSEBlocks.NIGHT_STONE.get()
-                .defaultBlockState());
+        fill(level, bounds, 6, 0, 2, 7, 0, 2, GSEBlocks.NIGHT_STONE.get().defaultBlockState());
 
         // brick columns
         generateBox(level, bounds, 5, 1, 5, 5, 4, 5, false, random, stoneBricks);
@@ -169,4 +168,5 @@ public final class Mausoleum extends CatacombsPiece {
     public CatacombsEntrance descent(RandomSource random) {
         return CatacombsEntrance.create(getWorldPos(5, 0, 5), getOrientation(), random);
     }
+
 }

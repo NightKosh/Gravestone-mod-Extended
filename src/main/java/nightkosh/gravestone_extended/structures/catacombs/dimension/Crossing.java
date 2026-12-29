@@ -19,7 +19,7 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class Crossing {
+public final class Crossing {
 
     private static List<DeferredHolder<Block, Block>> SPAWNERS = List.of(
             GSEBlocks.SPAWNER_SKELETON,
@@ -32,10 +32,7 @@ final class Crossing {
             GSEBlocks.SPAWNER_DROWNED,
             GSEBlocks.SPAWNER_PIGLIN);
 
-    private Crossing() {
-    }
-
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 11, 4, 11, AIR);
         for (int y : new int[]{0, 5}) {
             var grid = (y == 0) ?

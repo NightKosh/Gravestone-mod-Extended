@@ -9,4 +9,5 @@ import nightkosh.gravestone_extended.item.tools.IBoneTool;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public interface IBoneShovel extends IBoneTool {
+    //TODO remove??
 }

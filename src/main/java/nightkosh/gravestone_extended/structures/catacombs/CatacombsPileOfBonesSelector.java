@@ -17,9 +17,6 @@ public final class CatacombsPileOfBonesSelector {
     private static final float GENERATION_CHANCE = 0.35F;
     private static final int SKULL_CHANCE_DENOMINATOR = 30;
 
-    private CatacombsPileOfBonesSelector() {
-    }
-
     public static boolean shouldPlace(RandomSource random) {
         return random.nextFloat() <= GENERATION_CHANCE;
     }

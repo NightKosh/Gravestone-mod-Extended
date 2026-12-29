@@ -50,7 +50,6 @@ public class PortalCatacombs extends NetherPortalBlock {
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks,
                                      BlockPos pos, Direction direction, BlockPos neighborPos,
                                      BlockState neighbor, RandomSource random) {
-        // The mausoleum frame is nether brick, so vanilla obsidian validation does not apply.
         return state;
     }
 

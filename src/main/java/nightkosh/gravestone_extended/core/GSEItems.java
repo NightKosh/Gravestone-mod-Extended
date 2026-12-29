@@ -7,12 +7,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import com.mojang.serialization.Codec;
-import net.minecraft.core.BlockPos;
-import java.util.Map;
 import nightkosh.gravestone_extended.core.GSEMaterials.BoneArmorTier;
 import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
 import nightkosh.gravestone_extended.item.CemeteryKey;
@@ -20,32 +16,32 @@ import nightkosh.gravestone_extended.item.Corpse;
 import nightkosh.gravestone_extended.item.EnchantedSkeletonSkull;
 import nightkosh.gravestone_extended.item.EnchantedWitherSkull;
 import nightkosh.gravestone_extended.item.FrozenMirror;
-import nightkosh.gravestone_extended.item.armor.bone.ItemBoneHelmet;
-import nightkosh.gravestone_extended.item.armor.bone.ItemBoneChestplate;
-import nightkosh.gravestone_extended.item.armor.bone.ItemBoneLeggings;
-import nightkosh.gravestone_extended.item.armor.bone.ItemBoneBoots;
+import nightkosh.gravestone_extended.item.armor.bone.BoneHelmet;
+import nightkosh.gravestone_extended.item.armor.bone.BoneChestplate;
+import nightkosh.gravestone_extended.item.armor.bone.BoneLeggings;
+import nightkosh.gravestone_extended.item.armor.bone.BoneBoots;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingBoots;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingChestplate;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingHelmet;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingLeggings;
-import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyHelmet;
-import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyChestplate;
-import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyLeggings;
-import nightkosh.gravestone_extended.item.armor.mummy_costume.ItemMummyBoots;
-import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingHelmet;
-import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingChestplate;
-import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingLeggings;
-import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.ItemSwampThingBoots;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.MummyHelmet;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.MummyChestplate;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.MummyLeggings;
+import nightkosh.gravestone_extended.item.armor.mummy_costume.MummyBoots;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.SwampThingHelmet;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.SwampThingChestplate;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.SwampThingLeggings;
+import nightkosh.gravestone_extended.item.armor.swamp_thing_costume.SwampThingBoots;
 import nightkosh.gravestone_extended.item.compass.EnderSkull;
 import nightkosh.gravestone_extended.item.compass.ImpSkull;
 import nightkosh.gravestone_extended.item.compass.SlimeChunk;
-import nightkosh.gravestone_extended.item.tools.ItemBoneFishingPole;
-import nightkosh.gravestone_extended.item.tools.ItemWitheredFishingPole;
-import nightkosh.gravestone_extended.item.weapon.ItemBoneSword;
-import nightkosh.gravestone_extended.item.tools.pickaxe.ItemBonePickaxe;
-import nightkosh.gravestone_extended.item.tools.axe.ItemBoneAxe;
-import nightkosh.gravestone_extended.item.tools.shovel.ItemBoneShovel;
-import nightkosh.gravestone_extended.item.tools.hoe.ItemBoneHoe;
+import nightkosh.gravestone_extended.item.tools.BoneFishingPole;
+import nightkosh.gravestone_extended.item.tools.WitheredFishingPole;
+import nightkosh.gravestone_extended.item.weapon.BoneSword;
+import nightkosh.gravestone_extended.item.tools.pickaxe.BonePickaxe;
+import nightkosh.gravestone_extended.item.tools.axe.BoneAxe;
+import nightkosh.gravestone_extended.item.tools.shovel.BoneShovel;
+import nightkosh.gravestone_extended.item.tools.hoe.BoneHoe;
 import nightkosh.gravestone_extended.item.weapon.BoneShield;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
@@ -62,66 +58,66 @@ public class GSEItems {
             DeferredRegister.create(Registries.ITEM, GSEModInfo.ID);
 
     public static final DeferredHolder<Item, Item> BONE_SWORD =
-            ITEMS_REGISTER.register("bone_sword", () -> new ItemBoneSword());
+            ITEMS_REGISTER.register("bone_sword", () -> new BoneSword());
     public static final DeferredHolder<Item, Item> BONE_PICKAXE =
-            ITEMS_REGISTER.register("bone_pickaxe", () -> new ItemBonePickaxe());
+            ITEMS_REGISTER.register("bone_pickaxe", () -> new BonePickaxe());
     public static final DeferredHolder<Item, Item> BONE_AXE =
-            ITEMS_REGISTER.register("bone_axe", () -> new ItemBoneAxe());
+            ITEMS_REGISTER.register("bone_axe", () -> new BoneAxe());
     public static final DeferredHolder<Item, Item> BONE_SHOVEL =
-            ITEMS_REGISTER.register("bone_shovel", () -> new ItemBoneShovel());
+            ITEMS_REGISTER.register("bone_shovel", () -> new BoneShovel());
     public static final DeferredHolder<Item, Item> BONE_HOE =
-            ITEMS_REGISTER.register("bone_hoe", () -> new ItemBoneHoe());
+            ITEMS_REGISTER.register("bone_hoe", () -> new BoneHoe());
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_SWORD =
-            ITEMS_REGISTER.register("netherite_bone_sword", () -> new ItemBoneSword(BoneToolTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_sword", () -> new BoneSword(BoneToolTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_PICKAXE =
-            ITEMS_REGISTER.register("netherite_bone_pickaxe", () -> new ItemBonePickaxe(BoneToolTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_pickaxe", () -> new BonePickaxe(BoneToolTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_AXE =
-            ITEMS_REGISTER.register("netherite_bone_axe", () -> new ItemBoneAxe(BoneToolTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_axe", () -> new BoneAxe(BoneToolTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_SHOVEL =
-            ITEMS_REGISTER.register("netherite_bone_shovel", () -> new ItemBoneShovel(BoneToolTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_shovel", () -> new BoneShovel(BoneToolTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_HOE =
-            ITEMS_REGISTER.register("netherite_bone_hoe", () -> new ItemBoneHoe(BoneToolTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_hoe", () -> new BoneHoe(BoneToolTier.NETHERITE));
 
     public static final DeferredHolder<Item, Item> BONE_SHIELD = ITEMS_REGISTER.register("bone_shield", BoneShield::new);
 
-    public static final DeferredHolder<Item, Item> BONE_FISHING_POLE = ITEMS_REGISTER.register("fishing_pole_bone", ItemBoneFishingPole::new);
-    public static final DeferredHolder<Item, Item> WITHERED_FISHING_POLE = ITEMS_REGISTER.register("fishing_pole_withered", ItemWitheredFishingPole::new);
+    public static final DeferredHolder<Item, Item> BONE_FISHING_POLE = ITEMS_REGISTER.register("fishing_pole_bone", BoneFishingPole::new);
+    public static final DeferredHolder<Item, Item> WITHERED_FISHING_POLE = ITEMS_REGISTER.register("fishing_pole_withered", WitheredFishingPole::new);
 
     public static final DeferredHolder<Item, Item> BONE_HELMET =
-            ITEMS_REGISTER.register("bone_helmet", () -> new ItemBoneHelmet(BoneArmorTier.BASIC));
+            ITEMS_REGISTER.register("bone_helmet", () -> new BoneHelmet(BoneArmorTier.BASIC));
     public static final DeferredHolder<Item, Item> BONE_CHESTPLATE =
-            ITEMS_REGISTER.register("bone_chestplate", () -> new ItemBoneChestplate(BoneArmorTier.BASIC));
+            ITEMS_REGISTER.register("bone_chestplate", () -> new BoneChestplate(BoneArmorTier.BASIC));
     public static final DeferredHolder<Item, Item> BONE_LEGGINGS =
-            ITEMS_REGISTER.register("bone_leggings", () -> new ItemBoneLeggings(BoneArmorTier.BASIC));
+            ITEMS_REGISTER.register("bone_leggings", () -> new BoneLeggings(BoneArmorTier.BASIC));
     public static final DeferredHolder<Item, Item> BONE_BOOTS =
-            ITEMS_REGISTER.register("bone_boots", () -> new ItemBoneBoots(BoneArmorTier.BASIC));
+            ITEMS_REGISTER.register("bone_boots", () -> new BoneBoots(BoneArmorTier.BASIC));
 
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_HELMET =
-            ITEMS_REGISTER.register("netherite_bone_helmet", () -> new ItemBoneHelmet(BoneArmorTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_helmet", () -> new BoneHelmet(BoneArmorTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_CHESTPLATE =
-            ITEMS_REGISTER.register("netherite_bone_chestplate", () -> new ItemBoneChestplate(BoneArmorTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_chestplate", () -> new BoneChestplate(BoneArmorTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_LEGGINGS =
-            ITEMS_REGISTER.register("netherite_bone_leggings", () -> new ItemBoneLeggings(BoneArmorTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_leggings", () -> new BoneLeggings(BoneArmorTier.NETHERITE));
     public static final DeferredHolder<Item, Item> NETHERITE_BONE_BOOTS =
-            ITEMS_REGISTER.register("netherite_bone_boots", () -> new ItemBoneBoots(BoneArmorTier.NETHERITE));
+            ITEMS_REGISTER.register("netherite_bone_boots", () -> new BoneBoots(BoneArmorTier.NETHERITE));
 
     public static final DeferredHolder<Item, Item> MUMMY_HELMET =
-            ITEMS_REGISTER.register("mummy_helmet", ItemMummyHelmet::new);
+            ITEMS_REGISTER.register("mummy_helmet", MummyHelmet::new);
     public static final DeferredHolder<Item, Item> MUMMY_CHESTPLATE =
-            ITEMS_REGISTER.register("mummy_chestplate", ItemMummyChestplate::new);
+            ITEMS_REGISTER.register("mummy_chestplate", MummyChestplate::new);
     public static final DeferredHolder<Item, Item> MUMMY_LEGGINGS =
-            ITEMS_REGISTER.register("mummy_leggings", ItemMummyLeggings::new);
+            ITEMS_REGISTER.register("mummy_leggings", MummyLeggings::new);
     public static final DeferredHolder<Item, Item> MUMMY_BOOTS =
-            ITEMS_REGISTER.register("mummy_boots", ItemMummyBoots::new);
+            ITEMS_REGISTER.register("mummy_boots", MummyBoots::new);
 
     public static final DeferredHolder<Item, Item> SWAMP_THING_HELMET =
-            ITEMS_REGISTER.register("swamp_thing_helmet", ItemSwampThingHelmet::new);
+            ITEMS_REGISTER.register("swamp_thing_helmet", SwampThingHelmet::new);
     public static final DeferredHolder<Item, Item> SWAMP_THING_CHESTPLATE =
-            ITEMS_REGISTER.register("swamp_thing_chestplate", ItemSwampThingChestplate::new);
+            ITEMS_REGISTER.register("swamp_thing_chestplate", SwampThingChestplate::new);
     public static final DeferredHolder<Item, Item> SWAMP_THING_LEGGINGS =
-            ITEMS_REGISTER.register("swamp_thing_leggings", ItemSwampThingLeggings::new);
+            ITEMS_REGISTER.register("swamp_thing_leggings", SwampThingLeggings::new);
     public static final DeferredHolder<Item, Item> SWAMP_THING_BOOTS =
-            ITEMS_REGISTER.register("swamp_thing_boots", ItemSwampThingBoots::new);
+            ITEMS_REGISTER.register("swamp_thing_boots", SwampThingBoots::new);
 
     public static final DeferredHolder<Item, Item> DIVING_HELMET = ITEMS_REGISTER.register("diving_helmet", DivingHelmet::new);
     public static final DeferredHolder<Item, Item> DIVING_CHESTPLATE = ITEMS_REGISTER.register("diving_chestplate", DivingChestplate::new);

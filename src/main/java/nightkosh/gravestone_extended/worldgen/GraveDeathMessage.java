@@ -32,10 +32,9 @@ public final class GraveDeathMessage {
 
     // Intentionally shared until process restart. In the uncommon case of switching worlds with
     // different damage-type datapacks, messages still use the first world's snapshot.
-    // Store message keys and static entity types, not holders or references to a world's registry.
     private static volatile CauseCache causeCache;
 
-    record Inscription(Component message, boolean burned) {
+    public record Inscription(Component message, boolean burned) {
     }
 
     private record Cause(String translationKey, List<EntityType<?>> attackers, boolean burned) {
@@ -74,21 +73,17 @@ public final class GraveDeathMessage {
             Map.entry(DamageTypes.PLAYER_EXPLOSION, List.of(EntityTypes.CREEPER))
     );
 
-    private GraveDeathMessage() {
-    }
-
     public static Component create(HolderLookup.Provider registries, RandomSource random, Component victimName) {
         return inscription(registries, random, victimName)
                 .message();
     }
 
-    static Inscription inscription(HolderLookup.Provider registries, RandomSource random, Component victimName) {
+    public static Inscription inscription(HolderLookup.Provider registries, RandomSource random, Component victimName) {
         boolean burned = false;
         var candidates = getCauseCache(registries);
         Component message;
-        if (candidates.mobCauses()
-                .isEmpty() && candidates.otherCauses()
-                .isEmpty()) {
+        if (candidates.mobCauses().isEmpty() &&
+                candidates.otherCauses().isEmpty()) {
             // Remain readable even if a datapack has replaced all usable vanilla definitions.
             message = Component.translatable(GENERIC_DEATH, victimName);
         } else {
@@ -103,8 +98,6 @@ public final class GraveDeathMessage {
                         attackers.get(random.nextInt(attackers.size())).getDescription());
             }
         }
-        // Base DamageSource message variants only: no CombatTracker history or named-weapon .item variants.
-        // Store untranslated components; every client renders them in its own language.
         return new Inscription(message, burned);
     }
 
@@ -119,13 +112,12 @@ public final class GraveDeathMessage {
                             .listElements()
                             .filter(GraveDeathMessage::isSupported)
                             .sorted(Comparator.comparing(GraveDeathMessage::identifier))
-                            .map(holder -> new Cause("death.attack." + holder.value()
-                                    .msgId(),
+                            .map(holder -> new Cause("death.attack." + holder.value().msgId(),
                                     ATTACKERS.getOrDefault(holder.key(), List.of()),
-                                    holder.is(DamageTypes.IN_FIRE) || holder.is(DamageTypes.ON_FIRE) ||
+                                    holder.is(DamageTypes.IN_FIRE) ||
+                                            holder.is(DamageTypes.ON_FIRE) ||
                                             holder.is(DamageTypes.LAVA)))
-                            .collect(Collectors.partitioningBy(cause -> !cause.attackers()
-                                    .isEmpty()));
+                            .collect(Collectors.partitioningBy(cause -> !cause.attackers().isEmpty()));
                     cached = new CauseCache(List.copyOf(groups.get(true)), List.copyOf(groups.get(false)));
                     causeCache = cached;
                 }
@@ -144,7 +136,7 @@ public final class GraveDeathMessage {
             selectedGroup = mobCauses;
         } else {
             // Choose the group first so its probability does not depend on the number of damage types.
-            selectedGroup = random.nextDouble() < MOB_DEATH_CHANCE ?
+            selectedGroup = (random.nextDouble() < MOB_DEATH_CHANCE) ?
                     mobCauses :
                     otherCauses;
         }
@@ -152,8 +144,7 @@ public final class GraveDeathMessage {
     }
 
     private static boolean isSupported(Holder.Reference<DamageType> holder) {
-        var id = holder.key()
-                .identifier();
+        var id = holder.key().identifier();
         var type = holder.value();
         var messageType = type.deathMessageType();
         // FALL_VARIANTS has a usable basic death.attack.fall message; special fall histories are not generated.

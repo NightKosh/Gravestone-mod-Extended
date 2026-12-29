@@ -24,8 +24,8 @@ import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPileOfBonesSelector;
 import nightkosh.gravestone_extended.core.GSELootTables;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsBaseComponent;
 
 import java.util.List;
 
@@ -69,7 +69,7 @@ public final class RoomBuilder {
     static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private final ServerLevel level;
     private final Room room;
-    private final RoomType type;
+    private final ERoomType type;
     private final RandomSource random;
     private final Direction right;
     private final int radius;
@@ -83,7 +83,7 @@ public final class RoomBuilder {
         radius = type.width / 2;
     }
 
-    boolean fits() {
+    public boolean fits() {
         var box = room.bounds();
         var border = level.getWorldBorder();
         return border.isWithinBounds(box.minX(), box.minZ()) &&
@@ -112,7 +112,7 @@ public final class RoomBuilder {
     }
 
     // Local x is measured from the passage center, y from the entrance floor.
-    void set(int x, int y, int z, BlockState state) {
+    public void set(int x, int y, int z, BlockState state) {
         level.setBlock(position(x, y, z), state, Block.UPDATE_CLIENTS);
     }
 
@@ -150,7 +150,7 @@ public final class RoomBuilder {
         for (int x = -1; x <= 1; x++) {
             for (int y = 1; y <= DOOR_HEIGHT; y++) {
                 // The treasury is a dead end hidden behind a single breakable wall.
-                if (type != RoomType.TREASURY) {
+                if (type != ERoomType.TREASURY) {
                     set(x, y, 0, AIR);
                 }
                 if (clearPreviousRow) {
@@ -161,18 +161,18 @@ public final class RoomBuilder {
     }
 
     // Legacy plans measure from the left edge and the lowest layer of the room.
-    RandomSource randomAt(int x, int y, int z) {
+    public RandomSource randomAt(int x, int y, int z) {
         return RandomSource.create(level.getSeed())
                 .forkPositional()
                 .at(position(x - radius, y - type.belowFloor, z));
     }
 
-    void chest(int x, int y, int z, Direction facing) {
+    public void chest(int x, int y, int z, Direction facing) {
         var pos = position(x - radius, y - type.belowFloor, z);
         CatacombsChest.place(level, pos, facing, type, randomAt(x, y, z));
     }
 
-    void dispenser(int x, int y, int z, Direction facing) {
+    public void dispenser(int x, int y, int z, Direction facing) {
         var pos = position(x - radius, y - type.belowFloor, z);
         var state = Blocks.DISPENSER.defaultBlockState()
                 .setValue(DispenserBlock.FACING, facing);
@@ -181,7 +181,7 @@ public final class RoomBuilder {
         RandomizableContainer.setBlockEntityLootTable(level, randomAt(x, y, z), pos, loot);
     }
 
-    void spawner(int x, int y, int z, EntityType<?> mob) {
+    public void spawner(int x, int y, int z, EntityType<?> mob) {
         var pos = position(x - radius, y - type.belowFloor, z);
         var state = Blocks.SPAWNER.defaultBlockState();
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
@@ -191,22 +191,22 @@ public final class RoomBuilder {
         }
     }
 
-    void statue(int x, int y, int z, Direction facing) {
+    public void statue(int x, int y, int z, Direction facing) {
         var pos = position(x - radius, y - type.belowFloor, z);
         GeneratedStatue.place(level, pos, facing, type);
     }
 
-    void grave(int x, int y, int z, Direction facing, EnumGraveTypeByEntity pool, GraveContentType content) {
+    public void grave(int x, int y, int z, Direction facing, EnumGraveTypeByEntity pool, GraveContentType content) {
         var pos = position(x - radius, y - type.belowFloor, z);
         var center = room.entrance().relative(room.forward(), type.length / 2);
         SingleGraveFeature.placeInStructure(level, pos, facing, pool, content, center);
     }
 
-    void place(BlockState state, int x, int y, int z) {
+    public void place(BlockState state, int x, int y, int z) {
         set(x - radius, y - type.belowFloor, z, state);
     }
 
-    void fill(int x0, int y0, int z0, int x1, int y1, int z1, BlockState state) {
+    public void fill(int x0, int y0, int z0, int x1, int y1, int z1, BlockState state) {
         for (int y = y0; y <= y1; y++) {
             for (int x = x0; x <= x1; x++) {
                 for (int z = z0; z <= z1; z++) {
@@ -216,7 +216,7 @@ public final class RoomBuilder {
         }
     }
 
-    void masonry(int x0, int y0, int z0, int x1, int y1, int z1) {
+    public void masonry(int x0, int y0, int z0, int x1, int y1, int z1) {
         for (int y = y0; y <= y1; y++) {
             for (int x = x0; x <= x1; x++) {
                 for (int z = z0; z <= z1; z++) {
@@ -227,7 +227,7 @@ public final class RoomBuilder {
     }
 
     // Decorate last so webs, graves, chests and other fixtures keep their original positions.
-    void bonePiles(int x0, int z0, int x1, int z1) {
+    public void bonePiles(int x0, int z0, int x1, int z1) {
         if (GSEConfigs.GENERATE_PILES_OF_BONES.get()) {
             for (int x = x0; x <= x1; x++) {
                 for (int z = z0; z <= z1; z++) {
@@ -240,9 +240,9 @@ public final class RoomBuilder {
         }
     }
 
-    void webs(int x0, int y0, int z0, int x1, int y1, int z1) {
-        float chance = CatacombsBaseComponent.WEB_GENERATION_CHANCE;
-        if (type == RoomType.SPIDERS_CORRIDOR) {
+    public void webs(int x0, int y0, int z0, int x1, int y1, int z1) {
+        float chance = ACatacombsBaseComponent.WEB_GENERATION_CHANCE;
+        if (type == ERoomType.SPIDERS_CORRIDOR) {
             chance += EXTRA_SPIDER_WEBS;
         }
         for (int y = y0; y <= y1; y++) {
@@ -256,21 +256,21 @@ public final class RoomBuilder {
         }
     }
 
-    Direction forward() {
+    public Direction forward() {
         return room.forward();
     }
 
-    Direction right() {
+    public Direction right() {
         return right;
     }
 
-    BlockState stair(Direction facing, Half half) {
+    public BlockState stair(Direction facing, Half half) {
         return Blocks.NETHER_BRICK_STAIRS.defaultBlockState()
                 .setValue(StairBlock.FACING, facing)
                 .setValue(StairBlock.HALF, half);
     }
 
-    void trim(int x, int y, int z, Half half) {
+    public void trim(int x, int y, int z, Half half) {
         for (int dx = -1; dx <= 1; dx++) {
             place(stair(forward(), half), x + dx, y, z - 1);
             place(stair(forward().getOpposite(), half), x + dx, y, z + 1);
@@ -279,17 +279,17 @@ public final class RoomBuilder {
         place(stair(right.getOpposite(), half), x + 1, y, z);
     }
 
-    BlockState valuable() {
+    public BlockState valuable() {
         return VALUABLES[random.nextInt(VALUABLES.length)].defaultBlockState();
     }
 
-    boolean roll(int percent) {
+    public boolean roll(int percent) {
         return random.nextInt(100) < percent;
     }
 
-    BlockState masonry() {
+    public BlockState masonry() {
         if (room.level() < BONE_LEVEL) {
-            return CatacombsPiece.stoneBrick(random);
+            return ACatacombsPiece.stoneBrick(random);
         }
         boolean skull = random.nextInt(SKULL_FREQUENCY) == 0;
         int roll = random.nextInt(100);
@@ -305,7 +305,7 @@ public final class RoomBuilder {
         var block = skull ?
                 GSEBlocks.BONE_BLOCK_SKULL :
                 GSEBlocks.BONE_BLOCK;
-        return block.get()
-                .defaultBlockState();
+        return block.get().defaultBlockState();
     }
+
 }

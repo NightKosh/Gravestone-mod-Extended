@@ -6,7 +6,7 @@ package nightkosh.gravestone_extended.renderer.item;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class TEISRCorpse {//TODOextends TileEntityItemStackRenderer {
+public class TEISRCorpse {//TODO extends TileEntityItemStackRenderer {
 
 //    public static void renderCorpseOnAltar(ItemStack item, double x, double y, double z, float ticks) {
 //        if (item != null) {

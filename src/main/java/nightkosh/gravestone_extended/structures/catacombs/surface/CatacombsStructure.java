@@ -51,8 +51,7 @@ public final class CatacombsStructure extends Structure {
         var hall = stairs.portalHall();
         // Keep the entire hall in bounds when manually placing in shallow flat worlds.
         var world = context.heightAccessor();
-        int lift = Math.max(0, world.getMinY() - hall.getBoundingBox()
-                .minY());
+        int lift = Math.max(0, world.getMinY() - hall.getBoundingBox().minY());
         int entranceFloor = Math.max(averageFloor(context, entrance.getX(), entrance.getZ()), hall.bridgeY() + 1);
         var approach = new MausoleumEntrance(entrance.getX(), entranceFloor, entrance.getZ(), direction);
         if (lift > 0) {
@@ -62,9 +61,8 @@ public final class CatacombsStructure extends Structure {
             approach.move(0, lift, 0);
             floor += lift;
         }
-        if (mausoleum.getBoundingBox()
-                .maxY() > world.getMaxY() || approach.getBoundingBox()
-                .maxY() > world.getMaxY()) {
+        if (mausoleum.getBoundingBox().maxY() > world.getMaxY() ||
+                approach.getBoundingBox().maxY() > world.getMaxY()) {
             return Optional.empty();
         }
         return Optional.of(new GenerationStub(new BlockPos(x, floor, z), builder -> {
@@ -110,4 +108,5 @@ public final class CatacombsStructure extends Structure {
     public StructureType<?> type() {
         return GSEFeatures.CATACOMBS.get();
     }
+
 }

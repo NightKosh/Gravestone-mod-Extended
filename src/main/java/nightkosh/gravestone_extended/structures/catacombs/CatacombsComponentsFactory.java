@@ -1,11 +1,11 @@
 package nightkosh.gravestone_extended.structures.catacombs;
 
 import net.minecraft.util.RandomSource;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent.ComponentSide;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsBaseComponent.ComponentSide;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
-import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType.*;
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType.*;
 
 /**
  * Gravestone mod - Extended
@@ -19,7 +19,7 @@ public final class CatacombsComponentsFactory {
     private CatacombsComponentsFactory() {
     }
 
-    public static RoomType choose(Room.Exit exit, RandomSource random, int level, int placed) {
+    public static ERoomType choose(Room.Exit exit, RandomSource random, int level, int placed) {
         var type = select(exit, random, level);
         if (type == TREASURY && placed < TREASURY_MIN_COMPONENTS) {
             return corridor(random);
@@ -28,11 +28,11 @@ public final class CatacombsComponentsFactory {
     }
 
     // Cumulative percentages from the original per-level tables.
-    private static RoomType select(Room.Exit exit, RandomSource random, int level) {
+    private static ERoomType select(Room.Exit exit, RandomSource random, int level) {
         if (exit.side() != ComponentSide.FRONT) {
-            return level > 1 && random.nextInt(100) < 5
-                    ? TREASURY
-                    : CORRIDOR;
+            return (level > 1 && random.nextInt(100) < 5) ?
+                    TREASURY :
+                    CORRIDOR;
         }
         if (exit.from() != CORRIDOR) {
             return CORRIDOR;
@@ -51,9 +51,9 @@ public final class CatacombsComponentsFactory {
         } else if (roll < 10) {
             return BRIDGE;
         } else if (roll < 20) {
-            return random.nextInt(10) < 2
-                    ? STATUES_HALL
-                    : GRAVE_HALL;
+            return random.nextInt(10) < 2 ?
+                    STATUES_HALL :
+                    GRAVE_HALL;
         } else if (roll < 30) {
             return ENDER_HALL;
         } else if (roll < 40) {
@@ -64,7 +64,7 @@ public final class CatacombsComponentsFactory {
         return corridor(random);
     }
 
-    private static RoomType corridor(RandomSource random) {
+    private static ERoomType corridor(RandomSource random) {
         int roll = random.nextInt(100);
         if (roll < 10) {
             return TRAP_CORRIDOR;
@@ -74,9 +74,10 @@ public final class CatacombsComponentsFactory {
         return CORRIDOR;
     }
 
-    private static RoomType crossing(RandomSource random) {
-        return random.nextInt(100) < 10
-                ? CREEPER_ROOM
-                : CROSSING;
+    private static ERoomType crossing(RandomSource random) {
+        return random.nextInt(100) < 10 ?
+                CREEPER_ROOM :
+                CROSSING;
     }
+
 }

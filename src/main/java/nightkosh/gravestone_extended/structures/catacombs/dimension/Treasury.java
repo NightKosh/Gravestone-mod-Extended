@@ -13,11 +13,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class Treasury {
-    private Treasury() {
-    }
+public final class Treasury {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 2, 5, 3, 6, AIR);
         b.masonry(0, 0, 1, 6, 0, 7);
         b.masonry(0, 4, 1, 6, 4, 7);
@@ -49,7 +47,7 @@ final class Treasury {
         b.place(tnt, 0, 0, 4);
         b.place(tnt, 6, 0, 4);
         b.fill(3, 0, 6, 3, 0, 7, tnt);
-        b.chest(3, 1, 6, b.forward()
-                .getOpposite());
+        b.chest(3, 1, 6, b.forward().getOpposite());
     }
+
 }

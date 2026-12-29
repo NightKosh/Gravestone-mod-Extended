@@ -10,9 +10,9 @@ import nightkosh.gravestone_extended.core.GSEMaterials.Costume;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemMummyChestplate extends Item {
+public class MummyChestplate extends Item {
 
-    public ItemMummyChestplate() {
+    public MummyChestplate() {
         super(Costume.MUMMY.properties(ArmorType.CHESTPLATE));
     }
 }

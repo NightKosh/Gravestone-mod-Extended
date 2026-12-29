@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.item.tools.hoe;
+package nightkosh.gravestone_extended.item.tools.axe;
 
 import net.minecraft.world.item.Item;
 import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
@@ -9,22 +9,22 @@ import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemBoneHoe extends Item implements IBoneHoe {
+public class BoneAxe extends Item implements IBoneAxe {
 
-    public ItemBoneHoe() {
+    public BoneAxe() {
         this(BoneToolTier.BASIC);
     }
 
-    public ItemBoneHoe(BoneToolTier tier) {
+    public BoneAxe(BoneToolTier tier) {
         super(properties(tier));
     }
 
-    // Vanilla hoe attack damage and speed depend on the material.
+    // Vanilla axe attack damage and speed depend on the material.
     private static Properties properties(BoneToolTier tier) {
-        var properties = tier.properties("hoe");
+        var properties = tier.properties("axe");
         if (tier == BoneToolTier.NETHERITE) {
-            return properties.hoe(tier.material(), -4.0F, 0.0F);
+            return properties.axe(tier.material(), 5, -3);
         }
-        return properties.hoe(tier.material(), -1.0F, -2.0F);
+        return properties.axe(tier.material(), 7, -3.2F);
     }
 }

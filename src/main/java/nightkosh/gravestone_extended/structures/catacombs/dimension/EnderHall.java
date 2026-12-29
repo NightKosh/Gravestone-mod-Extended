@@ -12,11 +12,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class EnderHall {
-    private EnderHall() {
-    }
+public final class EnderHall {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 11, 3, 17, AIR);
         b.masonry(0, 0, 0, 12, 0, 18);
         b.fill(0, 0, 3, 12, 0, 3, BRICK);
@@ -53,4 +51,5 @@ final class EnderHall {
         b.spawner(6, 0, 9, EntityTypes.ENDERMAN);
         b.bonePiles(1, 1, 11, 17);
     }
+
 }

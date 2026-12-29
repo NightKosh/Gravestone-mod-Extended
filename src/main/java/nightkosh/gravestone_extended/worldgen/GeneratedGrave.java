@@ -40,22 +40,26 @@ import net.minecraft.world.item.ItemStack;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> items) {
+public record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> items) {
 
-    private static final EnumGraveType[] HUMAN_TYPES = {EnumGraveType.GRAVE_STONE,
-            EnumGraveType.GRAVE_PLATE, EnumGraveType.CROSS, EnumGraveType.OBELISK, EnumGraveType.CELTIC_CROSS};
+    private static final EnumGraveType[] HUMAN_TYPES = {
+            EnumGraveType.GRAVE_STONE,
+            EnumGraveType.GRAVE_PLATE,
+            EnumGraveType.CROSS,
+            EnumGraveType.OBELISK,
+            EnumGraveType.CELTIC_CROSS};
     // One in four eligible graves receives a flower, as in the old generation code.
     private static final int FLOWER_CHANCE_DENOMINATOR = 4;
     private static final FlowerType[] FLOWERS = Arrays.stream(FlowerType.values())
             .filter(flower -> flower != FlowerType.NONE)
             .toArray(FlowerType[]::new);
 
-    static GeneratedGrave create(WorldGenLevel level, RandomSource random, BlockPos pos,
+    public static GeneratedGrave create(WorldGenLevel level, RandomSource random, BlockPos pos,
             EnumGraveTypeByEntity entityPool, Optional<Direction> fixedFacing, BlockState ground) {
         return create(level, random, pos, entityPool, fixedFacing, ground, GraveContentType.RANDOM);
     }
 
-    static GeneratedGrave create(WorldGenLevel level, RandomSource random, BlockPos pos,
+    public static GeneratedGrave create(WorldGenLevel level, RandomSource random, BlockPos pos,
             EnumGraveTypeByEntity entityPool, Optional<Direction> fixedFacing, BlockState ground,
             GraveContentType content) {
         var graveTypeByEntity = GraveGenerationHelper.resolveGraveType(entityPool, random);
@@ -83,17 +87,17 @@ record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> item
                 .reloadableRegistries()
                 .getLootTable(key)
                 .getRandomItems(params, random);
-        var name = GraveNames.getRandomName(level.getLevel()
-                .getServer(), graveTypeByEntity, random);
+        var name = GraveNames.getRandomName(level.getLevel().getServer(), graveTypeByEntity, random);
         var message = GraveDeathMessage.create(level.registryAccess(), random, name);
         state = state.setValue(BlockGraveStone.FLOWER, getRandomFlower(ground, random));
-        var json = ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, message)
+        var json = ComponentSerialization.CODEC
+                .encodeStart(JsonOps.INSTANCE, message)
                 .getOrThrow()
                 .toString();
         return new GeneratedGrave(state, json, items);
     }
 
-    void fill(GraveStoneBlockEntity grave) {
+    public void fill(GraveStoneBlockEntity grave) {
         grave.setSpawner(true);
         grave.setOwner("");
         grave.setDeathMessageJson(messageJson);
@@ -103,9 +107,9 @@ record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> item
     }
 
     private static FlowerType getRandomFlower(BlockState ground, RandomSource random) {
-        // Match Graves' flower ground rule using WorldGenLevel data, without requiring an existing block entity.
-        boolean suitableGround = ground.is(BlockTags.DIRT) || ground.getBlock() instanceof FarmlandBlock;
-        if (suitableGround && FLOWERS.length > 0 && random.nextInt(FLOWER_CHANCE_DENOMINATOR) == 0) {
+        if ((ground.is(BlockTags.DIRT) || ground.getBlock() instanceof FarmlandBlock) &&
+                FLOWERS.length > 0 &&
+                random.nextInt(FLOWER_CHANCE_DENOMINATOR) == 0) {
             return FLOWERS[random.nextInt(FLOWERS.length)];
         } else {
             return FlowerType.NONE;

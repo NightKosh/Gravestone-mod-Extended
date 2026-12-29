@@ -14,11 +14,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class GraveHall {
-    private GraveHall() {
-    }
+public final class GraveHall {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 15, 5, 17, AIR);
         b.fill(7, 1, 0, 9, 3, 1, AIR);
         b.fill(7, 1, 17, 9, 3, 17, AIR);
@@ -111,4 +109,5 @@ final class GraveHall {
         }
         b.bonePiles(3, 3, 13, 15);
     }
+
 }

@@ -9,9 +9,9 @@ import nightkosh.gravestone_extended.core.GSEMaterials.BoneArmorTier;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class ItemBoneBoots extends AbstractBoneArmor {
+public final class BoneLeggings extends ABoneArmor {
 
-    public ItemBoneBoots(BoneArmorTier tier) {
-        super(ArmorType.BOOTS, tier);
+    public BoneLeggings(BoneArmorTier tier) {
+        super(ArmorType.LEGGINGS, tier);
     }
 }

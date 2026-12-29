@@ -10,7 +10,7 @@ public class ObjectsGenerationHelper {
 
     private ObjectsGenerationHelper() {
     }
-
+//TODO remove??
 //    public static void generatePileOfBones(ComponentGraveStone component, World world, int xCoord, int yCoord, int zCoord, EnumFacing facing, IBlockState state) {
 //        BlockPos pos = new BlockPos(component.getXWithOffset(xCoord, zCoord), component.getYWithOffset(yCoord), component.getZWithOffset(xCoord, zCoord));
 //        world.setBlockState(pos, state.withProperty(BlockPileOfBones.FACING, facing), 2);

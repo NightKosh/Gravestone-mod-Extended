@@ -38,19 +38,19 @@ import java.util.Optional;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public record SingleGraveFeature(boolean natural, GraveVariant variant) implements Feature {
+public record SingleGraveFeature(boolean natural, EGraveVariant variant) implements Feature {
     private static final TagKey<Block> GRAVE_GROUND = TagKey.create(
             Registries.BLOCK, Identifier.fromNamespaceAndPath(GSEModInfo.ID, "single_grave_ground"));
 
     public static final MapCodec<SingleGraveFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.BOOL.optionalFieldOf("natural", false)
                     .forGetter(SingleGraveFeature::natural),
-            GraveVariant.CODEC.optionalFieldOf("variant", GraveVariant.NORMAL)
+            EGraveVariant.CODEC.optionalFieldOf("variant", EGraveVariant.NORMAL)
                     .forGetter(SingleGraveFeature::variant))
             .apply(instance, SingleGraveFeature::new));
 
     public SingleGraveFeature(boolean natural) {
-        this(natural, GraveVariant.NORMAL);
+        this(natural, EGraveVariant.NORMAL);
     }
 
     @Override
@@ -100,8 +100,10 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
             var ground = level.getBlockState(pos.below());
             var previousFluid = previous.getFluidState();
             var groundFluid = ground.getFluidState();
-            if (previous.canBeReplaced() && previousFluid.isEmpty() &&
-                    groundFluid.isEmpty() && !ground.is(BlockTags.LEAVES) &&
+            if (previous.canBeReplaced() &&
+                    previousFluid.isEmpty() &&
+                    groundFluid.isEmpty() &&
+                    !ground.is(BlockTags.LEAVES) &&
                     ground.isFaceSturdy(level, pos.below(), Direction.UP)) {
                 return createGrave(level, random, pos, previous);
             }
@@ -112,14 +114,14 @@ public record SingleGraveFeature(boolean natural, GraveVariant variant) implemen
     private boolean createGrave(WorldGenLevel level, RandomSource random, BlockPos pos, BlockState previous) {
         // Resolve once so the grave shape and loot always refer to the same entity type.
         var selectedVariant = variant.resolve(random);
-        var entityPool = selectedVariant == GraveVariant.OPENED ?
+        var entityPool = selectedVariant == EGraveVariant.OPENED ?
                 EnumGraveTypeByEntity.HUMAN_GRAVES :
                 EnumGraveTypeByEntity.ALL_GRAVES;
         var generated = GeneratedGrave.create(level, random, pos, entityPool,
                 Optional.empty(), level.getBlockState(pos.below()));
         var state = generated.state();
         var facing = state.getValue(BlockGraveStone.FACING);
-        boolean opened = selectedVariant == GraveVariant.OPENED;
+        boolean opened = selectedVariant == EGraveVariant.OPENED;
         if (state.canSurvive(level, pos) &&
                 (!opened || OpenedGravePlacement.canPlace(level, pos, facing, GRAVE_GROUND))) {
             return placeGenerated(level, pos, previous, generated, opened, Optional.empty());

@@ -12,11 +12,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class GraveCorridor {
-    private GraveCorridor() {
-    }
+public final class GraveCorridor {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 5, 3, 3, AIR);
         b.fill(2, 1, 0, 4, 3, 0, AIR);
         b.masonry(2, 0, 1, 4, 0, 3);
@@ -39,8 +37,8 @@ final class GraveCorridor {
             b.grave(1, 1, z, right, ALL_GRAVES, RANDOM);
             b.grave(5, 1, z, left, ALL_GRAVES, RANDOM);
         }
-        b.chest(3, 1, 2, b.forward()
-                .getOpposite());
+        b.chest(3, 1, 2, b.forward().getOpposite());
         b.bonePiles(2, 2, 5, 3);
     }
+
 }

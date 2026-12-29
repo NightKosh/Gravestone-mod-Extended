@@ -10,17 +10,17 @@ import net.minecraft.util.StringRepresentable;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public enum GraveVariant implements StringRepresentable {
+public enum EGraveVariant implements StringRepresentable {
     NORMAL("normal"),
     OPENED("opened"),
     RANDOM("random");
 
-    public static final Codec<GraveVariant> CODEC = StringRepresentable.fromEnum(GraveVariant::values);
+    public static final Codec<EGraveVariant> CODEC = StringRepresentable.fromEnum(EGraveVariant::values);
     // Preserve the old one-in-four chance of selecting an opened grave.
     private static final int OPENED_CHANCE_DENOMINATOR = 4;
     private final String serializedName;
 
-    GraveVariant(String serializedName) {
+    EGraveVariant(String serializedName) {
         this.serializedName = serializedName;
     }
 
@@ -29,7 +29,7 @@ public enum GraveVariant implements StringRepresentable {
         return serializedName;
     }
 
-    public GraveVariant resolve(RandomSource random) {
+    public EGraveVariant resolve(RandomSource random) {
         if (this == RANDOM) {
             return random.nextInt(OPENED_CHANCE_DENOMINATOR) == 0 ?
                     OPENED :
@@ -38,4 +38,5 @@ public enum GraveVariant implements StringRepresentable {
             return this;
         }
     }
+
 }

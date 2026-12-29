@@ -6,7 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,8 +84,8 @@ public final class CatacombsLevel {
     private boolean extend(Room.Exit exit, int level, int placed) {
         var kind = CatacombsComponentsFactory.choose(exit, random, level, placed);
         var room = exit.next(kind, level);
-        if (kind != RoomType.CORRIDOR && !fits(room)) {
-            room = exit.next(RoomType.CORRIDOR, level);
+        if (kind != ERoomType.CORRIDOR && !fits(room)) {
+            room = exit.next(ERoomType.CORRIDOR, level);
         }
         if (fits(room)) {
             add(room);
@@ -125,11 +125,11 @@ public final class CatacombsLevel {
                 return true;
             }
             // The trap's dispensers sit in its outer walls. Keep both out of later masonry.
-            if (other.room.type() == RoomType.TRAP_CORRIDOR && blocks.intersects(other.blocks)) {
+            if (other.room.type() == ERoomType.TRAP_CORRIDOR && blocks.intersects(other.blocks)) {
                 var trap = other.room;
-                var center = trap.entrance().relative(trap.forward(), RoomType.TRAP_CORRIDOR.length / 2);
+                var center = trap.entrance().relative(trap.forward(), ERoomType.TRAP_CORRIDOR.length / 2);
                 var across = trap.forward().getClockWise();
-                int radius = RoomType.TRAP_CORRIDOR.width / 2;
+                int radius = ERoomType.TRAP_CORRIDOR.width / 2;
                 if (blocks.isInside(center.relative(across, radius)) ||
                         blocks.isInside(center.relative(across, -radius))) {
                     return true;
@@ -163,8 +163,8 @@ public final class CatacombsLevel {
             while (!exits.isEmpty() && wanted > 0) {
                 var exit = takeRandom(exits);
                 var kind = last ?
-                        RoomType.WITHER_HALL :
-                        RoomType.STAIRS;
+                        ERoomType.WITHER_HALL :
+                        ERoomType.STAIRS;
                 var end = exit.next(kind, level);
                 if (fits(end)) {
                     if (last) {
@@ -173,7 +173,7 @@ public final class CatacombsLevel {
                     }
                     var landing = end.exits()
                             .getFirst()
-                            .next(RoomType.CORRIDOR, level + 1);
+                            .next(ERoomType.CORRIDOR, level + 1);
                     if (fits(landing)) {
                         occupied.add(new Space(end));
                         rooms.add(end);
@@ -202,4 +202,5 @@ public final class CatacombsLevel {
         exits.removeLast();
         return chosen;
     }
+
 }

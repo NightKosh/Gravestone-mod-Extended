@@ -6,7 +6,7 @@ package nightkosh.gravestone_extended.renderer.item;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class TEISRExecution {//TODOextends TileEntityItemStackRenderer {
+public class TEISRExecution {//TODO extends TileEntityItemStackRenderer {
 //
 //    @Override
 //    public void renderByItem(ItemStack stack) {

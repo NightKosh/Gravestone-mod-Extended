@@ -68,8 +68,7 @@ public final class GraveSpawnManager {
     }
 
     public void endTick() {
-        var iterator = groups.values()
-                .iterator();
+        var iterator = groups.values().iterator();
         while (iterator.hasNext()) {
             var group = iterator.next();
             if (group.visited) {
@@ -79,4 +78,5 @@ public final class GraveSpawnManager {
             }
         }
     }
+
 }

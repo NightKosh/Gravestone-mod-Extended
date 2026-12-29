@@ -57,4 +57,5 @@ public final class MausoleumEntrance extends ScatteredFeaturePiece {
         placeBlock(level, STAIRS.setValue(StairBlock.FACING, Direction.EAST), center - 1, 0, z, bounds);
         placeBlock(level, STAIRS.setValue(StairBlock.FACING, Direction.WEST), center + 1, 0, z, bounds);
     }
+
 }

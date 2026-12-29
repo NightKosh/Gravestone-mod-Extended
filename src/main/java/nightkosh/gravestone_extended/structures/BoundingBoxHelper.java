@@ -1,7 +1,5 @@
 package nightkosh.gravestone_extended.structures;
 
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
-
 /**
  * Gravestone mod - Extended
  *
@@ -24,6 +22,7 @@ public class BoundingBoxHelper {
      * @param height    Component height
      * @param zLength   Component z axis length
      */
+    //TODO remove???
 //    public static StructureBoundingBox getCorrectBox(EnumFacing direction, int x, int y, int z, int xLength, int height, int zLength) {
 //        return getCorrectBox(direction, x, y, z, xLength, height, zLength, null);
 //    }

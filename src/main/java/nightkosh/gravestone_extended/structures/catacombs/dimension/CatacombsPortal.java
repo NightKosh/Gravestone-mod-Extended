@@ -19,7 +19,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEFeatures;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -27,7 +27,7 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class CatacombsPortal extends CatacombsPiece {
+public final class CatacombsPortal extends ACatacombsPiece {
     private static final int SIZE = 23;
     private static final int HEIGHT = 14;
     private static final int BRIDGE_Y = 7;
@@ -78,7 +78,7 @@ public final class CatacombsPortal extends CatacombsPiece {
         return true;
     }
 
-    static void place(ServerLevel level, BlockPos portal, Direction direction, BoundingBox box) {
+    public static void place(ServerLevel level, BlockPos portal, Direction direction, BoundingBox box) {
         var hall = new CatacombsPortal(box, direction);
         var random = RandomSource.create(level.getSeed() + Mth.getSeed(portal));
         hall.postProcess(level, level.structureManager(), level.getChunkSource()
@@ -401,4 +401,5 @@ public final class CatacombsPortal extends CatacombsPiece {
         fill(level, bounds, 10, 12, 3, 12, 12, 19, NETHERBRICK_SLAB_TOP);
         fill(level, bounds, 3, 12, 10, 19, 12, 12, NETHERBRICK_SLAB_TOP);
     }
+
 }

@@ -13,11 +13,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class TrapCorridor {
-    private TrapCorridor() {
-    }
+public final class TrapCorridor {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(2, 1, 0, 4, 3, 3, AIR);
         b.masonry(1, 0, 1, 5, 0, 3);
         b.fill(1, 0, 0, 5, 0, 0, NIGHT_STONE);
@@ -41,4 +39,5 @@ final class TrapCorridor {
         b.fill(2, 1, 2, 4, 1, 2, Blocks.TRIPWIRE.defaultBlockState());
         b.webs(2, 1, 0, 4, 3, 3);
     }
+
 }

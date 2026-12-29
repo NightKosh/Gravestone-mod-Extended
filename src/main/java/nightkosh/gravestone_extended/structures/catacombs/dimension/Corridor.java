@@ -10,11 +10,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class Corridor {
-    private Corridor() {
-    }
+public final class Corridor {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 0, 3, 3, 3, AIR);
         b.masonry(0, 0, 1, 4, 0, 3);
         b.fill(0, 0, 0, 4, 0, 0, NIGHT_STONE);
@@ -27,4 +25,5 @@ final class Corridor {
         b.webs(1, 1, 0, 3, 3, 3);
         b.bonePiles(1, 1, 4, 4);
     }
+
 }

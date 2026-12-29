@@ -31,7 +31,7 @@ public record CatacombsSites(GenerationContext context, ChunkGeneratorStructureS
     private static final int RANGE = (CATACOMBS_DISTANCE - 1) / WIDTH;
     private static final int VILLAGE_RANGE = 200 / WIDTH;
 
-    static OptionalInt naturalFloor(GenerationContext context) {
+    public static OptionalInt naturalFloor(GenerationContext context) {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !GSEConfigs.GENERATE_CATACOMBS.get()) {
             return OptionalInt.empty();
@@ -141,4 +141,5 @@ public record CatacombsSites(GenerationContext context, ChunkGeneratorStructureS
         }
         return false;
     }
+
 }

@@ -20,9 +20,6 @@ public final class GravePlacement {
     private record Candidate(int x, int z, double priority) {
     }
 
-    private GravePlacement() {
-    }
-
     private static Candidate candidate(long seed, int chunkX, int chunkZ) {
         // Each coordinate reseeds a local generator. No shared random state or custom hash is needed.
         var random = new Random(seed);
@@ -37,13 +34,11 @@ public final class GravePlacement {
     }
 
     public static int x(long seed, int chunkX, int chunkZ) {
-        return candidate(seed, chunkX, chunkZ)
-                .x();
+        return candidate(seed, chunkX, chunkZ).x();
     }
 
     public static int z(long seed, int chunkX, int chunkZ) {
-        return candidate(seed, chunkX, chunkZ)
-                .z();
+        return candidate(seed, chunkX, chunkZ).z();
     }
 
     public static boolean shouldPlace(long seed, int chunkX, int chunkZ, double chance) {
@@ -57,11 +52,11 @@ public final class GravePlacement {
                         int nz = chunkZ + dz;
                         var other = candidate(seed, nx, nz);
                         // Coordinates break equal-priority ties consistently in either traversal order.
-                        boolean precedes = other.priority() < own.priority()
-                                || (other.priority() == own.priority() && (nx < chunkX || (nx == chunkX && nz < chunkZ)));
-                        if (precedes && other.priority() < chance
-                                && Math.abs(other.x() - own.x()) < MIN_DISTANCE
-                                && Math.abs(other.z() - own.z()) < MIN_DISTANCE) {
+                        boolean precedes = other.priority() < own.priority() ||
+                                (other.priority() == own.priority() && (nx < chunkX || (nx == chunkX && nz < chunkZ)));
+                        if (precedes && other.priority() < chance &&
+                                Math.abs(other.x() - own.x()) < MIN_DISTANCE &&
+                                Math.abs(other.z() - own.z()) < MIN_DISTANCE) {
                             canPlace = false;
                         }
                     }

@@ -34,7 +34,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GSEEnchantmentHelper {
+public final class GSEEnchantmentHelper {
 
     public static boolean isCurse(Holder<Enchantment> holder) {
         return holder.is(EnchantmentTags.CURSE);

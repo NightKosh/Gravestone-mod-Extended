@@ -24,7 +24,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class VanillaStructuresPositionHelper {
+public final class VanillaStructuresPositionHelper {
 
     private static final Map<UUID, BlockPos> NETHER_FORTRESS = new HashMap<>();
     private static final Map<UUID, BlockPos> STRONGHOLD = new HashMap<>();

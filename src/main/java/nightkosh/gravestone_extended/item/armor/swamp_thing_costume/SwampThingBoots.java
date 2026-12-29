@@ -10,9 +10,9 @@ import nightkosh.gravestone_extended.core.GSEMaterials.Costume;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemSwampThingBoots extends Item {
+public class SwampThingBoots extends Item {
 
-    public ItemSwampThingBoots() {
+    public SwampThingBoots() {
         super(Costume.SWAMP_THING.properties(ArmorType.BOOTS));
     }
 }

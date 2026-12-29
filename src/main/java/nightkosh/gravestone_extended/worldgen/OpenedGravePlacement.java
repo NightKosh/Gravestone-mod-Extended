@@ -25,9 +25,6 @@ public final class OpenedGravePlacement {
     private static final int BONES_DEPTH = 2;
     private static final int CLEARANCE_HEIGHT = 1;
 
-    private OpenedGravePlacement() {
-    }
-
     public static boolean canPlace(WorldGenLevel level, BlockPos grave, Direction facing, TagKey<Block> groundTag) {
         for (int distance = 1; distance <= PIT_LENGTH; distance++) {
             var column = grave.relative(facing, distance);

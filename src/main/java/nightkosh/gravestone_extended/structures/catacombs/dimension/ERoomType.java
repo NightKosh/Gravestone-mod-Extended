@@ -10,7 +10,7 @@ import java.util.Locale;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public enum RoomType implements StringRepresentable {
+public enum ERoomType implements StringRepresentable {
     // Inclusive legacy block coordinates converted to spans. The last column is depth below the floor.
     PORTAL(23, 14, 23, 7),
     CORRIDOR(5, 5, 5, 0),
@@ -32,7 +32,7 @@ public enum RoomType implements StringRepresentable {
     public final int length;
     public final int belowFloor;
 
-    RoomType(int width, int height, int length, int belowFloor) {
+    ERoomType(int width, int height, int length, int belowFloor) {
         this.width = width;
         this.height = height;
         this.length = length;
@@ -45,7 +45,7 @@ public enum RoomType implements StringRepresentable {
 
     @Override
     public String getSerializedName() {
-        return name()
-                .toLowerCase(Locale.ROOT);
+        return name().toLowerCase(Locale.ROOT);
     }
+
 }

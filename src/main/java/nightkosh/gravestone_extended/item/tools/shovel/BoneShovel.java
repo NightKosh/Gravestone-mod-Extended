@@ -1,4 +1,4 @@
-package nightkosh.gravestone_extended.item.weapon;
+package nightkosh.gravestone_extended.item.tools.shovel;
 
 import net.minecraft.world.item.Item;
 import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
@@ -9,14 +9,14 @@ import nightkosh.gravestone_extended.core.GSEMaterials.BoneToolTier;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ItemBoneSword extends Item implements IBoneSword {
+public class BoneShovel extends Item implements IBoneShovel {
 
-    public ItemBoneSword() {
+    public BoneShovel() {
         this(BoneToolTier.BASIC);
     }
 
-    public ItemBoneSword(BoneToolTier tier) {
-        super(tier.properties("sword")
-                .sword(tier.material(), 3.0F, -2.4F));
+    public BoneShovel(BoneToolTier tier) {
+        super(tier.properties("shovel")
+                .shovel(tier.material(), 1.5F, -3));
     }
 }

@@ -29,7 +29,7 @@ import static nightkosh.gravestone.helper.GraveGenerationHelper.canGenerateGrave
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class CemeteryHelper {
+public final class CemeteryHelper {
 
     private static final String SERVER = "server";
     private static final int SPACING = 2;

@@ -19,16 +19,13 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class StatuesHall {
+public final class StatuesHall {
 
     private static List<Identifier> MOBS = List.of(
             WitheredLandsCompatibility.SKELETON,
             WitheredLandsCompatibility.POSSESSED_ARMOR);
 
-    private StatuesHall() {
-    }
-
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 9, 4, 17, AIR);
         b.fill(4, 1, 0, 6, 3, 0, AIR);
         b.masonry(1, 0, 1, 9, 0, 17);
@@ -89,4 +86,5 @@ final class StatuesHall {
         }
         return mobs;
     }
+
 }

@@ -15,7 +15,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEFeatures;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -23,7 +23,7 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class CatacombsEntrance extends CatacombsPiece {
+public final class CatacombsEntrance extends ACatacombsPiece {
     private static final int WIDTH = 4;
     private static final int FLIGHT = 3;
     private static final int MIN_FLIGHTS = 4;
@@ -36,10 +36,12 @@ public final class CatacombsEntrance extends CatacombsPiece {
             .setValue(StairBlock.FACING, Direction.NORTH)
             .setValue(StairBlock.HALF, Half.TOP);
 
-    static CatacombsEntrance create(BlockPos start, Direction direction, RandomSource random) {
+    public static CatacombsEntrance create(BlockPos start, Direction direction, RandomSource random) {
         int drop = FLIGHT * random.nextIntBetweenInclusive(MIN_FLIGHTS, MAX_FLIGHTS);
         int depth = drop + LANDING;
-        var box = BoundingBox.orientBox(start.getX(), start.getY(), start.getZ(), 0, -drop, 0,
+        var box = BoundingBox.orientBox(
+                start.getX(), start.getY(), start.getZ(),
+                0, -drop, 0,
                 WIDTH, drop + HEADROOM + 2, depth, direction);
         return new CatacombsEntrance(box, depth, direction);
     }
@@ -80,8 +82,7 @@ public final class CatacombsEntrance extends CatacombsPiece {
         }
 
         int end = depth - 1;
-        fill(level, bounds, 0, 0, drop, 3, 0, end, GSEBlocks.NIGHT_STONE.get()
-                .defaultBlockState());
+        fill(level, bounds, 0, 0, drop, 3, 0, end, GSEBlocks.NIGHT_STONE.get().defaultBlockState());
         generateAirBox(level, bounds, 1, 1, drop, 2, HEADROOM, end);
         for (int side : new int[]{0, WIDTH - 1}) {
             fill(level, bounds, side, 1, drop, side, HEADROOM + 1, drop, NETHER_BRICK);
@@ -91,4 +92,5 @@ public final class CatacombsEntrance extends CatacombsPiece {
         fill(level, bounds, 0, HEADROOM + 1, drop + 1, 3, HEADROOM + 1, end, NETHER_BRICK);
         webs(level, bounds, random, 1, 1, drop, 2, HEADROOM, end);
     }
+
 }

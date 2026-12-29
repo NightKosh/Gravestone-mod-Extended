@@ -6,7 +6,7 @@ package nightkosh.gravestone_extended.structures.catacombs;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class CatacombsBaseComponent {
+public abstract class ACatacombsBaseComponent {
 
     protected int xLength;
     protected int height;
@@ -31,4 +31,5 @@ public abstract class CatacombsBaseComponent {
         CLOSED,
         CONNECTED
     }
+
 }

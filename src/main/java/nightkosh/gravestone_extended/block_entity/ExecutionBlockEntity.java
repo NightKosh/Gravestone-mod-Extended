@@ -66,4 +66,5 @@ public final class ExecutionBlockEntity extends BlockEntity {
             corpse = ItemStack.EMPTY;
         }
     }
+
 }

@@ -58,9 +58,4 @@ public class GSEEntities {
         ENTITY_TYPES_REGISTER.register(eventBus);
     }
 
-//    public static final String SPAWNER_HELPER_NAME = "GSSpawnerHelper";//
-//    public static final ResourceLocation SPAWNER_HELPER_ID = new ResourceLocation(ModInfo.ID + ":spawner_helper");//
-//    public static void registration() {
-//        registerModEntity(SPAWNER_HELPER_ID, EntityGroupOfGravesMobSpawnerHelper.class, SPAWNER_HELPER_NAME);
-//    }
 }

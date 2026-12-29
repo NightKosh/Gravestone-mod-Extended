@@ -28,9 +28,6 @@ public final class TeleporterCatacombs {
     private static final int PORTAL_HEIGHT = 4;
     private static final int HALL_WIDTH = 3;
 
-    private TeleporterCatacombs() {
-    }
-
     public static boolean supports(Level level) {
         return level.dimension() == Level.OVERWORLD || level.dimension() == GSEDimensions.CATACOMBS;
     }
@@ -134,9 +131,10 @@ public final class TeleporterCatacombs {
             for (var direction : List.of(across.getClockWise(), across.getCounterClockWise())) {
                 var feet = portal.relative(direction);
                 var floor = feet.below();
-                if (level.isInsideBuildHeight(feet.above()) && level.getWorldBorder()
-                        .isWithinBounds(feet) && level.getBlockState(floor)
-                        .isFaceSturdy(level, floor, Direction.UP) && clear(level, feet) && clear(level, feet.above())) {
+                if (level.isInsideBuildHeight(feet.above()) &&
+                        level.getWorldBorder().isWithinBounds(feet) &&
+                        level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) &&
+                        clear(level, feet) && clear(level, feet.above())) {
                     return new Landing(feet, direction);
                 }
             }

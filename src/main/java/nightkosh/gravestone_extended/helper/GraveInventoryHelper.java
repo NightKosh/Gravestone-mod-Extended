@@ -10,7 +10,7 @@ import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GraveInventoryHelper {
+public final class GraveInventoryHelper {
 
     public enum GraveCorpseContentType {
         EMPTY,
@@ -23,9 +23,9 @@ public class GraveInventoryHelper {
     public static GraveCorpseContentType getRandomCorpseContentType(
             EnumGraveTypeByEntity type, EnumGraveMaterial material, RandomSource random) {
         var result = chooseCorpseContentType(material, random);
-        boolean animal = type == EnumGraveTypeByEntity.DOGS_GRAVES
-                || type == EnumGraveTypeByEntity.CATS_GRAVES
-                || type == EnumGraveTypeByEntity.HORSE_GRAVES;
+        boolean animal = type == EnumGraveTypeByEntity.DOGS_GRAVES ||
+                type == EnumGraveTypeByEntity.CATS_GRAVES ||
+                type == EnumGraveTypeByEntity.HORSE_GRAVES;
         if (animal && result == GraveCorpseContentType.SKULL_BONES_AND_FLESH) {
             result = GraveCorpseContentType.BONES_AND_FLESH;
         }

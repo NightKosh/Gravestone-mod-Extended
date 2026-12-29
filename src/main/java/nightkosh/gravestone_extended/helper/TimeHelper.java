@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class TimeHelper {
+public final class TimeHelper {
 
     public static final int SECONDS_1 = 20;
     public static final int SECONDS_3 = 60;

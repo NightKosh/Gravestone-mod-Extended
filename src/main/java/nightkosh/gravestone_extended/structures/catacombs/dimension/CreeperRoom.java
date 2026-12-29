@@ -16,13 +16,11 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class CreeperRoom {
-    private CreeperRoom() {
-    }
+public final class CreeperRoom {
 
-    static void build(RoomBuilder b) {
-        int yStart = RoomType.CREEPER_ROOM.belowFloor;
-        int ceilingLevel = RoomType.CREEPER_ROOM.height - 1;
+    public static void build(RoomBuilder b) {
+        int yStart = ERoomType.CREEPER_ROOM.belowFloor;
+        int ceilingLevel = ERoomType.CREEPER_ROOM.height - 1;
         b.fill(1, 1, 1, 9, 12, 9, AIR);
         b.fill(4, 1, 4, 4, 8, 4, BRICK);
         b.fill(4, 1, 6, 4, 8, 6, BRICK);

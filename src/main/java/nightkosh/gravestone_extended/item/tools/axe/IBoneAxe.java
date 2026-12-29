@@ -10,4 +10,5 @@ import nightkosh.gravestone_extended.item.weapon.IBoneSword;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public interface IBoneAxe extends IBoneTool, IBoneSword {
+    //TODO remove??
 }

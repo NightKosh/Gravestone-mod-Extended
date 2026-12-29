@@ -17,7 +17,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class GraveGenerationHelper extends nightkosh.gravestone.helper.GraveGenerationHelper {
+public final class GraveGenerationHelper extends nightkosh.gravestone.helper.GraveGenerationHelper {
 
     protected static final Random rand = new Random();
     private static final int TYPE_SELECTION_OUTCOMES = 5;

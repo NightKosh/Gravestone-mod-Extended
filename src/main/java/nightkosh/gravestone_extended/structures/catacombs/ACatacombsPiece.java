@@ -18,16 +18,16 @@ import net.minecraft.world.level.WorldGenLevel;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public abstract class CatacombsPiece extends ScatteredFeaturePiece {
+public abstract class ACatacombsPiece extends ScatteredFeaturePiece {
     protected static final BlockState NETHER_BRICK = Blocks.NETHER_BRICKS.defaultBlockState();
     protected static final BlockState NETHERBRICK_SLAB_BOTTOM = Blocks.NETHER_BRICK_SLAB.defaultBlockState();
     protected static final BlockState NETHERBRICK_SLAB_TOP = NETHERBRICK_SLAB_BOTTOM.setValue(SlabBlock.TYPE, SlabType.TOP);
 
-    protected CatacombsPiece(StructurePieceType type, BoundingBox box, int width, int depth, Direction direction) {
+    protected ACatacombsPiece(StructurePieceType type, BoundingBox box, int width, int depth, Direction direction) {
         super(type, box.minX(), box.minY(), box.minZ(), width, box.getYSpan(), depth, direction);
     }
 
-    protected CatacombsPiece(StructurePieceType type, CompoundTag tag) {
+    protected ACatacombsPiece(StructurePieceType type, CompoundTag tag) {
         super(type, tag);
     }
 
@@ -36,7 +36,7 @@ public abstract class CatacombsPiece extends ScatteredFeaturePiece {
         for (int x = minX; x <= maxX; x++) {
             for (int y = minY; y <= maxY; y++) {
                 for (int z = minZ; z <= maxZ; z++) {
-                    maybeGenerateBlock(level, bounds, random, CatacombsBaseComponent.WEB_GENERATION_CHANCE,
+                    maybeGenerateBlock(level, bounds, random, ACatacombsBaseComponent.WEB_GENERATION_CHANCE,
                             x, y, z, Blocks.COBWEB.defaultBlockState());
                 }
             }
@@ -74,4 +74,5 @@ public abstract class CatacombsPiece extends ScatteredFeaturePiece {
             next = stoneBrick(random);
         }
     }
+
 }

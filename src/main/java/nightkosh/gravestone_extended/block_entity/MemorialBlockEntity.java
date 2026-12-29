@@ -58,4 +58,5 @@ public class MemorialBlockEntity extends AInscriptionBlockEntity {
         }
         return stack;
     }
+
 }

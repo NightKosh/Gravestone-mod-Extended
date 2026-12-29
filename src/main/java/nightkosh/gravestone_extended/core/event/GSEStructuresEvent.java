@@ -19,7 +19,7 @@ import nightkosh.gravestone_extended.worldgen.GraveStructureProcessor;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import java.util.List;
-import nightkosh.gravestone_extended.worldgen.VillageType;
+import nightkosh.gravestone_extended.worldgen.EVillageType;
 
 import java.util.ArrayList;
 
@@ -47,7 +47,7 @@ public class GSEStructuresEvent {
         var registries = event.getServer().registryAccess();
         var pools = registries.lookupOrThrow(Registries.TEMPLATE_POOL);
         if (GSEConfigs.GENERATE_VILLAGE_MEMORIALS.get()) {
-            for (var village : VillageType.values()) {
+            for (var village : EVillageType.values()) {
                 var pool = pools.getValue(village.memorialPool());
                 if (pool != null && !pool.getTemplates().isEmpty()) {
                     var memorial = pool.getTemplates()
@@ -64,9 +64,9 @@ public class GSEStructuresEvent {
             }
             var graves = GraveStructureProcessor.INSTANCE;
             var normal = Holder.direct(new StructureProcessorList(List.of(graves)));
-            for (var village : VillageType.values()) {
+            for (var village : EVillageType.values()) {
                 var abandoned = Holder.direct(new StructureProcessorList(List.of(
-                        new CemeteryProcessor(village == VillageType.DESERT), graves)));
+                        new CemeteryProcessor(village == EVillageType.DESERT), graves)));
                 var template = village.cemetery().toString();
                 var cemetery = SinglePoolElement.single(template, normal)
                         .apply(StructureTemplatePool.Projection.RIGID);
@@ -81,7 +81,7 @@ public class GSEStructuresEvent {
                 LOGGER.info("ServerAboutToStartEvent event triggered. Going to add undertaker house");
             }
             var processors = registries.lookupOrThrow(Registries.PROCESSOR_LIST);
-            for (var village : VillageType.values()) {
+            for (var village : EVillageType.values()) {
                 var template = village.undertaker().toString();
                 addUndertaker(pools, processors, village.houses(), template, EMPTY_PROCESSOR_LIST_KEY);
                 addUndertaker(pools, processors, village.zombieHouses(), template, village.zombieProcessors());

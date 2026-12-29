@@ -16,11 +16,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class WitherHall {
-    private WitherHall() {
-    }
+public final class WitherHall {
 
-    static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b) {
         var step = b.stair(b.forward(), Half.BOTTOM);
         b.fill(1, 1, 2, 21, 9, 22, AIR);
         b.fill(10, 0, 0, 12, 0, 4, BRICK);
@@ -74,20 +72,17 @@ final class WitherHall {
         b.fill(9, 7, 22, 13, 7, 22, Blocks.OBSIDIAN.defaultBlockState());
         b.fill(9, 4, 22, 9, 6, 22, Blocks.OBSIDIAN.defaultBlockState());
         b.fill(13, 4, 22, 13, 6, 22, Blocks.OBSIDIAN.defaultBlockState());
-        var portal = Blocks.NETHER_PORTAL.defaultBlockState()
-                .setValue(NetherPortalBlock.AXIS, b.right()
-                        .getAxis());
+        var portal = Blocks.NETHER_PORTAL
+                .defaultBlockState()
+                .setValue(NetherPortalBlock.AXIS, b.right().getAxis());
         b.fill(10, 4, 22, 12, 6, 22, portal);
         b.fill(10, 3, 17, 12, 3, 19, Blocks.DIAMOND_BLOCK.defaultBlockState());
         b.place(Blocks.EMERALD_BLOCK.defaultBlockState(), 11, 3, 18);
-        b.place(GSEBlocks.SPAWNER_WITHER.get()
-                .defaultBlockState(), 11, 4, 18);
+        b.place(GSEBlocks.SPAWNER_WITHER.get().defaultBlockState(), 11, 4, 18);
 
         for (int z : new int[]{6, 12, 18}) {
             for (int x : new int[]{6, 16}) {
-                int base = z == 18
-                        ? 4
-                        : 1;
+                int base = (z == 18) ? 4 : 1;
                 b.place(Blocks.NETHERRACK.defaultBlockState(), x, base, z);
                 b.place(Blocks.FIRE.defaultBlockState(), x, base + 1, z);
                 b.trim(x, base, z, Half.BOTTOM);
@@ -102,13 +97,11 @@ final class WitherHall {
     private static void column(RoomBuilder b, int wall, int inner, int z) {
         b.fill(Math.min(wall, inner), 0, z - 1, Math.max(wall, inner), 0, z + 1, BRICK);
         b.fill(wall, 1, z, wall, 9, z, BRICK);
-        var inward = wall < inner
-                ? b.right().getOpposite()
-                : b.right();
+        var inward = (wall < inner) ?
+                b.right().getOpposite() :
+                b.right();
         for (var half : Half.values()) {
-            int y = half == Half.BOTTOM
-                    ? 1
-                    : 9;
+            int y = (half == Half.BOTTOM) ? 1 : 9;
             for (int x : new int[]{wall, inner}) {
                 b.place(b.stair(b.forward(), half), x, y, z - 1);
                 b.place(b.stair(b.forward().getOpposite(), half), x, y, z + 1);
@@ -116,4 +109,5 @@ final class WitherHall {
             b.place(b.stair(inward, half), inner, y, z);
         }
     }
+
 }

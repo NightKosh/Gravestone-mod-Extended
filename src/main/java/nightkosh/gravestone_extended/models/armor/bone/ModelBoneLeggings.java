@@ -10,9 +10,6 @@ import net.minecraft.world.item.equipment.ArmorType;
 public final class ModelBoneLeggings {
     public static final ModelLayerLocation LAYER = BoneArmorExtension.layer(ArmorType.LEGGINGS);
 
-    private ModelBoneLeggings() {
-    }
-
     public static LayerDefinition createLayerDefinition() {
         var mesh = BoneArmorExtension.emptyMesh();
         var root = mesh.getRoot();
@@ -21,7 +18,7 @@ public final class ModelBoneLeggings {
                 .addOrReplaceChild("legLeft",
                         CubeListBuilder.create()
                                 .texOffs(0, 0)
-                                .addBox(-2.0F, 0.0F, -2.0F, 4, 7, 4, new CubeDeformation(0.15F)),
+                                .addBox(-2, 0, -2, 4, 7, 4, new CubeDeformation(0.15F)),
                         PartPose.ZERO);
 
         root.getChild("right_leg")
@@ -29,34 +26,34 @@ public final class ModelBoneLeggings {
                         CubeListBuilder.create()
                                 .texOffs(0, 0)
                                 .mirror()
-                                .addBox(-2.0F, 0.0F, -2.0F, 4, 7, 4, new CubeDeformation(0.15F)),
+                                .addBox(-2, 0, -2, 4, 7, 4, new CubeDeformation(0.15F)),
                         PartPose.ZERO);
 
         var belt = root.getChild("body")
                 .addOrReplaceChild("belt",
                         CubeListBuilder.create()
                                 .texOffs(18, 0)
-                                .addBox(-5.0F, 9.05F, -3.0F, 10, 3, 6),
+                                .addBox(-5, 9.05F, -3, 10, 3, 6),
                         PartPose.ZERO);
         belt.addOrReplaceChild("belt10",
                 CubeListBuilder.create()
                         .texOffs(16, 12)
                         .addBox(5.8F, 5.8F, -3.4F, 3, 3, 1),
-                PartPose.rotation(0.0F, 0.0F, 0.7853981633974483F));
+                PartPose.rotation(0, 0, 0.7853981633974483F));
         belt.addOrReplaceChild("belt11",
                 CubeListBuilder.create()
                         .texOffs(0, 12)
-                        .addBox(-1.0F, 11.8F, 0.1F, 2, 2, 1),
-                PartPose.rotation(-0.2617993877991494F, 0.0F, 0.0F));
+                        .addBox(-1, 11.8F, 0.1F, 2, 2, 1),
+                PartPose.rotation(-0.2617993877991494F, 0, 0));
         belt.addOrReplaceChild("belt12",
                 CubeListBuilder.create()
                         .texOffs(0, 12)
-                        .addBox(-1.0F, 13F, 0.5F, 2, 2, 1, new CubeDeformation(-0.1F)),
-                PartPose.rotation(-0.2617993877991494F, 0.0F, 0.0F));
+                        .addBox(-1, 13F, 0.5F, 2, 2, 1, new CubeDeformation(-0.1F)),
+                PartPose.rotation(-0.2617993877991494F, 0, 0));
         belt.addOrReplaceChild("belt13",
                 CubeListBuilder.create()
                         .texOffs(0, 12)
-                        .addBox(-1.0F, 14F, 0.9F, 2, 2, 1, new CubeDeformation(-0.2F)),
+                        .addBox(-1, 14F, 0.9F, 2, 2, 1, new CubeDeformation(-0.2F)),
                 PartPose.rotation(-0.2617993877991494F, 0.0F, 0.0F));
         belt.addOrReplaceChild("belt21",
                 CubeListBuilder.create()
@@ -152,4 +149,5 @@ public final class ModelBoneLeggings {
                 PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 32);
     }
+
 }

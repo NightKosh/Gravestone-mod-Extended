@@ -29,11 +29,11 @@ public final class BoneArmorExtension implements IClientItemExtensions {
         this.layer = layer;
     }
 
-    static ModelLayerLocation layer(ArmorType type) {
+    public static ModelLayerLocation layer(ArmorType type) {
         return new ModelLayerLocation(GSEMaterials.boneArmorId(type), "main");
     }
 
-    static MeshDefinition emptyMesh() {
+    public static MeshDefinition emptyMesh() {
         // Retain vanilla joint positions and animations, replacing only the cubes.
         var mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0);
         mesh.getRoot()
@@ -69,8 +69,6 @@ public final class BoneArmorExtension implements IClientItemExtensions {
         return original;
     }
 
-    // The renderer queues the model before posing it. Use the wearer's own animation at draw time,
-    // including armor stand poses and mob-specific arm movements.
     private static final class AnimatedArmor<S extends HumanoidRenderState> extends HumanoidModel<S> {
         private final HumanoidModel<S> source;
         private final boolean baby;
@@ -102,4 +100,5 @@ public final class BoneArmorExtension implements IClientItemExtensions {
             part.zScale *= width;
         }
     }
+
 }

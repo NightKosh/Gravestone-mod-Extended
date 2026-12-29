@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
+import nightkosh.gravestone_extended.structures.catacombs.ACatacombsPiece;
 
 /**
  * Gravestone mod - Extended
@@ -17,7 +17,7 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-final class Fence {
+public final class Fence {
     private static final int LAST = GraveYard.SIZE - 1;
     private static final int HEIGHT = 4;
     private static final int POST_INTERVAL = 4;
@@ -25,11 +25,8 @@ final class Fence {
     private static final int GATE_START = (GraveYard.SIZE - GATE_WIDTH) / 2;
     private static final BlockState SLAB = Blocks.STONE_BRICK_SLAB.defaultBlockState();
 
-    private Fence() {
-    }
-
-    static void build(WorldGenLevel level, BoundingBox bounds, BoundingBox yard, Direction entrance,
-                      PositionalRandomFactory random) {
+    public static void build(WorldGenLevel level, BoundingBox bounds, BoundingBox yard,
+                             Direction entrance, PositionalRandomFactory random) {
         for (var side : Direction.Plane.HORIZONTAL) {
             var first = new BlockPos(yard.minX(), 0, yard.minZ());
             if (side.getAxisDirection() == Direction.AxisDirection.POSITIVE) {
@@ -41,9 +38,7 @@ final class Fence {
                     .setValue(IronBarsBlock.PROPERTY_BY_DIRECTION.get(across), true)
                     .setValue(IronBarsBlock.PROPERTY_BY_DIRECTION.get(across.getOpposite()), true);
             // North and south own the corner posts.
-            int inset = side.getAxis() == Direction.Axis.Z
-                    ? 0
-                    : 1;
+            int inset = (side.getAxis() == Direction.Axis.Z) ? 0 : 1;
             for (int i = inset; i <= LAST - inset; i++) {
                 var at = first.relative(across, i);
                 if (!bounds.intersects(at.getX(), at.getZ(), at.getX(), at.getZ())) {
@@ -60,9 +55,9 @@ final class Fence {
                     if (dry(level, base) && level.isInsideBuildHeight(base.above(HEIGHT - 1))) {
                         for (int y = 0; y < HEIGHT; y++) {
                             var pos = base.above(y);
-                            var state = post
-                                    ? CatacombsPiece.stoneBrick(random.at(pos))
-                                    : bars;
+                            var state = post ?
+                                    ACatacombsPiece.stoneBrick(random.at(pos)) :
+                                    bars;
                             level.setBlock(pos, state, Block.UPDATE_CLIENTS);
                         }
                     }
@@ -72,9 +67,9 @@ final class Fence {
     }
 
     private static boolean dry(WorldGenLevel level, BlockPos pos) {
-        return pos.getY() > level.getMinY() && level.getFluidState(pos.below())
-                .isEmpty() && level.getFluidState(pos)
-                .isEmpty();
+        return pos.getY() > level.getMinY() &&
+                level.getFluidState(pos.below()).isEmpty() &&
+                level.getFluidState(pos).isEmpty();
     }
 
     // The six central columns share one chunk because the mausoleum is centred on its chunk.
@@ -99,7 +94,7 @@ final class Fence {
             if (edge == 0) {
                 for (int y = 0; y < HEIGHT; y++) {
                     var pos = base.above(y);
-                    level.setBlock(pos, CatacombsPiece.stoneBrick(random.at(pos)), Block.UPDATE_CLIENTS);
+                    level.setBlock(pos, ACatacombsPiece.stoneBrick(random.at(pos)), Block.UPDATE_CLIENTS);
                 }
                 level.setBlock(base.above(HEIGHT), SLAB, Block.UPDATE_CLIENTS);
             } else if (edge == 1) {
@@ -107,7 +102,7 @@ final class Fence {
                     level.setBlock(base.above(y), bars, Block.UPDATE_CLIENTS);
                 }
                 var cap = base.above(HEIGHT);
-                level.setBlock(cap, CatacombsPiece.stoneBrick(random.at(cap)), Block.UPDATE_CLIENTS);
+                level.setBlock(cap, ACatacombsPiece.stoneBrick(random.at(cap)), Block.UPDATE_CLIENTS);
             } else {
                 level.setBlock(base.above(HEIGHT - 1), bars, Block.UPDATE_CLIENTS);
                 level.setBlock(base.above(HEIGHT), bars, Block.UPDATE_CLIENTS);
@@ -115,4 +110,5 @@ final class Fence {
             }
         }
     }
+
 }
