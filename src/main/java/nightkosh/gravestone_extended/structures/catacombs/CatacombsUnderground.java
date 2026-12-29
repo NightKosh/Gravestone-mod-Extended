@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder;
@@ -56,16 +56,16 @@ public final class CatacombsUnderground {
             server.execute(() -> build(surface, entrance, direction));
             return;
         }
-        var level = server.getLevel(GSDimensions.CATACOMBS);
+        var level = server.getLevel(GSEDimensions.CATACOMBS);
         if (level == null) {
             return;
         }
-        var exit = entrance.atY(GSDimensions.CATACOMBS_EXIT_Y);
-        var links = level.getChunkAt(exit).getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
+        var exit = entrance.atY(GSEDimensions.CATACOMBS_EXIT_Y);
+        var links = level.getChunkAt(exit).getExistingDataOrNull(GSEDimensions.RETURN_PORTALS.get());
         if (links != null && links.stream().anyMatch(link -> sameColumn(link, entrance))) {
             return;
         }
-        var type = GSDimensions.CATACOMBS_QUEUE.get();
+        var type = GSEDimensions.CATACOMBS_QUEUE.get();
         var pending = level.getData(type);
         if (pending.stream().anyMatch(job -> sameColumn(job.entrance(), entrance))) {
             return;
@@ -86,7 +86,7 @@ public final class CatacombsUnderground {
     }
 
     public static void tick(ServerLevel level) {
-        var type = GSDimensions.CATACOMBS_QUEUE.get();
+        var type = GSEDimensions.CATACOMBS_QUEUE.get();
         var pending = level.getExistingDataOrNull(type);
         if (pending == null || pending.isEmpty()) {
             return;
@@ -113,7 +113,7 @@ public final class CatacombsUnderground {
                     LOGGER.info("Starting catacombs level {} at {}", room.level(), room.entrance());
                 }
                 if (room.type() == RoomType.PORTAL) {
-                    var exit = job.entrance().atY(GSDimensions.CATACOMBS_EXIT_Y);
+                    var exit = job.entrance().atY(GSEDimensions.CATACOMBS_EXIT_Y);
                     if (!CatacombsPortal.create(level, exit, room.forward())) {
                         LOGGER.warn("Cannot place catacombs portal at {}", exit);
                         level.setData(type, List.copyOf(pending.subList(1, pending.size())));
@@ -146,7 +146,7 @@ public final class CatacombsUnderground {
 
     private static void finish(ServerLevel level, Construction job) {
         var chunk = level.getChunkAt(job.entrance());
-        var type = GSDimensions.RETURN_PORTALS.get();
+        var type = GSEDimensions.RETURN_PORTALS.get();
         var links = new ArrayList<>(chunk.getData(type));
         links.add(job.entrance());
         chunk.setData(type, List.copyOf(links));

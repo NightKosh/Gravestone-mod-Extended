@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import org.jspecify.annotations.Nullable;
 
@@ -31,7 +31,7 @@ public final class TeleporterCatacombs {
     }
 
     public static boolean supports(Level level) {
-        return level.dimension() == Level.OVERWORLD || level.dimension() == GSDimensions.CATACOMBS;
+        return level.dimension() == Level.OVERWORLD || level.dimension() == GSEDimensions.CATACOMBS;
     }
 
     public static @Nullable TeleportTransition destination(ServerLevel source, Entity entity, BlockPos pos) {
@@ -44,7 +44,7 @@ public final class TeleporterCatacombs {
         }
         boolean entering = source.dimension() == Level.OVERWORLD;
         var target = source.getServer().getLevel(entering ?
-                GSDimensions.CATACOMBS :
+                GSEDimensions.CATACOMBS :
                 Level.OVERWORLD);
         if (target == null || !source.isAllowedToEnterPortal(target) || !player.canTeleport(source, target)) {
             return null;
@@ -83,7 +83,7 @@ public final class TeleporterCatacombs {
     }
 
     private static BlockPos hallExit(ServerLevel caves, BlockPos anchor) {
-        var hall = anchor.atY(GSDimensions.CATACOMBS_EXIT_Y);
+        var hall = anchor.atY(GSEDimensions.CATACOMBS_EXIT_Y);
         var legacy = anchor.atY(LEGACY_EXIT_Y);
         if (!isPortal(caves, hall) && isPortal(caves, legacy)) {
             return legacy;
@@ -93,7 +93,7 @@ public final class TeleporterCatacombs {
 
     private static BlockPos surfaceExit(ServerLevel caves, BlockPos anchor) {
         var links = caves.getChunkAt(anchor)
-                .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
+                .getExistingDataOrNull(GSEDimensions.RETURN_PORTALS.get());
         if (links == null) {
             return anchor;
         }

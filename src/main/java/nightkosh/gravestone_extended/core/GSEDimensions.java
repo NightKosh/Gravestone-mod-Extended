@@ -23,8 +23,8 @@ import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground.C
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class GSDimensions {
-    // Bottom portal block and player feet. The bridge is one block below.
+public final class GSEDimensions {
+
     public static final int CATACOMBS_EXIT_Y = 220;
     private static final String CATACOMBS_PATH = "catacombs";
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -52,7 +52,7 @@ public final class GSDimensions {
     public static final ResourceKey<Level> CATACOMBS = ResourceKey.create(
             Registries.DIMENSION, Identifier.fromNamespaceAndPath(GSEModInfo.ID, CATACOMBS_PATH));
 
-    private GSDimensions() {
+    private GSEDimensions() {
     }
 
     public static void register(IEventBus bus) {
@@ -60,4 +60,5 @@ public final class GSDimensions {
         GENERATORS.register(CATACOMBS_PATH, () -> ChunkGeneratorCatacombs.CODEC);
         GENERATORS.register(bus);
     }
+
 }

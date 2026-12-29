@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.helper.TimeHelper;
 
 import java.util.HashMap;
@@ -62,7 +62,7 @@ public final class GraveSpawnManager {
     private static boolean active(ServerLevel level, BlockPos center) {
         return GSEConfigs.SPAWN_MOBS_BY_GRAVES.get() && level.isSpawnerBlockEnabled()
                 && level.getDifficulty() != Difficulty.PEACEFUL
-                && (level.dimension() == GSDimensions.CATACOMBS || TimeHelper.isGraveSpawnTime(level))
+                && (level.dimension() == GSEDimensions.CATACOMBS || TimeHelper.isGraveSpawnTime(level))
                 && level.hasNearbyAlivePlayer(center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5,
                         GraveStoneSpawn.PLAYER_RANGE);
     }

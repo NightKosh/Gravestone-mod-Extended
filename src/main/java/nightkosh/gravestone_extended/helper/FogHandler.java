@@ -14,7 +14,7 @@ import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 
 /**
  * Gravestone mod - Extended
@@ -40,7 +40,7 @@ public class FogHandler {
     private static float currentFog = 0;
 
     public static float density(Level level) {
-        return level.dimension() == GSDimensions.CATACOMBS
+        return level.dimension() == GSEDimensions.CATACOMBS
                 ? MAX_DENSITY
                 : currentFog;
     }
@@ -59,7 +59,7 @@ public class FogHandler {
             return;
         }
         var level = player.level();
-        if (level.dimension() == GSDimensions.CATACOMBS) {
+        if (level.dimension() == GSEDimensions.CATACOMBS) {
             // The dimension supplies its own density. Discard the previous world's grave fog.
             currentFog = 0;
             targetFog = 0;

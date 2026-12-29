@@ -40,7 +40,7 @@ public class ModGravestoneExtended {
         GSEVillagers.register(eventBus);
         GSEParticles.register(eventBus);
         GSEFeatures.register(eventBus);
-        GSDimensions.register(eventBus);
+        GSEDimensions.register(eventBus);
         GSERecipes.register(eventBus);
         GSEGraveLoot.register(eventBus);
 
