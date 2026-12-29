@@ -2,7 +2,7 @@
   "type": "gravestone_extended:grave",
   "pools": [
     {
-      "name": "wooden_or_stone_sword",
+      "name": "wooden_stone_or_copper_sword",
       "rolls": 1,
       "condition": {
         "type": "gravestone_extended:grave_material",
@@ -12,26 +12,39 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wooden_sword",
-          "weight": 10,
+          "weight": 20,
           "modifier": {
             "type": "minecraft:set_damage",
             "damage": {
               "type": "minecraft:uniform",
               "min": 0.1,
-              "max": 0.9
+              "max": 0.3
             }
           }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:stone_sword",
-          "weight": 10,
+          "weight": 40,
           "modifier": {
             "type": "minecraft:set_damage",
             "damage": {
               "type": "minecraft:uniform",
               "min": 0.1,
-              "max": 0.8
+              "max": 0.3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_sword",
+          "weight": 40,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
             }
           }
         }
@@ -54,7 +67,7 @@
             "damage": {
               "type": "minecraft:uniform",
               "min": 0.1,
-              "max": 0.5
+              "max": 0.3
             }
           }
         }
@@ -77,7 +90,7 @@
             "damage": {
               "type": "minecraft:uniform",
               "min": 0.1,
-              "max": 0.7
+              "max": 0.3
             }
           }
         }

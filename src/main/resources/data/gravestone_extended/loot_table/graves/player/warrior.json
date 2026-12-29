@@ -2,7 +2,7 @@
   "type": "gravestone_extended:grave",
   "pools": [
     {
-      "name": "leather_armor",
+      "name": "leather_or_copper_armor",
       "rolls": 1,
       "condition": {
         "type": "gravestone_extended:grave_material",
@@ -12,7 +12,12 @@
         {
           "type": "minecraft:loot_table",
           "value": "gravestone_extended:graves/player/warrior/armor/leather",
-          "weight": 10
+          "weight": 65
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/warrior/armor/copper",
+          "weight": 35
         }
       ]
     },
@@ -67,7 +72,7 @@
       ]
     },
     {
-      "name": "bow",
+      "name": "ranged_weapon",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
@@ -76,18 +81,45 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "gravestone_extended:graves/player/warrior/bow",
-          "weight": 10
+          "value": "gravestone_extended:graves/player/warrior/bow"
         }
       ]
     },
     {
-      "name": "sword",
+      "name": "melee_weapon",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "gravestone_extended:graves/player/warrior/sword"
+          "value": "gravestone_extended:graves/player/warrior/sword",
+          "weight": 70
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/player/warrior/spear",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "name": "shield",
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shield",
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
+            }
+          }
         }
       ]
     }

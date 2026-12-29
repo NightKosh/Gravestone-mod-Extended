@@ -2,13 +2,26 @@
   "type": "gravestone_extended:grave",
   "pools": [
     {
-      "name": "bow",
+      "name": "bow_or_crossbow",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:bow",
-          "weight": 10,
+          "weight": 65,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "weight": 35,
           "modifier": {
             "type": "minecraft:set_damage",
             "damage": {

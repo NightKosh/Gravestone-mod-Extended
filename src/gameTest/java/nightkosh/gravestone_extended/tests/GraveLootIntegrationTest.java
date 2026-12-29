@@ -89,8 +89,8 @@ public class GraveLootIntegrationTest {
         var warrior = new LootContextGrave(human.entityType(), GraveContentType.WARRIOR,
                 EnumGraveMaterial.DIAMOND, GraveCorpseContentType.CORPSE);
         var warriorLoot = roll(level, "grave", warrior, 12);
-        helper.assertTrue(warriorLoot.stream().anyMatch(stack -> stack.is(Items.DIAMOND_SWORD)
-                && stack.getDamageValue() > 0), "Warrior sword tier/damage not applied");
+        helper.assertTrue(warriorLoot.stream().anyMatch(stack -> (stack.is(Items.DIAMOND_SWORD) || stack.is(Items.DIAMOND_SPEAR))
+                && stack.getDamageValue() > 0), "Warrior melee weapon tier/damage not applied");
         var dog = new LootContextGrave(EnumGraveTypeByEntity.DOGS_GRAVES, GraveContentType.OTHER,
                 EnumGraveMaterial.DIAMOND, GraveCorpseContentType.CORPSE);
         var dogLoot = roll(level, "grave", dog, 1);
