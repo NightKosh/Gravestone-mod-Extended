@@ -9,12 +9,11 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import nightkosh.gravestone.core.GSAdvancements;
 import nightkosh.gravestone.helper.AdvancementsHelper;
 import nightkosh.gravestone_extended.block_entity.AltarBlockEntity;
 import nightkosh.gravestone_extended.core.GSEAdvancements;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -33,7 +32,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
 public record DisenchantmentMessageToServer(String playerId, int xPos, int yPos, int zPos) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<DisenchantmentMessageToServer> TYPE =
-            new CustomPacketPayload.Type<>(fromNamespaceAndPath(ModInfo.ID, "altar_disenchantment"));
+            new CustomPacketPayload.Type<>(fromNamespaceAndPath(GSEModInfo.ID, "altar_disenchantment"));
 
     public static final StreamCodec<ByteBuf, DisenchantmentMessageToServer> STREAM_CODEC =
             StreamCodec.composite(

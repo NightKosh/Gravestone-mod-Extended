@@ -17,10 +17,10 @@ public class GSETags {
 
     public static final TagKey<Fluid> BLIGHTWATER = TagKey.create(
             Registries.FLUID,
-            fromNamespaceAndPath(ModInfo.ID, "blightwater"));
+            fromNamespaceAndPath(GSEModInfo.ID, "blightwater"));
 
     public static final TagKey<Item> MATERIAL_BONE = TagKey.create(
             Registries.ITEM,
-            fromNamespaceAndPath(ModInfo.ID, "material_bone"));
+            fromNamespaceAndPath(GSEModInfo.ID, "material_bone"));
 
 }

@@ -18,7 +18,7 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 public class GSESounds {
 
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS_REGISTER =
-            DeferredRegister.create(Registries.SOUND_EVENT, ModInfo.ID);
+            DeferredRegister.create(Registries.SOUND_EVENT, GSEModInfo.ID);
 
     public static final DeferredHolder<SoundEvent, SoundEvent> BLIGHTWATER_BUBBLING =
             registerSoundEvent("blightwater_bubbling", "blightwater.bubbling");
@@ -27,7 +27,7 @@ public class GSESounds {
             registerSoundEvent("blightwater_drop_of_acid", "blightwater.drop_of_acid");
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(String name, String path) {
-        return registerSoundEvent(name, fromNamespaceAndPath(ModInfo.ID, path));
+        return registerSoundEvent(name, fromNamespaceAndPath(GSEModInfo.ID, path));
     }
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(String name, Identifier identifier) {

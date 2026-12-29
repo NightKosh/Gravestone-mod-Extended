@@ -54,13 +54,13 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = GSEModInfo.ID, value = Dist.CLIENT)
 public class GSEEventsClient {
 
     @SubscribeEvent
     public static void registerSlimeChunkPulse(RegisterEvent event) {
         event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
-                fromNamespaceAndPath(ModInfo.ID, "slime_chunk_pulse"), () -> SlimeChunkPulse.MAP_CODEC);
+                fromNamespaceAndPath(GSEModInfo.ID, "slime_chunk_pulse"), () -> SlimeChunkPulse.MAP_CODEC);
     }
 
     @SubscribeEvent
@@ -99,8 +99,8 @@ public class GSEEventsClient {
     @SubscribeEvent
     public static void onRegisterFluidModelsEvent(RegisterFluidModelsEvent event) {
         var blightwaterModel = new FluidModel.Unbaked(
-                new Material(fromNamespaceAndPath(ModInfo.ID, "block/fluid/blightwater/still"), true),
-                new Material(fromNamespaceAndPath(ModInfo.ID, "block/fluid/blightwater/flow"), true),
+                new Material(fromNamespaceAndPath(GSEModInfo.ID, "block/fluid/blightwater/still"), true),
+                new Material(fromNamespaceAndPath(GSEModInfo.ID, "block/fluid/blightwater/flow"), true),
                 null, null);
         event.register(GSEFluids.BLIGHTWATER, blightwaterModel);
     }

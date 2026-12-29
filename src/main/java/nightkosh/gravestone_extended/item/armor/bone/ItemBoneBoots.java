@@ -1,7 +1,7 @@
 package nightkosh.gravestone_extended.item.armor.bone;
 
 import net.minecraft.world.item.equipment.ArmorType;
-import nightkosh.gravestone_extended.core.GSMaterials.BoneArmorTier;
+import nightkosh.gravestone_extended.core.GSEMaterials.BoneArmorTier;
 
 /**
  * Gravestone mod - Extended

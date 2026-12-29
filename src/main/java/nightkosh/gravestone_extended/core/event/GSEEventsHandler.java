@@ -12,7 +12,7 @@ import nightkosh.gravestone.helper.AdvancementsHelper;
 import nightkosh.gravestone_extended.core.GSEAdvancements;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSEItems;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
 
 import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
@@ -23,7 +23,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID)
+@EventBusSubscriber(modid = GSEModInfo.ID)
 public class GSEEventsHandler {
 //TODO    // Hopefully ensure we capture items before other things do (set to high so other mods can run before if they have more specialness
 //    @SubscribeEvent(priority = EventPriority.LOWEST)

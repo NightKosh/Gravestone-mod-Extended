@@ -31,9 +31,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
  */
 public final class GSEFeatures {
     private static final DeferredRegister<StructureType<?>> STRUCTURES =
-            DeferredRegister.create(Registries.STRUCTURE_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.STRUCTURE_TYPE, GSEModInfo.ID);
     private static final DeferredRegister<StructurePieceType> PIECES =
-            DeferredRegister.create(Registries.STRUCTURE_PIECE, ModInfo.ID);
+            DeferredRegister.create(Registries.STRUCTURE_PIECE, GSEModInfo.ID);
 
     public static final Supplier<StructureType<CatacombsStructure>> CATACOMBS =
             STRUCTURES.register("catacombs", () -> () -> CatacombsStructure.CODEC);
@@ -51,10 +51,10 @@ public final class GSEFeatures {
             PIECES.register("catacombs_portal", () -> (context, tag) -> new CatacombsPortal(tag));
 
     private static final DeferredRegister<MapCodec<? extends StructureProcessor>> PROCESSORS =
-            DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, ModInfo.ID);
+            DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, GSEModInfo.ID);
 
     private static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES =
-            DeferredRegister.create(Registries.FEATURE_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.FEATURE_TYPE, GSEModInfo.ID);
 
     static {
         PROCESSORS.register("grave", () -> GraveStructureProcessor.CODEC);

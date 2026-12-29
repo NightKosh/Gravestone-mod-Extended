@@ -21,7 +21,7 @@ import nightkosh.gravestone_extended.block_entity.spawner.*;
 public class GSEBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES_REGISTER =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GSEModInfo.ID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ASpawnerBlockEntity>> SPAWNER_SKELETON =
             BLOCK_ENTITIES_REGISTER.register(

@@ -18,7 +18,7 @@ import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.VanillaStructuresPositionHelper;
 import org.jspecify.annotations.Nullable;
 
@@ -42,7 +42,7 @@ public class ImpSkull extends Item {
     protected static final BlockPos UNEXISTED_POS = new BlockPos(0, 300, 0);
 
     private static final ResourceKey<Item> RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "imp_skull"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "imp_skull"));
 
     public ImpSkull(Item.Properties properties) {
         super(properties);

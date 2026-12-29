@@ -27,7 +27,7 @@ import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 import nightkosh.gravestone_extended.core.GSEGraveLoot;
-import nightkosh.gravestone_extended.core.GSLootTables;
+import nightkosh.gravestone_extended.core.GSELootTables;
 
 import java.util.Arrays;
 import java.util.List;
@@ -73,7 +73,7 @@ record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> item
                 .defaultBlockState()
                 .setValue(BlockGraveStone.FACING, fixedFacing.orElseGet(() -> Direction.Plane.HORIZONTAL.getRandomDirection(random)));
         // Roll once using the worldgen random source. Graves persists the resulting inventory.
-        var key = ResourceKey.create(Registries.LOOT_TABLE, GSLootTables.GRAVE);
+        var key = ResourceKey.create(Registries.LOOT_TABLE, GSELootTables.GRAVE);
         var params = new LootParams.Builder(level.getLevel())
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withParameter(LootContextGrave.KEY, graveContext)

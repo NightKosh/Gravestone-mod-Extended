@@ -12,7 +12,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import nightkosh.gravestone_extended.core.GSEItems;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import org.jspecify.annotations.Nullable;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
@@ -30,7 +30,7 @@ public class SlimeChunk extends Item {
     private static final int SLIME_CHUNK_CHANCE = 10;
 
     private static final ResourceKey<Item> RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "slime_chunk"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "slime_chunk"));
 
     public SlimeChunk() {
         super(new Item.Properties()

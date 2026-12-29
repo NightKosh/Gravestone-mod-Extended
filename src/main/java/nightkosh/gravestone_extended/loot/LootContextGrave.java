@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextKey;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveCorpseContentType;
 
@@ -19,7 +19,7 @@ import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveCorpseCont
 public record LootContextGrave(EnumGraveTypeByEntity entityType, GraveContentType contentType,
                                EnumGraveMaterial material, GraveCorpseContentType corpseType) {
     public static final ContextKey<LootContextGrave> KEY =
-            new ContextKey<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "grave"));
+            new ContextKey<>(Identifier.fromNamespaceAndPath(GSEModInfo.ID, "grave"));
 
     public static <E extends Enum<E>> Codec<E> enumCodec(E[] values) {
         return Codec.STRING.comapFlatMap(name -> {

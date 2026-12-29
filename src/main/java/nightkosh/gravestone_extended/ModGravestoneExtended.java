@@ -15,17 +15,17 @@ import org.apache.logging.log4j.Logger;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@Mod(ModInfo.ID)
+@Mod(GSEModInfo.ID)
 public class ModGravestoneExtended {
 
     public static ModGravestoneExtended INSTANCE;
 
-    public static final Logger LOGGER = LogManager.getLogger(ModInfo.ID);
+    public static final Logger LOGGER = LogManager.getLogger(GSEModInfo.ID);
 
     public ModGravestoneExtended(IEventBus eventBus, ModContainer container) {
         INSTANCE = this;
 
-        container.registerConfig(ModConfig.Type.LOCAL, GSEConfigs.SPEC, ModInfo.ID + ".toml");
+        container.registerConfig(ModConfig.Type.LOCAL, GSEConfigs.SPEC, GSEModInfo.ID + ".toml");
 
         GSEEntities.register(eventBus);
         GSESounds.register(eventBus);

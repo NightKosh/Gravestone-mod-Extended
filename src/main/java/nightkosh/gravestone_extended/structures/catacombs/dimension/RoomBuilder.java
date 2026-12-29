@@ -23,7 +23,7 @@ import nightkosh.gravestone_extended.worldgen.GeneratedStatue;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPileOfBonesSelector;
-import nightkosh.gravestone_extended.core.GSLootTables;
+import nightkosh.gravestone_extended.core.GSELootTables;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsPiece;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsBaseComponent;
 
@@ -177,7 +177,7 @@ public final class RoomBuilder {
         var state = Blocks.DISPENSER.defaultBlockState()
                 .setValue(DispenserBlock.FACING, facing);
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
-        var loot = ResourceKey.create(Registries.LOOT_TABLE, GSLootTables.CATACOMBS_TRAP_DISPENSER);
+        var loot = ResourceKey.create(Registries.LOOT_TABLE, GSELootTables.CATACOMBS_TRAP_DISPENSER);
         RandomizableContainer.setBlockEntityLootTable(level, randomAt(x, y, z), pos, loot);
     }
 

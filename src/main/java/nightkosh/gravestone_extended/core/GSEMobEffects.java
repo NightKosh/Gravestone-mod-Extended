@@ -16,7 +16,7 @@ import nightkosh.gravestone_extended.mob_effect.*;
 public class GSEMobEffects {
 
     public static final DeferredRegister<MobEffect> EFFECTS =
-            DeferredRegister.create(Registries.MOB_EFFECT, ModInfo.ID);
+            DeferredRegister.create(Registries.MOB_EFFECT, GSEModInfo.ID);
 
     public static final DeferredHolder<MobEffect, MobEffect> PURIFICATION =
             EFFECTS.register("purification", PurificationEffect::new);

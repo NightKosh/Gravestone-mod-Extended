@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class GSERecipes {
 
     private static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, ModInfo.ID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, GSEModInfo.ID);
 
     public static void register(IEventBus bus) {
         CONDITIONS.register("craftable_night_stone", () -> NightStoneRecipe.CODEC);

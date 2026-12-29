@@ -28,13 +28,13 @@ public class GSEVillagers {
     public static final String UNDERTAKER_ID = "undertaker";
 
     public static final DeferredRegister<PoiType> POI_TYPES_REGISTER =
-            DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, GSEModInfo.ID);
 
     public static final DeferredRegister<VillagerProfession> VILLAGER_PROFESSIONS_REGISTER =
-            DeferredRegister.create(Registries.VILLAGER_PROFESSION, ModInfo.ID);
+            DeferredRegister.create(Registries.VILLAGER_PROFESSION, GSEModInfo.ID);
 
     public static final ResourceKey<VillagerProfession> UNDERTAKER_KEY =
-            ResourceKey.create(Registries.VILLAGER_PROFESSION, fromNamespaceAndPath(ModInfo.ID, UNDERTAKER_ID));
+            ResourceKey.create(Registries.VILLAGER_PROFESSION, fromNamespaceAndPath(GSEModInfo.ID, UNDERTAKER_ID));
 
     public static final DeferredHolder<PoiType, PoiType> GOLDEN_GRAVE_STONE = POI_TYPES_REGISTER.register(
             "golden_grave_stone_poi",
@@ -47,7 +47,7 @@ public class GSEVillagers {
     public static final DeferredHolder<VillagerProfession, VillagerProfession> UNDERTAKER = VILLAGER_PROFESSIONS_REGISTER.register(
             UNDERTAKER_ID,
             () -> new VillagerProfession(
-                    Component.translatable("entity." + ModInfo.ID + ".villager." + UNDERTAKER_ID),
+                    Component.translatable("entity." + GSEModInfo.ID + ".villager." + UNDERTAKER_ID),
                     x -> x.getDelegate().is(GOLDEN_GRAVE_STONE),
                     x -> x.getDelegate().is(GOLDEN_GRAVE_STONE),
                     ImmutableSet.of(),
@@ -56,19 +56,19 @@ public class GSEVillagers {
                     Int2ObjectMap.ofEntries(
                             Int2ObjectMap.entry(
                                     1, ResourceKey.create(Registries.TRADE_SET,
-                                            fromNamespaceAndPath(ModInfo.ID, UNDERTAKER_ID + "/level_1"))),
+                                            fromNamespaceAndPath(GSEModInfo.ID, UNDERTAKER_ID + "/level_1"))),
                             Int2ObjectMap.entry(
                                     2, ResourceKey.create(Registries.TRADE_SET,
-                                            fromNamespaceAndPath(ModInfo.ID, UNDERTAKER_ID + "/level_2"))),
+                                            fromNamespaceAndPath(GSEModInfo.ID, UNDERTAKER_ID + "/level_2"))),
                             Int2ObjectMap.entry(
                                     3, ResourceKey.create(Registries.TRADE_SET,
-                                            fromNamespaceAndPath(ModInfo.ID, UNDERTAKER_ID + "/level_3"))),
+                                            fromNamespaceAndPath(GSEModInfo.ID, UNDERTAKER_ID + "/level_3"))),
                             Int2ObjectMap.entry(
                                     4, ResourceKey.create(Registries.TRADE_SET,
-                                            fromNamespaceAndPath(ModInfo.ID, UNDERTAKER_ID + "/level_4"))),
+                                            fromNamespaceAndPath(GSEModInfo.ID, UNDERTAKER_ID + "/level_4"))),
                             Int2ObjectMap.entry(
                                     5, ResourceKey.create(Registries.TRADE_SET,
-                                            fromNamespaceAndPath(ModInfo.ID, UNDERTAKER_ID + "/level_5")))
+                                            fromNamespaceAndPath(GSEModInfo.ID, UNDERTAKER_ID + "/level_5")))
                     )));
 
     public static void register(IEventBus eventBus) {

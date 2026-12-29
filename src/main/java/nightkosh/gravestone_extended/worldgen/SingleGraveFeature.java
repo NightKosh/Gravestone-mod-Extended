@@ -27,7 +27,7 @@ import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.ModGravestoneExtended;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSDimensions;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 
 import java.util.Optional;
@@ -40,7 +40,7 @@ import java.util.Optional;
  */
 public record SingleGraveFeature(boolean natural, GraveVariant variant) implements Feature {
     private static final TagKey<Block> GRAVE_GROUND = TagKey.create(
-            Registries.BLOCK, Identifier.fromNamespaceAndPath(ModInfo.ID, "single_grave_ground"));
+            Registries.BLOCK, Identifier.fromNamespaceAndPath(GSEModInfo.ID, "single_grave_ground"));
 
     public static final MapCodec<SingleGraveFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.BOOL.optionalFieldOf("natural", false)

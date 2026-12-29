@@ -5,7 +5,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import nightkosh.gravestone_extended.core.GSEMobEffects;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibility;
 
 /**
@@ -14,7 +14,7 @@ import nightkosh.gravestone_extended.core.compatibility.WitheredLandsCompatibili
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID)
+@EventBusSubscriber(modid = GSEModInfo.ID)
 public class GSEMobEffectEvents {
 
     @SubscribeEvent

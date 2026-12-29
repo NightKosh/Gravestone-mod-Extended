@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 public class GSEParticles {
 
     public static final DeferredRegister<ParticleType<?>> PARTICLES =
-            DeferredRegister.create(Registries.PARTICLE_TYPE, ModInfo.ID);
+            DeferredRegister.create(Registries.PARTICLE_TYPE, GSEModInfo.ID);
 
     public static final Supplier<SimpleParticleType> BLIGHTWATER_DRIP = PARTICLES.register(
             "blightwater_drip",

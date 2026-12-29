@@ -7,7 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.packets.ResurrectionMessageToServer;
 import nightkosh.gravestone_extended.packets.AltarSwitchScreenMessageToServer;
 import nightkosh.gravestone_extended.packets.DisenchantmentMessageToServer;
@@ -19,7 +19,7 @@ import nightkosh.gravestone_extended.packets.EnchantmentMessageToServer;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID)
+@EventBusSubscriber(modid = GSEModInfo.ID)
 public class GSEMessages {
 
     public static final String NETWORK_VERSION = "1";

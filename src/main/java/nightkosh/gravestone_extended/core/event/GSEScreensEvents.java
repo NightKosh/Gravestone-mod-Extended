@@ -7,7 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import nightkosh.gravestone_extended.core.GSEMenus;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.gui.AAltarScreen;
 import nightkosh.gravestone_extended.gui.ResurrectionScreen;
 import nightkosh.gravestone_extended.gui.DisenchantmentScreen;
@@ -20,7 +20,7 @@ import nightkosh.gravestone_extended.gui.container.AAltarContainerMenu;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = GSEModInfo.ID, value = Dist.CLIENT)
 public class GSEScreensEvents {
 
     @SubscribeEvent

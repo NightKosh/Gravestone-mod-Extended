@@ -15,42 +15,42 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 public class GSEEnchantments {
 
     public static final ResourceKey<Enchantment> BONE_RAIN =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "bone_rain"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "bone_rain"));
 
     public static final ResourceKey<Enchantment> CRIMSON_COPY =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "crimson_copy"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "crimson_copy"));
 
     public static final ResourceKey<Enchantment> VAMPIRIC_TOUCH =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "vampiric_touch"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "vampiric_touch"));
 
     public static final ResourceKey<Enchantment> POISONED_BLADE =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "poisoned_blade"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "poisoned_blade"));
 
     public static final ResourceKey<Enchantment> WITHERED_BLADE =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "withered_blade"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "withered_blade"));
 
     public static final ResourceKey<Enchantment> SHADOW_OF_DEATH =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "shadow_of_death"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "shadow_of_death"));
 
     public static final ResourceKey<Enchantment> TRUE_STRIKE =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "true_strike"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "true_strike"));
 
     public static final ResourceKey<Enchantment> WEB_CRAWLER =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "web_crawler"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "web_crawler"));
 
     public static final ResourceKey<Enchantment> FROZEN_NETHER =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "frozen_nether"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "frozen_nether"));
 
     public static final ResourceKey<Enchantment> MIRROR_OF_PAIN =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "mirror_of_pain"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "mirror_of_pain"));
 
     public static final ResourceKey<Enchantment> GILDED_SHEEN =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "gilded_sheen"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "gilded_sheen"));
 
     public static final ResourceKey<Enchantment> CURSE_OF_AWKWARDNESS =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "curse_of_awkwardness"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "curse_of_awkwardness"));
 
     public static final ResourceKey<Enchantment> CURSE_OF_FRAGILITY =
-            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(ModInfo.ID, "curse_of_fragility"));
+            ResourceKey.create(Registries.ENCHANTMENT, fromNamespaceAndPath(GSEModInfo.ID, "curse_of_fragility"));
 
 }

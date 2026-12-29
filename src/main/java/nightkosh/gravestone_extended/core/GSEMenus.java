@@ -21,7 +21,7 @@ import nightkosh.gravestone_extended.gui.container.EnchantmentContainerMenu;
 public class GSEMenus {
 
     public static final DeferredRegister<MenuType<?>> MENUS_REGISTER =
-            DeferredRegister.create(Registries.MENU, ModInfo.ID);
+            DeferredRegister.create(Registries.MENU, GSEModInfo.ID);
 
     public static final DeferredHolder<MenuType<?>, MenuType<ResurrectionContainerMenu>> ALTAR_RESURRECTION =
             registerMenuType(ResurrectionContainerMenu::new, "altar_resurrection");

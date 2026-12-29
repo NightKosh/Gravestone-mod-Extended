@@ -21,7 +21,7 @@ import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
 public class GSETabs {
 
     public static final DeferredRegister<CreativeModeTab> GSE_TAB =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ModInfo.ID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GSEModInfo.ID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MEMORIALS =
             GSE_TAB.register("gravestone_extended_enchanted_memorials", () -> CreativeModeTab.builder()

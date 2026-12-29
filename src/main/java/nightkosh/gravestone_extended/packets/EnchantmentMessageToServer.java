@@ -10,7 +10,7 @@ import nightkosh.gravestone.helper.AdvancementsHelper;
 import nightkosh.gravestone_extended.block_entity.AltarBlockEntity;
 import nightkosh.gravestone_extended.core.GSEAdvancements;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
 
 import javax.annotation.Nonnull;
@@ -27,7 +27,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
 public record EnchantmentMessageToServer(String playerId, int xPos, int yPos, int zPos) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<EnchantmentMessageToServer> TYPE =
-            new CustomPacketPayload.Type<>(fromNamespaceAndPath(ModInfo.ID, "altar_enchantment"));
+            new CustomPacketPayload.Type<>(fromNamespaceAndPath(GSEModInfo.ID, "altar_enchantment"));
 
     public static final StreamCodec<ByteBuf, EnchantmentMessageToServer> STREAM_CODEC =
             StreamCodec.composite(

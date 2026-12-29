@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.VanillaStructuresPositionHelper;
 
 import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
@@ -22,7 +22,7 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 public class EnderSkull extends ImpSkull {
 
     private static final ResourceKey<Item> RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "ender_skull"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "ender_skull"));
 
     public EnderSkull() {
         super(new Item.Properties()

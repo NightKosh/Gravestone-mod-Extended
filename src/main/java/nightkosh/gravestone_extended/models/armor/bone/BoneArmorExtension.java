@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import nightkosh.gravestone_extended.core.GSMaterials;
+import nightkosh.gravestone_extended.core.GSEMaterials;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -30,7 +30,7 @@ public final class BoneArmorExtension implements IClientItemExtensions {
     }
 
     static ModelLayerLocation layer(ArmorType type) {
-        return new ModelLayerLocation(GSMaterials.boneArmorId(type), "main");
+        return new ModelLayerLocation(GSEMaterials.boneArmorId(type), "main");
     }
 
     static MeshDefinition emptyMesh() {

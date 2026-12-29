@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 public class GSEFluids {
 
     public static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(Registries.FLUID, ModInfo.ID);
+            DeferredRegister.create(Registries.FLUID, GSEModInfo.ID);
 
     public static final Supplier<FlowingFluid> BLIGHTWATER = FLUIDS.register(
             "blightwater", BlightwaterFluid::new);

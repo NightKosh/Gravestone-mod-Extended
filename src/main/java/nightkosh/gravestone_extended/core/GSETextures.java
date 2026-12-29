@@ -15,8 +15,8 @@ public class GSETextures {
     private static final String GUI_LOCATION = "textures/gui/";
 
     // gui
-    public static final Identifier ALTAR_RESURRECTION_GUI = fromNamespaceAndPath(ModInfo.ID, GUI_LOCATION + "altar/resurrection.png");
-    public static final Identifier ALTAR_ENCHANTMENT_GUI = fromNamespaceAndPath(ModInfo.ID, GUI_LOCATION + "altar/enchanting.png");
-    public static final Identifier ALTAR_DISENCHANTMENT_GUI = fromNamespaceAndPath(ModInfo.ID, GUI_LOCATION + "altar/disenchanting.png");
+    public static final Identifier ALTAR_RESURRECTION_GUI = fromNamespaceAndPath(GSEModInfo.ID, GUI_LOCATION + "altar/resurrection.png");
+    public static final Identifier ALTAR_ENCHANTMENT_GUI = fromNamespaceAndPath(GSEModInfo.ID, GUI_LOCATION + "altar/enchanting.png");
+    public static final Identifier ALTAR_DISENCHANTMENT_GUI = fromNamespaceAndPath(GSEModInfo.ID, GUI_LOCATION + "altar/disenchanting.png");
 
 }

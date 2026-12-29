@@ -14,12 +14,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.resource.ListenerKey;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 
 import java.io.IOException;
 import java.util.EnumMap;
@@ -36,7 +33,7 @@ import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
  */
 public final class GraveNames extends SimplePreparableReloadListener<Map<GraveNames.NameGroup, List<String>>> {
     public static final ListenerKey<GraveNames> LISTENER_KEY =
-            ListenerKey.create(Identifier.fromNamespaceAndPath(ModInfo.ID, "grave_names"));
+            ListenerKey.create(Identifier.fromNamespaceAndPath(GSEModInfo.ID, "grave_names"));
     private static final Codec<List<String>> NAMES_CODEC = Codec.STRING.listOf()
             .fieldOf("names")
             .codec();
@@ -52,7 +49,7 @@ public final class GraveNames extends SimplePreparableReloadListener<Map<GraveNa
         private final EntityType<?> fallbackType;
 
         NameGroup(String fileName, EntityType<?> fallbackType) {
-            this.resource = Identifier.fromNamespaceAndPath(ModInfo.ID, "grave_names/" + fileName + ".json");
+            this.resource = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "grave_names/" + fileName + ".json");
             this.fallbackType = fallbackType;
         }
 

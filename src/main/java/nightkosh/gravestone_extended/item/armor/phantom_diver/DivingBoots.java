@@ -13,7 +13,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
-import nightkosh.gravestone_extended.core.GSMaterials.Costume;
+import nightkosh.gravestone_extended.core.GSEMaterials.Costume;
 import nightkosh.gravestone_extended.helper.TimeHelper;
 import org.jspecify.annotations.Nullable;
 

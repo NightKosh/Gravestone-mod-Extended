@@ -11,7 +11,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.BlocksAttacks;
 import nightkosh.gravestone_extended.core.GSETags;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,7 +27,7 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
 public class BoneShield extends ShieldItem implements IBoneShiled {
 
     private static final ResourceKey<Item> BONE_SHIELD_RK = ResourceKey.create(
-            Registries.ITEM, fromNamespaceAndPath(ModInfo.ID, "bone_shield"));
+            Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "bone_shield"));
 
     public BoneShield() {
         super(new Item.Properties()

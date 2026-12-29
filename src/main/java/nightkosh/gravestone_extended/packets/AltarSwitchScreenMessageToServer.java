@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nightkosh.gravestone_extended.block_entity.AltarBlockEntity;
 import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.gui.container.DisenchantmentContainerMenu;
 import nightkosh.gravestone_extended.gui.container.EnchantmentContainerMenu;
 import nightkosh.gravestone_extended.gui.container.ResurrectionContainerMenu;
@@ -28,7 +28,7 @@ public record AltarSwitchScreenMessageToServer(String playerId, int guiId, int x
         implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<AltarSwitchScreenMessageToServer> TYPE =
-            new CustomPacketPayload.Type<>(fromNamespaceAndPath(ModInfo.ID, "altar_switch_screen"));
+            new CustomPacketPayload.Type<>(fromNamespaceAndPath(GSEModInfo.ID, "altar_switch_screen"));
 
     public static final StreamCodec<ByteBuf, AltarSwitchScreenMessageToServer> STREAM_CODEC =
             StreamCodec.composite(
