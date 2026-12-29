@@ -24,13 +24,13 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class BlightwaterBlock extends LiquidBlock {
+public class Blightwater extends LiquidBlock {
 
     public static final ResourceKey RK = ResourceKey.create(
             Registries.BLOCK,
             fromNamespaceAndPath(GSEModInfo.ID, "blightwater"));
 
-    public BlightwaterBlock() {
+    public Blightwater() {
         super(GSEFluids.BLIGHTWATER.get(), BlockBehaviour.Properties
                 .ofFullCopy(Blocks.WATER)
                 .noLootTable()

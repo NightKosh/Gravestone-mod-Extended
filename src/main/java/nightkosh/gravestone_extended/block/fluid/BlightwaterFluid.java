@@ -163,20 +163,16 @@ public class BlightwaterFluid extends BaseFlowingFluid {
         } else if (state.is(Blocks.GRAVEL)) {
             level.setBlock(pos, Blocks.SAND.defaultBlockState(), 3);
             return true;
-        }
-        if (state.is(Blocks.DEEPSLATE)) {
+        } else if (state.is(Blocks.DEEPSLATE)) {
             level.setBlock(pos, Blocks.COBBLED_DEEPSLATE.defaultBlockState(), 3);
             return true;
-        }
-        if (state.is(Blocks.STONE_BRICKS) || state.is(Blocks.MOSSY_STONE_BRICKS)) {
+        } else if (state.is(Blocks.STONE_BRICKS) || state.is(Blocks.MOSSY_STONE_BRICKS)) {
             level.setBlock(pos, Blocks.CRACKED_STONE_BRICKS.defaultBlockState(), 3);
             return true;
-        }
-        if (state.is(Blocks.DEEPSLATE_BRICKS)) {
+        } else if (state.is(Blocks.DEEPSLATE_BRICKS)) {
             level.setBlock(pos, Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState(), 3);
             return true;
-        }
-        if (state.is(Blocks.DEEPSLATE_TILES)) {
+        } else if (state.is(Blocks.DEEPSLATE_TILES)) {
             level.setBlock(pos, Blocks.CRACKED_DEEPSLATE_TILES.defaultBlockState(), 3);
             return true;
         } else if (state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM)) {

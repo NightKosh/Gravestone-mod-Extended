@@ -1,8 +1,6 @@
 package nightkosh.gravestone_extended.models.block.execution;
 
-import nightkosh.gravestone_extended.block.enums.EnumCorpse;
 import nightkosh.gravestone_extended.models.block.ModelExecution;
-import org.lwjgl.opengl.GL11;
 
 /**
  * Gravestone mod - Extended

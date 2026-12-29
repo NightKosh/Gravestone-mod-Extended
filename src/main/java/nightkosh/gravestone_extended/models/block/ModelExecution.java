@@ -1,7 +1,5 @@
 package nightkosh.gravestone_extended.models.block;
 
-import nightkosh.gravestone_extended.block.enums.EnumCorpse;
-
 /**
  * Gravestone mod - Extended
  *

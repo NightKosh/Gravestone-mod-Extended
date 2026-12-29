@@ -33,7 +33,7 @@ import static nightkosh.gravestone_extended.block.execution.Execution.FACING;
  */
 public final class ExecutionPart extends Block {
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
-    public static final EnumProperty<EnumExecution> TYPE = EnumProperty.create("type", EnumExecution.class);
+    public static final EnumProperty<EExecution> TYPE = EnumProperty.create("type", EExecution.class);
 
     public enum Part implements StringRepresentable {
         MIDDLE(0, 1, 0), TOP(0, 2, 0),

@@ -11,7 +11,7 @@ import java.util.List;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public enum EnumExecution implements StringRepresentable {
+public enum EExecution implements StringRepresentable {
     GALLOWS("gallows", Part.MIDDLE, Part.TOP, Part.FRONT, Part.FRONT_MIDDLE, Part.FRONT_TOP),
     GIBBET("gibbet", Part.MIDDLE, Part.TOP, Part.FRONT, Part.FRONT_MIDDLE, Part.FRONT_TOP),
     STOCKS("stocks", Part.MIDDLE, Part.LEFT, Part.RIGHT, Part.LEFT_TOP, Part.RIGHT_TOP),
@@ -20,7 +20,7 @@ public enum EnumExecution implements StringRepresentable {
     private final String path;
     public final List<Part> parts;
 
-    EnumExecution(String path, Part... parts) {
+    EExecution(String path, Part... parts) {
         this.path = path;
         this.parts = List.of(parts);
     }

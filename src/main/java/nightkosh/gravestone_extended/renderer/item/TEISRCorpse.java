@@ -1,9 +1,5 @@
 package nightkosh.gravestone_extended.renderer.item;
 
-import net.minecraft.client.Minecraft;
-import nightkosh.gravestone_extended.block.enums.EnumCorpse;
-import org.lwjgl.opengl.GL11;
-
 /**
  * Gravestone mod - Extended
  *

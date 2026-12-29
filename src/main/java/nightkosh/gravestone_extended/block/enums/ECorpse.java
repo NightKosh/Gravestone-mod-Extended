@@ -1,14 +1,12 @@
 package nightkosh.gravestone_extended.block.enums;
 
-import nightkosh.gravestone_extended.ModGravestoneExtended;
-
 /**
  * Gravestone mod - Extended
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public enum EnumCorpse {//TODO implements IBlockEnum, IStringSerializable {
+public enum ECorpse {//TODO implements IBlockEnum, IStringSerializable {
     STEVE("item.corpse.steve", "corpse_steve", false),
     VILLAGER("item.corpse.villager", "corpse_villager"),
     DOG("item.corpse.dog", "corpse_dog", true, false),
@@ -24,15 +22,15 @@ public enum EnumCorpse {//TODO implements IBlockEnum, IStringSerializable {
     private boolean canBeResurrected;
     private boolean canBeHanged;
 
-    private EnumCorpse(String name, String blockModelName) {
+    private ECorpse(String name, String blockModelName) {
         this(name, blockModelName, true);
     }
 
-    private EnumCorpse(String name, String blockModelName, boolean canBeResurrected) {
+    private ECorpse(String name, String blockModelName, boolean canBeResurrected) {
         this(name, blockModelName, canBeResurrected, true);
     }
 
-    private EnumCorpse(String name, String blockModelName, boolean canBeResurrected, boolean canBeHanged) {
+    private ECorpse(String name, String blockModelName, boolean canBeResurrected, boolean canBeHanged) {
         this.name = name;
         this.blockModelName = blockModelName;
         this.canBeResurrected = canBeResurrected;
@@ -61,7 +59,7 @@ public enum EnumCorpse {//TODO implements IBlockEnum, IStringSerializable {
         return this.canBeResurrected;
     }
 
-    public static EnumCorpse getById(byte id) {
+    public static ECorpse getById(byte id) {
         if (id < values().length) {
             return values()[id];
         }

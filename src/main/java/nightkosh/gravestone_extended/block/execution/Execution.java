@@ -31,9 +31,9 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Execution extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-    public final EnumExecution type;
+    public final EExecution type;
 
-    public Execution(ResourceKey<Block> id, EnumExecution type) {
+    public Execution(ResourceKey<Block> id, EExecution type) {
         super(properties(id));
         this.type = type;
     }

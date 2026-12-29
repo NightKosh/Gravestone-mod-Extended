@@ -15,11 +15,11 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone_extended.block.*;
 import nightkosh.gravestone_extended.block.execution.Execution;
-import nightkosh.gravestone_extended.block.execution.EnumExecution;
+import nightkosh.gravestone_extended.block.execution.EExecution;
 import nightkosh.gravestone_extended.block.execution.ExecutionPart;
 import nightkosh.gravestone_extended.block.haunted_chest.*;
 import nightkosh.gravestone_extended.block.bone_block.*;
-import nightkosh.gravestone_extended.block.fluid.BlightwaterBlock;
+import nightkosh.gravestone_extended.block.fluid.Blightwater;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.block.memorial.MemorialPart;
 import nightkosh.gravestone_extended.block.pile_of_bones.*;
@@ -433,7 +433,7 @@ public class GSEBlocks {
             registerBlock("altar", ALTAR_RK, Altar::new);
 
     // fluids
-    public static final Supplier<LiquidBlock> BLIGHTWATER = registerBlock("blightwater", BlightwaterBlock::new);
+    public static final Supplier<LiquidBlock> BLIGHTWATER = registerBlock("blightwater", Blightwater::new);
 
     public static final ResourceKey BLIGHTWATER_CAULDRON_RK = ResourceKey.create(
             Registries.BLOCK,
@@ -452,12 +452,12 @@ public class GSEBlocks {
     public static final DeferredHolder<Block, ExecutionPart> EXECUTION_PART =
             registerBlock("execution_part", () -> new ExecutionPart(ResourceKey.create(
                     Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, "execution_part"))));
-    public static final DeferredHolder<Block, Execution> GALLOWS = registerExecution(EnumExecution.GALLOWS);
-    public static final DeferredHolder<Block, Execution> GIBBET = registerExecution(EnumExecution.GIBBET);
-    public static final DeferredHolder<Block, Execution> STOCKS = registerExecution(EnumExecution.STOCKS);
-    public static final DeferredHolder<Block, Execution> BURNING_STAKE = registerExecution(EnumExecution.BURNING_STAKE);
+    public static final DeferredHolder<Block, Execution> GALLOWS = registerExecution(EExecution.GALLOWS);
+    public static final DeferredHolder<Block, Execution> GIBBET = registerExecution(EExecution.GIBBET);
+    public static final DeferredHolder<Block, Execution> STOCKS = registerExecution(EExecution.STOCKS);
+    public static final DeferredHolder<Block, Execution> BURNING_STAKE = registerExecution(EExecution.BURNING_STAKE);
 
-    private static DeferredHolder<Block, Execution> registerExecution(EnumExecution type) {
+    private static DeferredHolder<Block, Execution> registerExecution(EExecution type) {
         var path = type.getSerializedName();
         var id = ResourceKey.create(Registries.BLOCK, fromNamespaceAndPath(GSEModInfo.ID, path));
         return registerBlock(path, id, () -> new Execution(id, type));
