@@ -27,6 +27,7 @@ public class ModGravestoneExtended {
 
         container.registerConfig(ModConfig.Type.LOCAL, GSEConfigs.SPEC, GSEModInfo.ID + ".toml");
 
+        GSEAttachments.register(eventBus);
         GSEEntities.register(eventBus);
         GSESounds.register(eventBus);
         GSEBlocks.register(eventBus);

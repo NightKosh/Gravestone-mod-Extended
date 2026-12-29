@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.block_entity.spawner.MobSpawner;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.helper.TimeHelper;
@@ -64,9 +65,9 @@ public class GraveStoneSpawn extends MobSpawner {
     @Override
     public void serverTick(@NotNull ServerLevel serverLevel, @NotNull BlockPos pos) {
         if (this.grave != null && this.grave.isSpawner()) {
-            var center = grave.getExistingDataOrNull(GSEDimensions.GRAVE_GROUP_CENTER.get());
+            var center = grave.getExistingDataOrNull(GSEAttachments.GRAVE_GROUP_CENTER.get());
             if (center != null) {
-                var group = serverLevel.getData(GSEDimensions.GRAVE_SPAWN_MANAGER.get())
+                var group = serverLevel.getData(GSEAttachments.GRAVE_SPAWN_MANAGER.get())
                         .tick(serverLevel, center, spawnDelay);
                 // Keep the existing saved Delay in sync so any loaded member can resume the clock.
                 spawnDelay = group.remaining();

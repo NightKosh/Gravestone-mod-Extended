@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import org.jspecify.annotations.Nullable;
@@ -93,14 +94,13 @@ public final class TeleporterCatacombs {
 
     private static BlockPos surfaceExit(ServerLevel caves, BlockPos anchor) {
         var links = caves.getChunkAt(anchor)
-                .getExistingDataOrNull(GSEDimensions.RETURN_PORTALS.get());
-        if (links == null) {
-            return anchor;
-        }
-        return links.stream()
-                .filter(p -> p.getX() == anchor.getX() && p.getZ() == anchor.getZ())
-                .findFirst()
-                .orElse(anchor);
+                .getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get());
+        return (links == null) ?
+                anchor :
+                links.stream()
+                        .filter(p -> p.getX() == anchor.getX() && p.getZ() == anchor.getZ())
+                        .findFirst()
+                        .orElse(anchor);
     }
 
     private static @Nullable BlockPos bottomCorner(ServerLevel level, BlockPos pos, Direction across) {
@@ -119,8 +119,7 @@ public final class TeleporterCatacombs {
     }
 
     private static boolean isPortal(ServerLevel level, BlockPos pos) {
-        return level.getBlockState(pos)
-                .is(GSEBlocks.PORTAL_CATACOMBS.get());
+        return level.getBlockState(pos).is(GSEBlocks.PORTAL_CATACOMBS.get());
     }
 
     private record Landing(BlockPos feet, Direction direction) {
@@ -149,4 +148,5 @@ public final class TeleporterCatacombs {
         var state = level.getBlockState(pos);
         return state.isAir() || state.is(Blocks.COBWEB);
     }
+
 }

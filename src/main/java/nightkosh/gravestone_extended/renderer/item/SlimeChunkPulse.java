@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import nightkosh.gravestone_extended.core.GSEItems;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -23,9 +23,8 @@ public record SlimeChunkPulse() implements RangeSelectItemModelProperty {
 
     @Override
     public float get(ItemStack stack, @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
-        if (owner instanceof Player player && player.getData(GSEItems.IN_SLIME_CHUNK)) {
-            long frame = player.level()
-                    .getGameTime() / TICKS_PER_FRAME % (2 * PEAK_FRAME);
+        if (owner instanceof Player player && player.getData(GSEAttachments.IN_SLIME_CHUNK)) {
+            long frame = player.level().getGameTime() / TICKS_PER_FRAME % (2 * PEAK_FRAME);
             return PEAK_FRAME - Math.abs(PEAK_FRAME - frame);
         }
         return 0;
@@ -35,4 +34,5 @@ public record SlimeChunkPulse() implements RangeSelectItemModelProperty {
     public MapCodec<SlimeChunkPulse> type() {
         return MAP_CODEC;
     }
+
 }

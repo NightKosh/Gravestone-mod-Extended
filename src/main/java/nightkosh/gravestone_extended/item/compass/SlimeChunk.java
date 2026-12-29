@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import nightkosh.gravestone_extended.core.GSEItems;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEModInfo;
 import org.jspecify.annotations.Nullable;
 
@@ -47,8 +47,8 @@ public class SlimeChunk extends Item {
             boolean active = level.dimension() == Level.OVERWORLD &&
                     WorldgenRandom.seedSlimeChunk(chunk.x(), chunk.z(), level.getSeed(), SLIME_CHUNK_SALT)
                             .nextInt(SLIME_CHUNK_CHANCE) == 0;
-            if (player.getData(GSEItems.IN_SLIME_CHUNK) != active) {
-                player.setData(GSEItems.IN_SLIME_CHUNK, active);
+            if (player.getData(GSEAttachments.IN_SLIME_CHUNK) != active) {
+                player.setData(GSEAttachments.IN_SLIME_CHUNK, active);
             }
         }
     }

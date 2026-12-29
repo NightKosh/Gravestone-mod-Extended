@@ -6,10 +6,8 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import com.mojang.serialization.Codec;
@@ -59,13 +57,6 @@ import static net.minecraft.resources.Identifier.fromNamespaceAndPath;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class GSEItems {
-
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, GSEModInfo.ID);
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> IN_SLIME_CHUNK =
-            ATTACHMENTS.register("in_slime_chunk", () -> AttachmentType.builder(() -> false)
-                    .sync(ByteBufCodecs.BOOL)
-                    .build());
 
     public static final DeferredRegister<Item> ITEMS_REGISTER =
             DeferredRegister.create(Registries.ITEM, GSEModInfo.ID);
@@ -195,20 +186,7 @@ public class GSEItems {
             () -> new Item(new Item.Properties()
                     .setId(ResourceKey.create(Registries.ITEM, fromNamespaceAndPath(GSEModInfo.ID, "blizzard")))));
 
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PLAYER_CEMETERIES =
-            ATTACHMENTS.register("player_cemeteries", GSEItems::cemeteries);
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<String, BlockPos>>> PET_CEMETERIES =
-            ATTACHMENTS.register("pet_cemeteries", GSEItems::cemeteries);
-
-    private static AttachmentType<Map<String, BlockPos>> cemeteries() {
-        return AttachmentType.<Map<String, BlockPos>>builder(() -> Map.of())
-                .serialize(Codec.unboundedMap(Codec.STRING, BlockPos.CODEC)
-                        .fieldOf("bindings"))
-                .build();
-    }
-
     public static void register(IEventBus eventBus) {
-        ATTACHMENTS.register(eventBus);
         ITEMS_REGISTER.register(eventBus);
     }
 

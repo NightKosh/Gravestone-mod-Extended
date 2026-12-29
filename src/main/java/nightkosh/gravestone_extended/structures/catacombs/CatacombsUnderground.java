@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
@@ -32,15 +33,10 @@ public final class CatacombsUnderground {
 
     public record Construction(BlockPos entrance, List<Room> rooms, boolean checked, int next) {
         public static final Codec<Construction> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                BlockPos.CODEC.fieldOf("entrance")
-                        .forGetter(Construction::entrance),
-                Room.CODEC.listOf()
-                        .fieldOf("rooms")
-                        .forGetter(Construction::rooms),
-                Codec.BOOL.fieldOf("checked")
-                        .forGetter(Construction::checked),
-                Codec.INT.fieldOf("next")
-                        .forGetter(Construction::next))
+                BlockPos.CODEC.fieldOf("entrance").forGetter(Construction::entrance),
+                Room.CODEC.listOf().fieldOf("rooms").forGetter(Construction::rooms),
+                Codec.BOOL.fieldOf("checked").forGetter(Construction::checked),
+                Codec.INT.fieldOf("next").forGetter(Construction::next))
                 .apply(instance, Construction::new));
     }
 
@@ -61,11 +57,11 @@ public final class CatacombsUnderground {
             return;
         }
         var exit = entrance.atY(GSEDimensions.CATACOMBS_EXIT_Y);
-        var links = level.getChunkAt(exit).getExistingDataOrNull(GSEDimensions.RETURN_PORTALS.get());
+        var links = level.getChunkAt(exit).getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get());
         if (links != null && links.stream().anyMatch(link -> sameColumn(link, entrance))) {
             return;
         }
-        var type = GSEDimensions.CATACOMBS_QUEUE.get();
+        var type = GSEAttachments.CATACOMBS_QUEUE.get();
         var pending = level.getData(type);
         if (pending.stream().anyMatch(job -> sameColumn(job.entrance(), entrance))) {
             return;
@@ -86,7 +82,7 @@ public final class CatacombsUnderground {
     }
 
     public static void tick(ServerLevel level) {
-        var type = GSEDimensions.CATACOMBS_QUEUE.get();
+        var type = GSEAttachments.CATACOMBS_QUEUE.get();
         var pending = level.getExistingDataOrNull(type);
         if (pending == null || pending.isEmpty()) {
             return;
@@ -146,10 +142,11 @@ public final class CatacombsUnderground {
 
     private static void finish(ServerLevel level, Construction job) {
         var chunk = level.getChunkAt(job.entrance());
-        var type = GSEDimensions.RETURN_PORTALS.get();
+        var type = GSEAttachments.RETURN_PORTALS.get();
         var links = new ArrayList<>(chunk.getData(type));
         links.add(job.entrance());
         chunk.setData(type, List.copyOf(links));
         LOGGER.info("Finished catacombs at {} with {} components", job.entrance(), job.rooms().size());
     }
+
 }

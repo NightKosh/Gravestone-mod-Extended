@@ -15,6 +15,7 @@ import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.api.grave_position.IGravePositionHandler;
 import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEItems;
 
 import java.util.ArrayList;
@@ -41,8 +42,8 @@ public class CemeteryHelper {
 
     public static void bind(ServerLevel level, BlockPos pos, boolean pets, String owner) {
         var type = pets ?
-                GSEItems.PET_CEMETERIES :
-                GSEItems.PLAYER_CEMETERIES;
+                GSEAttachments.PET_CEMETERIES :
+                GSEAttachments.PLAYER_CEMETERIES;
         var key = owner == null ?
                 SERVER :
                 owner;
@@ -98,8 +99,8 @@ public class CemeteryHelper {
             var key = owner(entity);
             if (key != null && origin instanceof ServerLevel serverLevel) {
                 var type = pets ?
-                        GSEItems.PET_CEMETERIES :
-                        GSEItems.PLAYER_CEMETERIES;
+                        GSEAttachments.PET_CEMETERIES :
+                        GSEAttachments.PLAYER_CEMETERIES;
                 for (var world : serverLevel.getServer().getAllLevels()) {
                     var center = world.getData(type).get(key);
                     if (center != null) {
@@ -129,9 +130,9 @@ public class CemeteryHelper {
         @Override
         public Direction graveFacing(Level level, Entity entity, BlockPos pos, DamageSource source) {
             var cemetery = memorial(level, entity);
-            return cemetery == null
-                    ? null
-                    : cemetery.facing();
+            return cemetery == null ?
+                    null :
+                    cemetery.facing();
         }
 
         @Override
@@ -155,11 +156,12 @@ public class CemeteryHelper {
                         if (level.getBlockState(target).getBlock() instanceof BlockGraveStone) {
                             break;
                         }
-                        if (level.getWorldBorder()
-                                .isWithinBounds(target) && level.isInWorldBounds(target) &&
-                                level.getFluidState(target)
-                                        .isEmpty() && level.isEmptyBlock(target.above()) &&
-                                level.getBlockEntity(target.below()) == null && canGenerateGraveAtCoordinates(level, target)) {
+                        if (level.getWorldBorder().isWithinBounds(target) &&
+                                level.isInWorldBounds(target) &&
+                                level.getFluidState(target).isEmpty() &&
+                                level.isEmptyBlock(target.above()) &&
+                                level.getBlockEntity(target.below()) == null &&
+                                canGenerateGraveAtCoordinates(level, target)) {
                             places.add(target);
                             break;
                         }

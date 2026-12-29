@@ -8,13 +8,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import nightkosh.gravestone_extended.core.GSEConfigs;
-import nightkosh.gravestone_extended.core.GSEItems;
+import nightkosh.gravestone_extended.core.*;
 import nightkosh.gravestone_extended.item.armor.phantom_diver.DivingHelmet;
-import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
-import nightkosh.gravestone_extended.core.GSEEnchantments;
-import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.helper.FogHandler;
 import nightkosh.gravestone_extended.helper.GSEEnchantmentHelper;
 import nightkosh.gravestone_extended.helper.TimeHelper;
@@ -38,7 +34,7 @@ public class GSETickEventHandler {
             if (level.dimension() == GSEDimensions.CATACOMBS) {
                 CatacombsUnderground.tick(level);
             }
-            var groups = level.getExistingDataOrNull(GSEDimensions.GRAVE_SPAWN_MANAGER.get());
+            var groups = level.getExistingDataOrNull(GSEAttachments.GRAVE_SPAWN_MANAGER.get());
             if (groups != null) {
                 groups.endTick();
             }
