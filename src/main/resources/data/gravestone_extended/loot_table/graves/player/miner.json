@@ -2,13 +2,26 @@
   "type": "gravestone_extended:grave",
   "pools": [
     {
-      "name": "diamond_or_emerald",
+      "name": "gems",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 0.2
       },
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:diamond",
@@ -74,13 +87,26 @@
       ]
     },
     {
-      "name": "iron_or_gold",
+      "name": "ingots",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
         "chance": 0.6
       },
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_ingot",
+          "weight": 30,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3,
+              "max": 5
+            }
+          }
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
@@ -110,6 +136,87 @@
       ]
     },
     {
+      "name": "supplies",
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:coal",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:torch",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lantern",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "name": "stone_or_copper_pickaxe",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "STONE"
+      },
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_pickaxe",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_pickaxe",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "iron_pickaxe",
       "rolls": 1,
       "condition": {
@@ -126,7 +233,7 @@
             "damage": {
               "type": "minecraft:uniform",
               "min": 0.1,
-              "max": 0.5
+              "max": 0.3
             }
           }
         }
@@ -149,7 +256,7 @@
             "damage": {
               "type": "minecraft:uniform",
               "min": 0.1,
-              "max": 0.7
+              "max": 0.3
             }
           }
         }
