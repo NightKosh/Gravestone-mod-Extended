@@ -1,0 +1,54 @@
+{
+  "type": "gravestone_extended:grave",
+  "pools": [
+    {
+      "name": "iron_tool",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "IRON"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shears",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 0.1,
+              "max": 0.3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "supplies",
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honeycomb"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bundle"
+        }
+      ]
+    }
+  ]
+}
