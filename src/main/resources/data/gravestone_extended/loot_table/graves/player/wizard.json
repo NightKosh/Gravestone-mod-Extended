@@ -2,13 +2,157 @@
   "type": "gravestone_extended:grave",
   "pools": [
     {
-      "name": "ender_pearl_or_blaze_powder_or_glowstone_dust",
+      "name": "common_ingredients",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
-        "chance": 0.2
+        "chance": 0.4
       },
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fermented_spider_eye",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 8
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_ink_sac",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "uncommon_ingredients",
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:phantom_membrane",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glowstone_dust",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3,
+              "max": 10
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:magma_cream",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:resin_clump",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glistering_melon_slice",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_foot",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "name": "rare_ingredients",
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ghast_tear",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:ender_pearl",
@@ -37,67 +181,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glowstone_dust",
-          "weight": 10,
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 3,
-              "max": 10
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "magma_cream_or_gunpowder",
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.35
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:magma_cream",
-          "weight": 10,
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 1,
-              "max": 4
-            }
-          }
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gunpowder",
-          "weight": 10,
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 1,
-              "max": 8
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "ghast_tear_or_nether_wart",
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.2
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ghast_tear",
-          "weight": 10,
+          "name": "minecraft:wind_charge",
+          "weight": 5,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -109,72 +194,91 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:nether_wart",
-          "weight": 10,
+          "name": "minecraft:ice_ball",
+          "weight": 5,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 10
+              "max": 2
             }
           }
         }
       ]
     },
     {
-      "name": "spider_eyes",
+      "name": "candles",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
-        "chance": 0.4
+        "chance": 0.15
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:spider_eye",
-          "weight": 10,
+          "name": "minecraft:candle",
+          "weight": 1,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 6
+              "max": 3
             }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fermented_spider_eye",
-          "weight": 10,
+          "name": "minecraft:white_candle",
+          "weight": 1,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 4
+              "max": 3
             }
           }
-        }
-      ]
-    },
-    {
-      "name": "golden_carrot_or_speckled_melon",
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.25
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_carrot",
-          "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glistering_melon_slice",
-          "weight": 10
+          "name": "minecraft:black_candle",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_candle",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:purple_candle",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
         }
       ]
     },
@@ -214,8 +318,8 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 5,
-              "max": 15
+              "min": 2,
+              "max": 4
             }
           }
         }
@@ -253,7 +357,7 @@
             "count": {
               "type": "minecraft:uniform",
               "min": 3,
-              "max": 11
+              "max": 5
             }
           }
         }
