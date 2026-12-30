@@ -90,6 +90,30 @@
           "weight": 10
         }
       ]
+    },
+    {
+      "name": "leather_or_copper_armor",
+      "rolls": 1,
+      "condition": {
+        "type": "gravestone_extended:grave_material",
+        "material": "STONE"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_horse_armor",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_horse_armor",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 85
+        }
+      ]
     }
   ]
 }
