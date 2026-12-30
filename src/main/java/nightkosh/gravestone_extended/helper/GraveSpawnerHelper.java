@@ -29,9 +29,10 @@ public final class GraveSpawnerHelper extends nightkosh.gravestone.helper.GraveS
         if (GSEConfigs.SPAWN_MOB_AT_GRAVE_DESTRUCTION.get() && level.getRandom().nextInt(10) == 0) {
             if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave) {
                 var entityType = GraveStoneSpawn.getMobTypeToSpawn(grave, level);
-                var mob = (LivingEntity) entityType.create(level, EntitySpawnReason.EVENT);
-                mob.snapTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 0, 0);
-                level.addFreshEntity(mob);
+                if (entityType.create(level, EntitySpawnReason.EVENT) instanceof LivingEntity mob) {
+                    mob.snapTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 0, 0);
+                    level.addFreshEntity(mob);
+                }
             }
         }
     }
