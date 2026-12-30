@@ -2,7 +2,7 @@
   "type": "gravestone_extended:grave",
   "pools": [
     {
-      "name": "compass_or_clock_or_map",
+      "name": "navigation_and_journal",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
@@ -12,22 +12,32 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:compass",
-          "weight": 10
+          "weight": 25
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:clock",
-          "weight": 10
+          "weight": 20
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:map",
-          "weight": 10
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:writable_book",
+          "weight": 15
         }
       ]
     },
     {
-      "name": "painting_or_record_or_book",
+      "name": "souvenirs",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
@@ -37,30 +47,66 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:painting",
-          "weight": 10,
+          "weight": 80,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 5
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/other/pottery_sherds",
+          "weight": 80
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:armadillo_scute",
+          "weight": 60,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
             }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:writable_book",
-          "weight": 10
+          "name": "minecraft:turtle_scute",
+          "weight": 40
         },
         {
           "type": "minecraft:loot_table",
           "value": "gravestone_extended:graves/other/records",
-          "weight": 10
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:goat_horn",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_instrument",
+            "options": "#minecraft:regular_goat_horns"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:goat_horn",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_instrument",
+            "options": "#minecraft:screaming_goat_horns"
+          }
         }
       ]
     },
     {
-      "name": "stick",
+      "name": "supplies",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
@@ -70,20 +116,56 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:stick",
-          "weight": 10,
+          "weight": 30,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 3,
-              "max": 12
+              "min": 2,
+              "max": 6
             }
           }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:torch",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lantern",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bundle",
+          "weight": 10
         }
       ]
     },
     {
-      "name": "cookie",
+      "name": "provisions",
       "rolls": 1,
       "condition": {
         "type": "minecraft:random_chance",
@@ -93,15 +175,85 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:cookie",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 5
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dried_kelp",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sweet_berries",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_berries",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
           "weight": 10,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 3,
-              "max": 8
+              "min": 1,
+              "max": 2
             }
           }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "weight": 5
         }
       ]
     },

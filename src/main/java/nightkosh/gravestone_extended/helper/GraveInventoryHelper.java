@@ -23,9 +23,9 @@ public final class GraveInventoryHelper {
     public static GraveCorpseContentType getRandomCorpseContentType(
             EnumGraveTypeByEntity type, EnumGraveMaterial material, RandomSource random) {
         var result = chooseCorpseContentType(material, random);
-        boolean animal = type == EnumGraveTypeByEntity.DOGS_GRAVES ||
+        boolean animal = (type == EnumGraveTypeByEntity.DOGS_GRAVES ||
                 type == EnumGraveTypeByEntity.CATS_GRAVES ||
-                type == EnumGraveTypeByEntity.HORSE_GRAVES;
+                type == EnumGraveTypeByEntity.HORSE_GRAVES);
         if (animal && result == GraveCorpseContentType.SKULL_BONES_AND_FLESH) {
             result = GraveCorpseContentType.BONES_AND_FLESH;
         }
@@ -191,11 +191,9 @@ public final class GraveInventoryHelper {
     }
 
     private static EnumGraveMaterial getAdventureContentType(RandomSource random) {
-        if (random.nextInt(10) <= 2) {
-            return EnumGraveMaterial.EMERALD;//30%: preserve the old nextInt(10) <= 2 condition.
-        } else {
-            return EnumGraveMaterial.STONE;//70%
-        }
+        return random.nextInt(100) < 3 ?
+                EnumGraveMaterial.EMERALD : 
+                EnumGraveMaterial.STONE;
     }
 
     private static EnumGraveMaterial getTreasuryContentType(RandomSource random) {

@@ -8,87 +8,971 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:pig_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:pig",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:sheep_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:sheep",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:cow_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:cow",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:chicken_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:squid_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:wolf_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:mooshroom_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ocelot_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:horse_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:chicken",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:rabbit_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:rabbit",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:villager_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:parrot_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:llama_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:polar_bear_spawn_egg",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:silverfish_spawn_egg",
-          "weight": 10
+          "name": "minecraft:horse_spawn_egg",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:horse",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:donkey_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:donkey",
+                "PersistenceRequired": true
+              }
+            }
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:mule_spawn_egg",
-          "weight": 10
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:mule",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:zombie_spawn_egg",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:zombie",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skeleton_spawn_egg",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:skeleton",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spider_spawn_egg",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:spider",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wolf_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:wolf",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cat_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:cat",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fox_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:fox",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bee_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:bee",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:frog_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:frog",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:goat_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:goat",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:armadillo_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:armadillo",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:axolotl_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:axolotl",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:llama_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:llama",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:husk_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:husk",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stray_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:stray",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bogged_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:bogged",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:parched_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:parched",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:drowned_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:drowned",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pillager_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:pillager",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:creeper_spawn_egg",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:creeper",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ocelot_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:ocelot",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:parrot_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:parrot",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:panda_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:panda",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mooshroom_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:mooshroom",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:polar_bear_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:polar_bear",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:camel_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:camel",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:turtle_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:turtle",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:allay_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:allay",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bat_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:bat",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:squid_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:squid",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_squid_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:glow_squid",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:witch_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:witch",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:vindicator_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:vindicator",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:silverfish_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:silverfish",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:slime_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:slime",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:frostbite_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:frostbite",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sulfur_cube_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:sulfur_cube",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skeleton_horse_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:skeleton_horse",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:zombie_horse_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:zombie_horse",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:camel_husk_spawn_egg",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:camel_husk",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cave_spider_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:cave_spider",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ravager_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:ravager",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:guardian_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:guardian",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dolphin_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:dolphin",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:nautilus_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:nautilus",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:zombie_nautilus_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:zombie_nautilus",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:strider_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:strider",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:piglin_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:piglin",
+                "PersistenceRequired": true,
+                "IsImmuneToZombification": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:hoglin_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:hoglin",
+                "PersistenceRequired": true,
+                "IsImmuneToZombification": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:zoglin_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:zoglin",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:zombified_piglin_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:zombified_piglin",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:magma_cube_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:magma_cube",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wither_skeleton_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:wither_skeleton",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blaze_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:blaze",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:breeze_spawn_egg",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:breeze",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ghast_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:ghast",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:phantom_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:phantom",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:endermite_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:endermite",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enderman_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:enderman",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shulker_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:shulker",
+                "PersistenceRequired": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:piglin_brute_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:piglin_brute",
+                "PersistenceRequired": true,
+                "IsImmuneToZombification": true
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:evoker_spawn_egg",
+          "weight": 25,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": {
+                "id": "minecraft:evoker",
+                "PersistenceRequired": true
+              }
+            }
+          }
         }
       ]
     }
