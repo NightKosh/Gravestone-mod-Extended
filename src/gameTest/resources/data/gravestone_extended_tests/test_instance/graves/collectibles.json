@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "gravestone_extended_tests:collectibles",
+  "environment": "minecraft:default",
+  "structure": "gravestone_extended_tests:empty",
+  "max_ticks": 100
+}

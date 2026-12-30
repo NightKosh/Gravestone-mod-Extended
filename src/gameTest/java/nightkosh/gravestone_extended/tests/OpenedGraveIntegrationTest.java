@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
-import nightkosh.gravestone_extended.worldgen.GraveVariant;
+import nightkosh.gravestone_extended.worldgen.EGraveVariant;
 import nightkosh.gravestone_extended.worldgen.SingleGraveFeature;
 
 /** Tests opened-grave geometry and rejection before world modification. */
@@ -16,7 +16,7 @@ public final class OpenedGraveIntegrationTest {
     public static void check(GameTestHelper helper) {
         var level = helper.getLevel();
         var origin = helper.absolutePos(new BlockPos(0, 5, 0));
-        var feature = new SingleGraveFeature(false, GraveVariant.OPENED);
+        var feature = new SingleGraveFeature(false, EGraveVariant.OPENED);
         var directions = java.util.EnumSet.noneOf(Direction.class);
         for (int seed = 0; seed < 40; seed++) {
             prepare(helper, origin);
@@ -78,7 +78,7 @@ public final class OpenedGraveIntegrationTest {
         var random = RandomSource.create(1);
         int opened = 0;
         for (int i = 0; i < 10000; i++) {
-            if (GraveVariant.RANDOM.resolve(random) == GraveVariant.OPENED) {
+            if (EGraveVariant.RANDOM.resolve(random) == EGraveVariant.OPENED) {
                 opened++;
             }
         }

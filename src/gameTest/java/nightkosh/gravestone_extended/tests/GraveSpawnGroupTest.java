@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 
 import java.util.Set;
@@ -27,7 +27,7 @@ final class GraveSpawnGroupTest {
         var second = reload(level, secondPos, 20);
         var area = new AABB(center).inflate(4);
         int chance = GSEConfigs.GROUPED_GRAVE_SPAWN_CHANCE.get();
-        var groups = level.getData(GSDimensions.GRAVE_SPAWN_MANAGER.get());
+        var groups = level.getData(GSEAttachments.GRAVE_SPAWN_MANAGER.get());
         var player = helper.makeMockServerPlayerInLevel();
         try {
             helper.assertTrue(tick(level, first) == 2, "Clock advanced without a nearby player");
@@ -35,7 +35,7 @@ final class GraveSpawnGroupTest {
             GSEConfigs.GROUPED_GRAVE_SPAWN_CHANCE.set(100);
             player.teleportTo(level, center.getX() + 0.5, center.getY() + 1, center.getZ() - 0.5,
                     Set.of(), 0, 0, true);
-            helper.assertTrue(center.equals(first.getExistingDataOrNull(GSDimensions.GRAVE_GROUP_CENTER.get())),
+            helper.assertTrue(center.equals(first.getExistingDataOrNull(GSEAttachments.GRAVE_GROUP_CENTER.get())),
                     "Group lost on reload");
             helper.assertTrue(tick(level, first) == 1 && tick(level, second) == 1,
                     "Expected one countdown per room");

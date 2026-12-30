@@ -29,6 +29,28 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
 //minecraft.accessTransformers.entry public net.minecraft.client.Minecraft textureManager # textureManager
 
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+// GameTestServer builds its dimensions from this preset and ignores datapack level stems.
+tasks.named('processGameTestResources') {
+    def catacombs = project.file('src/main/resources/data/gravestone_extended/dimension/catacombs.json')
+    inputs.file(catacombs)
+    from('src/gameTest/templates/flat_all_dimensions.json.template') {
+        into 'data/minecraft/worldgen/world_preset'
+        rename { 'flat_all_dimensions.json' }
+        expand(catacombs: catacombs.getText('UTF-8'))
+    }
+}
+
+def testModId = 'gravestone_extended_tests'
+def testGroup = providers.gradleProperty('tests').getOrElse('all')
+def testFilter = testGroup == 'all' ? '*' : testGroup + '/*'
+
 // Default run configurations.
 // These can be tweaked, removed, or duplicated as needed.
 runs {
@@ -63,7 +85,11 @@ runs {
     // By default, the server will crash when no gametests are provided.
     // The gametest system is also enabled by default for other run configs under the /test command.
     gameTestServer {
-        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        modSources.add(testModId, project.sourceSets.gameTest)
+        systemProperty 'neoforge.enabledGameTestNamespaces', testModId
+        systemProperty 'forge.logging.console.level', 'info'
+        systemProperty 'forge.logging.markers', ''
+        arguments.addAll('--tests', testModId + ':' + testFilter)
     }
 
     clientData {
@@ -112,7 +138,13 @@ tasks.register('checkGravePlacement', JavaExec) {
 }
 
 tasks.named('check') {
-    dependsOn tasks.named('checkGravePlacement')
+    dependsOn 'checkGravePlacement', 'gameTestClasses'
+}
+
+tasks.register('checkAll') {
+    group = 'verification'
+    description = 'Runs fast checks and the Minecraft GameTest server.'
+    dependsOn 'check', 'runGameTestServer'
 }
 
 // Sets up a dependency configuration called 'localRuntime'.
@@ -202,6 +234,8 @@ tasks.withType(JavaCompile).configureEach {
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
 idea {
     module {
+        testSources.from(sourceSets.gameTest.java.srcDirs)
+        testResources.from(sourceSets.gameTest.resources.srcDirs)
         downloadSources = true
         downloadJavadoc = true
     }

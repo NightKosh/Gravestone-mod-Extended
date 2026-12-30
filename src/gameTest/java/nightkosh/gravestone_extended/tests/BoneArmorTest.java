@@ -22,8 +22,8 @@ import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEItems;
-import nightkosh.gravestone_extended.core.GSMaterials;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEMaterials;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.item.armor.bone.IBoneArmor;
 
 final class BoneArmorTest {
@@ -51,14 +51,14 @@ final class BoneArmorTest {
         var level = helper.getLevel();
         var recipes = level.getServer()
                 .getRecipeManager();
-        var recipeId = Identifier.fromNamespaceAndPath(ModInfo.ID, "armor/bone/" + type.getName());
+        var recipeId = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "armor/bone/" + type.getName());
         var recipe = recipes.byKey(ResourceKey.create(Registries.RECIPE, recipeId))
                 .orElseThrow()
                 .value();
         helper.assertTrue(recipe instanceof ShapedRecipe shaped && shaped.assemble(CraftingInput.EMPTY)
                 .is(basic), "Wrong recipe output " + type);
 
-        var upgradeId = Identifier.fromNamespaceAndPath(ModInfo.ID, "armor/bone/netherite_" + type.getName());
+        var upgradeId = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "armor/bone/netherite_" + type.getName());
         var upgrade = recipes.byKey(ResourceKey.create(Registries.RECIPE, upgradeId))
                 .orElseThrow()
                 .value();
@@ -90,7 +90,7 @@ final class BoneArmorTest {
         helper.assertTrue(equipment != null && equipment.slot() == slot && equipment.assetId()
                 .orElseThrow()
                 .identifier()
-                .equals(GSMaterials.boneArmorId(type)), "Wrong equipment asset or slot " + type);
+                .equals(GSEMaterials.boneArmorId(type)), "Wrong equipment asset or slot " + type);
         var modifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
         helper.assertTrue(modifiers != null && modifiers.compute(Attributes.ARMOR, 0, slot) == reference.defense().get(type) &&
                 modifiers.compute(Attributes.ARMOR_TOUGHNESS, 0, slot) == reference.toughness() &&

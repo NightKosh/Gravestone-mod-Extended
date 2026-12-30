@@ -57,9 +57,22 @@ For more information visit [official site](http://gravestone.nightkosh.com/) or 
         gradlew build
     ```
 4. Run tests
-    ```
-        gradlew -I gradle/grave-loot-tests.init.gradle runGameTestServer --offline --no-configuration-cache
-    ```
+
+    Reload the Gradle project in IntelliJ IDEA after upgrading. Gradle imports
+    `src/gameTest` as a separate source set. The test mod and its world preset
+    are loaded only by the GameTest server and stay out of the release JAR.
+
+    | Command | Checks |
+    | --- | --- |
+    | `gradlew check` | Compile GameTests, process their resources and run fast checks, including grave placement |
+    | `gradlew build` | Run `check` and build the mod without starting Minecraft |
+    | `gradlew runGameTestServer` | Run all Minecraft integration tests |
+    | `gradlew runGameTestServer -Ptests=graves` | Run one group (`graves`, `catacombs`, `equipment` or `items`) |
+    | `gradlew checkAll` | Run fast checks and the GameTest server |
+
+    Use `.\gradlew.bat` in PowerShell or `./gradlew` on Linux and macOS.
+    Groups correspond to the subdirectories under
+    `src/gameTest/resources/data/gravestone_extended_tests/test_instance`.
 
 For more information, look at "minecraft NeoForge" README.txt file (it's not included to this repository) or [this link](https://docs.neoforged.net/)
 

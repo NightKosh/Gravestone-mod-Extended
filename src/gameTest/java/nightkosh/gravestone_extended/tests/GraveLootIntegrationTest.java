@@ -14,12 +14,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.core.GSEGraveLoot;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEItems;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
@@ -31,41 +29,15 @@ import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block.FlowerType;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * Gravestone mod - Extended
- * Loaded only by the GameTest run with the test source set attached.
  *
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@Mod("gravestone_loot_tests")
 public class GraveLootIntegrationTest {
-    public GraveLootIntegrationTest(IEventBus bus) {
-        DeferredRegister<Consumer<GameTestHelper>> functions =
-                DeferredRegister.create(Registries.TEST_FUNCTION, "gravestone_loot_tests");
-        functions.register("bone_armor", () -> BoneArmorTest::check);
-        functions.register("bone_tools", () -> BoneToolsTest::check);
-        functions.register("costumes", () -> CostumeTest::check);
-        functions.register("composition", () -> GraveLootIntegrationTest::checkComposition);
-        functions.register("names", () -> GraveNamesIntegrationTest::check);
-        functions.register("mausoleum", () -> MausoleumTest::check);
-        functions.register("catacombs_layout", () -> CatacombsLayoutTest::check);
-        functions.register("catacombs_dimension", () -> CatacombsDimensionTest::check);
-        functions.register("catacombs_portal", () -> CatacombsPortalTest::check);
-        functions.register("night_stone", () -> NightStoneTest::check);
-        functions.register("execution", () -> ExecutionTest::check);
-        functions.register("thunder_stone", () -> ThunderStoneTest::check);
-        functions.register("opened_grave", () -> OpenedGraveIntegrationTest::check);
-        functions.register("brewing", () -> BrewingIntegrationTest::check);
-        functions.register("cemetery", () -> VillageCemeteryTest::check);
-        functions.register("memorial", () -> MemorialIntegrationTest::check);
-        functions.register("unloaded_cemetery", () -> UnloadedCemeteryTest::check);
-        functions.register(bus);
-    }
-
-    private static void checkComposition(GameTestHelper helper) {
+    static void checkComposition(GameTestHelper helper) {
         var level = helper.getLevel();
         var human = new LootContextGrave(EnumGraveTypeByEntity.PLAYER_GRAVES, GraveContentType.JUNK,
                 EnumGraveMaterial.STONE, GraveCorpseContentType.BONES_AND_FLESH);
@@ -212,7 +184,7 @@ public class GraveLootIntegrationTest {
         helper.assertTrue(foundDryBones && foundNoLeather, "Flesh and leather must be optional");
     }
 
-    private static List<ItemStack> roll(ServerLevel level, String path, LootContextGrave grave, long seed) {
+    static List<ItemStack> roll(ServerLevel level, String path, LootContextGrave grave, long seed) {
         var key = ResourceKey.create(Registries.LOOT_TABLE,
                 Identifier.fromNamespaceAndPath("gravestone_extended", "graves/" + path));
         var params = new LootParams.Builder(level)

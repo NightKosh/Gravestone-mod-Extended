@@ -26,9 +26,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
-import nightkosh.gravestone_extended.core.GSLootTables;
+import nightkosh.gravestone_extended.core.GSELootTables;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block.memorial.Memorial;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone.api.grave.EnumGraveType;
@@ -36,15 +36,16 @@ import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 import nightkosh.gravestone_extended.core.GSEBlocks;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEAttachments;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.dimension.catacombs.ChunkGeneratorCatacombs;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
 final class CatacombsDimensionTest {
     static void check(GameTestHelper helper) {
         var level = helper.getLevel()
                 .getServer()
-                .getLevel(GSDimensions.CATACOMBS);
+                .getLevel(GSEDimensions.CATACOMBS);
         if (level == null) {
             helper.fail("Catacombs dimension was not loaded");
             return;
@@ -97,7 +98,7 @@ final class CatacombsDimensionTest {
         final int horizontalSpacing = 48;
         final int verticalSpacing = 30;
         for (var direction : Direction.Plane.HORIZONTAL) {
-            for (var type : RoomType.values()) {
+            for (var type : ERoomType.values()) {
                 var origin = new BlockPos(2048 + index / stackSize * horizontalSpacing,
                         16 + index % stackSize * verticalSpacing, 2048);
                 index++;
@@ -119,7 +120,7 @@ final class CatacombsDimensionTest {
                 var room = new Room(type, 1, origin, direction);
                 checkPortalOpenings(helper, level, room);
                 checkGraves(helper, level, room);
-                if (type == RoomType.TREASURY && direction == Direction.SOUTH) {
+                if (type == ERoomType.TREASURY && direction == Direction.SOUTH) {
                     GraveSpawnGroupTest.check(helper, level, room);
                 }
                 checkStatues(helper, level, room);
@@ -207,7 +208,7 @@ final class CatacombsDimensionTest {
     }
 
     static void checkPortalOpenings(GameTestHelper helper, ServerLevel level, Room room) {
-        if (room.type() == RoomType.PORTAL) {
+        if (room.type() == ERoomType.PORTAL) {
             for (var exit : room.exits()) {
                 var across = exit.direction()
                         .getClockWise();
@@ -225,7 +226,7 @@ final class CatacombsDimensionTest {
                     }
                 }
             }
-        } else if (room.type() == RoomType.WITHER_HALL) {
+        } else if (room.type() == ERoomType.WITHER_HALL) {
             var across = room.forward()
                     .getClockWise();
             var center = room.entrance()
@@ -259,7 +260,7 @@ final class CatacombsDimensionTest {
             helper.assertTrue(state.getValue(DispenserBlock.FACING) == facing, "Dispenser facing");
             if (level.getBlockEntity(pos) instanceof DispenserBlockEntity dispenser) {
                 var key = dispenser.getLootTable();
-                helper.assertTrue(key != null && GSLootTables.CATACOMBS_TRAP_DISPENSER.equals(key.identifier()),
+                helper.assertTrue(key != null && GSELootTables.CATACOMBS_TRAP_DISPENSER.equals(key.identifier()),
                         "Missing trap loot table at " + pos);
                 if (fire) {
                     var potions = java.util.Set.of(Potions.LONG_POISON, Potions.STRONG_HARMING,
@@ -314,7 +315,9 @@ final class CatacombsDimensionTest {
                 helper.assertTrue(level.getBlockEntity(pos) instanceof WitherSpawnerBlockEntity, "Wither spawner");
             }
             case CREEPER_ROOM -> checkMob(helper, level, origin.relative(forward, 5),
-                    BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.CREEPER));
+                    BuiltInRegistries.ENTITY_TYPE.containsKey(WitheredLandsCompatibility.CREEPER_CAVE)
+                            ? WitheredLandsCompatibility.CREEPER_CAVE
+                            : BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.CREEPER));
             case ENDER_HALL -> {
                 var enderman = BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.ENDERMAN);
                 checkMob(helper, level, origin.relative(forward, 9), enderman);
@@ -356,12 +359,12 @@ final class CatacombsDimensionTest {
 
     static void checkStatues(GameTestHelper helper, ServerLevel level, Room room) {
         var forward = room.forward();
-        if (room.type() == RoomType.CREEPER_ROOM) {
+        if (room.type() == ERoomType.CREEPER_ROOM) {
             var pos = room.entrance()
                     .relative(forward, 5)
                     .above();
             checkStatue(helper, level, pos, forward.getOpposite(), true);
-        } else if (room.type() == RoomType.STATUES_HALL) {
+        } else if (room.type() == ERoomType.STATUES_HALL) {
             var right = forward.getClockWise();
             for (int z = 3; z <= 15; z += 3) {
                 var center = room.entrance()
@@ -378,9 +381,9 @@ final class CatacombsDimensionTest {
         var state = level.getBlockState(pos);
         if (state.getBlock() instanceof Memorial statue) {
             boolean valid = creeper
-                    ? statue.type == EnumMemorialType.CREEPER
-                    : statue.type == EnumMemorialType.STEVE || statue.type == EnumMemorialType.VILLAGER ||
-                            statue.type == EnumMemorialType.ANGEL;
+                    ? statue.type == EMemorialType.CREEPER
+                    : statue.type == EMemorialType.STEVE || statue.type == EMemorialType.VILLAGER ||
+                            statue.type == EMemorialType.ANGEL;
             helper.assertTrue(valid && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing,
                     "Wrong statue or facing at " + pos);
             helper.assertTrue(level.getBlockEntity(pos) instanceof MemorialBlockEntity entity &&
@@ -418,14 +421,14 @@ final class CatacombsDimensionTest {
                 var facing = state.getValue(BlockGraveStone.FACING);
                 helper.assertTrue(pos.relative(facing)
                         .distManhattan(center) < pos.distManhattan(center), "Outward grave at " + pos);
-                if (room.type() != RoomType.GRAVE_CORRIDOR) {
+                if (room.type() != ERoomType.GRAVE_CORRIDOR) {
                     helper.assertTrue(grave.graveType != EnumGraveType.DOG_GRAVE_STONE &&
                             grave.graveType != EnumGraveType.CAT_GRAVE_STONE &&
                             grave.graveType != EnumGraveType.HORSE_GRAVE_STONE, "Unexpected pet grave at " + pos);
                 }
                 if (level.getBlockEntity(pos) instanceof GraveStoneBlockEntity entity) {
                     helper.assertTrue(entity.isSpawner(), "Inactive catacombs grave at " + pos);
-                    helper.assertTrue(center.equals(entity.getExistingDataOrNull(GSDimensions.GRAVE_GROUP_CENTER.get())),
+                    helper.assertTrue(center.equals(entity.getExistingDataOrNull(GSEAttachments.GRAVE_GROUP_CENTER.get())),
                             "Wrong grave group at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), "Missing inscription at " + pos);

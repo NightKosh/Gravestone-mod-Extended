@@ -15,7 +15,7 @@ import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
-import nightkosh.gravestone_extended.block.BlockExecution;
+import nightkosh.gravestone_extended.block.execution.Execution;
 import nightkosh.gravestone_extended.block_entity.ExecutionBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEItems;
@@ -40,7 +40,7 @@ final class ExecutionTest {
         helper.succeed();
     }
 
-    private static void checkPlacement(GameTestHelper helper, BlockPos pos, BlockExecution block, Direction facing) {
+    private static void checkPlacement(GameTestHelper helper, BlockPos pos, Execution block, Direction facing) {
         var level = helper.getLevel();
         var stack = new ItemStack(block);
         var context = new DirectionalPlaceContext(level, pos, facing.getOpposite(), stack, Direction.UP);
@@ -53,7 +53,7 @@ final class ExecutionTest {
         helper.assertTrue(item.place(context)
                 .consumesAction(), "Cannot place " + block + facing);
         var state = level.getBlockState(pos);
-        helper.assertTrue(state.is(block) && state.getValue(BlockExecution.FACING) == facing, "Wrong facing");
+        helper.assertTrue(state.is(block) && state.getValue(Execution.FACING) == facing, "Wrong facing");
         for (var part : block.type.parts) {
             helper.assertTrue(level.getBlockState(part.position(pos, facing))
                     .is(GSEBlocks.EXECUTION_PART.get()), "Missing part " + part);

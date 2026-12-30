@@ -19,8 +19,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.core.GSEBlocks;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEItems;
 import nightkosh.gravestone_extended.item.CemeteryKey;
 
@@ -66,8 +67,8 @@ final class CemeteryTransferTest {
                 return PermissionSet.ALL_PERMISSIONS;
             }
         };
-        var players = destination.getData(GSEItems.PLAYER_CEMETERIES);
-        var pets = destination.getData(GSEItems.PET_CEMETERIES);
+        var players = destination.getData(GSEAttachments.PLAYER_CEMETERIES);
+        var pets = destination.getData(GSEAttachments.PET_CEMETERIES);
         var personal = center.east(SEPARATION);
         var serverKey = new ItemStack(GSEItems.CEMETERY_KEY_SERVER.get());
         var personalKey = new ItemStack(GSEItems.CEMETERY_KEY.get());
@@ -80,14 +81,14 @@ final class CemeteryTransferTest {
             for (var site : sites) {
                 destination.setBlockAndUpdate(plot(site).below(), Blocks.STONE.defaultBlockState());
             }
-            bind(helper, destination, center, EnumMemorialType.OBELISK, admin, serverKey);
+            bind(helper, destination, center, EMemorialType.OBELISK, admin, serverKey);
             verify(helper, owner, owner, destination, plot(center));
-            bind(helper, destination, personal, EnumMemorialType.OBELISK, visitor, personalKey);
+            bind(helper, destination, personal, EMemorialType.OBELISK, visitor, personalKey);
             verify(helper, owner, owner, destination, plot(personal));
-            bind(helper, destination, center, EnumMemorialType.DOG, admin, serverKey);
+            bind(helper, destination, center, EMemorialType.DOG, admin, serverKey);
             checkPets(helper, origin, destination, owner, plot(center));
             // Leave the server plot free so that using it instead of the personal one fails the test.
-            bind(helper, destination, personal, EnumMemorialType.CAT, visitor, personalKey);
+            bind(helper, destination, personal, EMemorialType.CAT, visitor, personalKey);
             checkPets(helper, origin, destination, owner, plot(personal));
         } finally {
             for (var site : sites) {
@@ -95,8 +96,8 @@ final class CemeteryTransferTest {
                 destination.removeBlock(plot(site).below(), false);
                 destination.removeBlock(site, false);
             }
-            destination.setData(GSEItems.PLAYER_CEMETERIES, players);
-            destination.setData(GSEItems.PET_CEMETERIES, pets);
+            destination.setData(GSEAttachments.PLAYER_CEMETERIES, players);
+            destination.setData(GSEAttachments.PET_CEMETERIES, pets);
         }
     }
 
@@ -105,7 +106,7 @@ final class CemeteryTransferTest {
     }
 
     static void bind(GameTestHelper helper, ServerLevel level, BlockPos center,
-                             EnumMemorialType type, Player player, ItemStack stack) {
+                             EMemorialType type, Player player, ItemStack stack) {
         var block = GSEBlocks.MEMORIALS.stream()
                 .map(entry -> entry.get())
                 .filter(candidate -> candidate.type == type)

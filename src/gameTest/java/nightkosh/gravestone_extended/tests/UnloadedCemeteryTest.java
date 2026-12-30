@@ -17,7 +17,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEItems;
 
 import java.util.ArrayList;
@@ -57,15 +58,15 @@ final class UnloadedCemeteryTest {
             }
         };
         var type = pet
-                ? GSEItems.PET_CEMETERIES
-                : GSEItems.PLAYER_CEMETERIES;
+                ? GSEAttachments.PET_CEMETERIES
+                : GSEAttachments.PLAYER_CEMETERIES;
         var saved = world.getData(type);
         var key = shared
                 ? GSEItems.CEMETERY_KEY_SERVER
                 : GSEItems.CEMETERY_KEY;
         var statue = pet
-                ? EnumMemorialType.DOG
-                : EnumMemorialType.OBELISK;
+                ? EMemorialType.DOG
+                : EMemorialType.OBELISK;
         var holder = shared
                 ? admin
                 : owner;
@@ -75,7 +76,7 @@ final class UnloadedCemeteryTest {
         world.setBlockAndUpdate(plot.below(), Blocks.STONE.defaultBlockState());
         CemeteryTransferTest.bind(helper, world, center, statue, holder, new ItemStack(key.get()));
         var initial = world.getChunkAt(center);
-        afterUnload(helper, chunk, () -> {
+        afterUnload(helper, initial, () -> {
             LivingEntity entity = new FakePlayer(origin, owner.getGameProfile());
             if (pet) {
                 var wolf = EntityTypes.WOLF.create(origin, EntitySpawnReason.COMMAND);
@@ -92,7 +93,7 @@ final class UnloadedCemeteryTest {
             helper.assertTrue(loaded != null && loaded != initial && item.isRemoved(),
                     "Death did not reload cemetery and collect loot: " + scenario);
             verify(helper, plot, owner.getStringUUID(), scenario);
-            afterUnload(helper, chunk, () -> {
+            afterUnload(helper, loaded, () -> {
                 try {
                     verify(helper, plot, owner.getStringUUID(), scenario);
                     helper.assertTrue(current(helper, chunk) != loaded, "Grave chunk was retained: " + scenario);
@@ -133,12 +134,14 @@ final class UnloadedCemeteryTest {
                 .hasChunk(chunk.x(), chunk.z());
     }
 
-    private static void afterUnload(GameTestHelper helper, ChunkPos chunk, Runnable action) {
+    private static void afterUnload(GameTestHelper helper, LevelChunk previous, Runnable action) {
         helper.runAfterDelay(POLL_TICKS, () -> {
-            if (unloaded(helper, chunk)) {
+            // A chunk can disappear from the visible cache while it is still pending unload.
+            // Wait for ServerLevel.unload to detach the memorial and grave block entities.
+            if (previous.getBlockEntities().isEmpty() && unloaded(helper, previous.getPos())) {
                 action.run();
             } else {
-                afterUnload(helper, chunk, action);
+                afterUnload(helper, previous, action);
             }
         });
     }

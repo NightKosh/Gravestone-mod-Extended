@@ -16,7 +16,7 @@ import nightkosh.gravestone_extended.block_entity.HauntedChestBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
 import java.util.HashSet;
 import java.util.List;
@@ -28,6 +28,10 @@ final class CatacombsChestTest {
     private static final int SEARCH_LIMIT = 4096;
 
     static void check(GameTestHelper helper, ServerLevel level, Room room) {
+        check(helper, level, room, List.of());
+    }
+
+    static void check(GameTestHelper helper, ServerLevel level, Room room, List<Room> laterRooms) {
         var forward = room.forward();
         var right = forward.getClockWise();
         var origin = room.entrance();
@@ -52,40 +56,50 @@ final class CatacombsChestTest {
                         .above(), forward.getOpposite());
                 for (int side : new int[]{-3, 3}) {
                     for (int z = 3; z <= 5; z++) {
-                        checkTnt(helper, level, origin.relative(right, side)
+                        checkOuterTnt(helper, level, laterRooms, origin.relative(right, side)
                                 .relative(forward, z));
                     }
                 }
-                checkTnt(helper, level, origin.relative(forward, 7));
+                checkOuterTnt(helper, level, laterRooms, origin.relative(forward, 7));
             }
+        }
+    }
+
+    // A later room can replace the outer layer of a shared wall with its own masonry.
+    // The TNT directly under every trapped chest must always survive.
+    private static void checkOuterTnt(GameTestHelper helper, ServerLevel level, List<Room> laterRooms, BlockPos pos) {
+        if (laterRooms.stream().anyMatch(next -> next.bounds().isInside(pos))) {
+            helper.assertTrue(level.getBlockState(pos).isSolidRender(), "Missing shared wall at " + pos);
+        } else {
+            checkTnt(helper, level, pos);
         }
     }
 
     private static void checkTnt(GameTestHelper helper, ServerLevel level, BlockPos pos) {
         helper.assertTrue(level.getBlockState(pos)
-                .is(Blocks.TNT), "Missing TNT at " + pos);
+                .is(Blocks.TNT), "Expected TNT at " + pos + ", found " + level.getBlockState(pos));
     }
 
-    private static void checkChest(GameTestHelper helper, ServerLevel level, RoomType room, BlockPos pos,
+    private static void checkChest(GameTestHelper helper, ServerLevel level, ERoomType room, BlockPos pos,
             Direction facing) {
         var state = level.getBlockState(pos);
         var random = RandomSource.create(level.getSeed())
                 .forkPositional()
                 .at(pos);
-        if (room == RoomType.GRAVE_CORRIDOR && random.nextInt(100) >= 40) {
+        if (room == ERoomType.GRAVE_CORRIDOR && random.nextInt(100) >= 40) {
             helper.assertTrue(state.isAir() || state.is(Blocks.COBWEB) || state.getBlock() instanceof PileOfBones,
                     "Unexpected corridor chest");
             return;
         }
         helper.assertTrue(state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing, "Chest facing at " + pos);
-        if (room != RoomType.TREASURY && random.nextInt(7) == 0) {
+        if (room != ERoomType.TREASURY && random.nextInt(7) == 0) {
             helper.assertTrue(level.getBlockEntity(pos) instanceof HauntedChestBlockEntity, "Missing haunted chest");
             return;
         }
-        if (room == RoomType.TREASURY) {
+        if (room == ERoomType.TREASURY) {
             checkTnt(helper, level, pos.below());
         }
-        var expected = room == RoomType.GRAVE_CORRIDOR
+        var expected = room == ERoomType.GRAVE_CORRIDOR
                 ? Blocks.CHEST
                 : Blocks.TRAPPED_CHEST;
         helper.assertTrue(state.is(expected) && !ChestBlock.isChestBlockedAt(level, pos), "Blocked or wrong chest at " + pos);
@@ -93,7 +107,7 @@ final class CatacombsChestTest {
             var key = chest.getLootTable();
             boolean valuable = Set.of(STRONGHOLD_CORRIDOR, SIMPLE_DUNGEON, ABANDONED_MINESHAFT,
                     DESERT_PYRAMID, STRONGHOLD_CROSSING, STRONGHOLD_LIBRARY, NETHER_BRIDGE).contains(key);
-            helper.assertTrue(valuable || room != RoomType.TREASURY &&
+            helper.assertTrue(valuable || room != ERoomType.TREASURY &&
                     (JUNGLE_TEMPLE.equals(key) || VILLAGE_WEAPONSMITH.equals(key)), "Unexpected loot table " + key);
             helper.assertTrue(level.getServer()
                     .reloadableRegistries()
@@ -119,7 +133,7 @@ final class CatacombsChestTest {
                         ? variants.get(roll.nextInt(variants.size()))
                         : Blocks.CHEST;
                 if (missing.remove(block)) {
-                    var room = new Room(RoomType.GRAVE_CORRIDOR, 1, pos.north(2)
+                    var room = new Room(ERoomType.GRAVE_CORRIDOR, 1, pos.north(2)
                             .below(), Direction.SOUTH);
                     new RoomBuilder(level, room).build();
                     check(helper, level, room);

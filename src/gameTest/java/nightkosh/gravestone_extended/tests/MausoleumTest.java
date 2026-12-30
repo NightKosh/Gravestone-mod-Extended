@@ -9,7 +9,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground.Construction;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.PlaceCommand;
@@ -22,7 +22,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import nightkosh.gravestone_extended.core.GSEBlocks;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEAttachments;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.structures.catacombs.surface.Mausoleum;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntrance;
 
@@ -101,20 +102,20 @@ final class MausoleumTest {
             helper.fail(e.getMessage());
         }
         var caves = level.getServer()
-                .getLevel(GSDimensions.CATACOMBS);
-        var jobs = caves.getData(GSDimensions.CATACOMBS_QUEUE.get());
+                .getLevel(GSEDimensions.CATACOMBS);
+        var jobs = caves.getData(GSEAttachments.CATACOMBS_QUEUE.get());
         helper.assertTrue(jobs.size() == 1, "Expected one queued complex");
         var job = jobs.getFirst();
         GraveYardTest.check(helper, yard, null);
         CatacombsUnderground.build(level, job.entrance(), job.rooms()
                 .getFirst()
                 .forward());
-        helper.assertTrue(caves.getData(GSDimensions.CATACOMBS_QUEUE.get())
+        helper.assertTrue(caves.getData(GSEAttachments.CATACOMBS_QUEUE.get())
                 .size() == 1, "Duplicate construction");
         helper.assertTrue(caves.getChunkAt(job.entrance())
-                .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get()) == null, "Portal activated before completion");
+                .getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get()) == null, "Portal activated before completion");
         helper.runAfterDelay(2, () -> {
-            var type = GSDimensions.CATACOMBS_QUEUE.get();
+            var type = GSEAttachments.CATACOMBS_QUEUE.get();
             var active = caves.getData(type);
             var codec = Construction.CODEC.listOf();
             var saved = codec.encodeStart(NbtOps.INSTANCE, active)
@@ -125,7 +126,7 @@ final class MausoleumTest {
             caves.setData(type, restored);
         });
         helper.succeedWhen(() -> {
-            helper.assertTrue(caves.getData(GSDimensions.CATACOMBS_QUEUE.get())
+            helper.assertTrue(caves.getData(GSEAttachments.CATACOMBS_QUEUE.get())
                     .isEmpty(), "Waiting for construction");
             verifyCommand(helper, chunk);
             verifyMaze(helper, caves, job);
@@ -136,16 +137,17 @@ final class MausoleumTest {
         var portal = job.rooms()
                 .getFirst()
                 .bounds();
-        for (var room : job.rooms()) {
+        for (int i = 0; i < job.rooms().size(); i++) {
+            var room = job.rooms().get(i);
             CatacombsDimensionTest.checkPortalOpenings(helper, caves, room);
             CatacombsDimensionTest.checkGraves(helper, caves, room);
             CatacombsDimensionTest.checkStatues(helper, caves, room);
             CatacombsDimensionTest.checkSpawners(helper, caves, room);
-            CatacombsChestTest.check(helper, caves, room);
-            if (room.type() == RoomType.TRAP_CORRIDOR) {
+            CatacombsChestTest.check(helper, caves, room, job.rooms().subList(i + 1, job.rooms().size()));
+            if (room.type() == ERoomType.TRAP_CORRIDOR) {
                 CatacombsDimensionTest.checkDispensers(helper, caves, room, false);
             }
-            if (room.type() != RoomType.PORTAL) {
+            if (room.type() != ERoomType.PORTAL) {
                 var axis = room.forward()
                         .getClockWise();
                 for (int lane = -1; lane <= 1; lane++) {
@@ -157,7 +159,7 @@ final class MausoleumTest {
                     for (int z = firstRow; z <= 0; z++) {
                         var floor = doorway.relative(room.forward(), z);
                         for (int y = 1; y <= 3; y++) {
-                            if (room.type() == RoomType.TREASURY && z == 0) {
+                            if (room.type() == ERoomType.TREASURY && z == 0) {
                                 var state = caves.getBlockState(floor.above(y));
                                 helper.assertTrue(state.isSolidRender() && !state.is(Blocks.BEDROCK),
                                         "Missing breakable treasury wall at " + floor);
@@ -167,7 +169,7 @@ final class MausoleumTest {
                         }
                     }
                 }
-                if (room.type() == RoomType.STAIRS) {
+                if (room.type() == ERoomType.STAIRS) {
                     for (int step = 0; step < 12; step++) {
                         var pos = room.entrance()
                                 .relative(room.forward(), step)
@@ -186,7 +188,7 @@ final class MausoleumTest {
     private static void verifyCommand(GameTestHelper helper, ChunkPos chunk) {
         var level = helper.getLevel();
         var caves = level.getServer()
-                .getLevel(GSDimensions.CATACOMBS);
+                .getLevel(GSEDimensions.CATACOMBS);
         int portalBlocks = 0;
         var center = new BlockPos(chunk.getMiddleBlockX(), level.getMinY(), chunk.getMiddleBlockZ());
         for (var direction : Direction.Plane.HORIZONTAL) {
@@ -207,7 +209,7 @@ final class MausoleumTest {
                             if (lane == 1 && !level.getBlockState(pos.below())
                                     .is(GSEBlocks.PORTAL_CATACOMBS.get())) {
                                 var links = caves.getChunkAt(pos)
-                                        .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get());
+                                        .getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get());
                                 helper.assertTrue(links != null && links.contains(pos), "Missing return link after /place");
                             }
                         }

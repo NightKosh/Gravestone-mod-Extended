@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import nightkosh.gravestone.api.grave.EnumGraveType;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 
 import java.util.HashSet;
 
@@ -102,7 +102,7 @@ final class GraveYardTest {
                         grave.isSpawner() && !grave.getInventory()
                                 .isEmpty(), "Missing spawner or loot at " + pos);
                 var center = level.getBlockEntity(pos)
-                        .getExistingDataOrNull(GSDimensions.GRAVE_GROUP_CENTER.get());
+                        .getExistingDataOrNull(GSEAttachments.GRAVE_GROUP_CENTER.get());
                 helper.assertTrue(center != null && Math.abs(center.getX() - pos.getX()) <= 6 &&
                         Math.abs(center.getZ() - pos.getZ()) <= 6, "Wrong plot for " + pos);
                 plots.add(center);

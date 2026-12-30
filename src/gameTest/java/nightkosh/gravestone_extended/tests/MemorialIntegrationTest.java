@@ -8,6 +8,7 @@ import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import nightkosh.gravestone.helper.api.APIGraveGeneration;
+import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEItems;
 import nightkosh.gravestone_extended.item.CemeteryKey;
 import net.minecraft.core.Direction;
@@ -21,7 +22,7 @@ import nightkosh.gravestone.helper.GraveGenerationHelper;
 import nightkosh.gravestone.block.BlockGraveStone;
 import java.util.ArrayList;
 import nightkosh.gravestone.packet.ChiselMessageToServer;
-import nightkosh.gravestone_extended.block.memorial.EnumMemorialType;
+import nightkosh.gravestone_extended.block.memorial.EMemorialType;
 import nightkosh.gravestone_extended.block_entity.MemorialBlockEntity;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 
@@ -50,7 +51,7 @@ final class MemorialIntegrationTest {
                 new ChiselMessageToServer(pos.getX(), pos.getY(), pos.getZ(), text).applyTo(memorial);
                 memorial.setAge(42);
 
-                if (block.type == EnumMemorialType.OBELISK) {
+                if (block.type == EMemorialType.OBELISK) {
                     var side = pos.relative(facing);
                     var shaft = pos.above();
                     var step = level.getBlockState(side)
@@ -66,7 +67,7 @@ final class MemorialIntegrationTest {
                     var target = pos.offset(part.offset(facing));
                     helper.assertTrue(level.getBlockState(target).is(GSEBlocks.MEMORIAL_PART.get()), "Missing " + part);
                     helper.assertTrue(level.getBlockEntity(target) == null, "Unexpected part entity");
-                    if (block.type == EnumMemorialType.CELTIC_CROSS) {
+                    if (block.type == EMemorialType.CELTIC_CROSS) {
                         var shape = level.getBlockState(target)
                                 .getShape(level, target);
                         helper.assertTrue(!shape.isEmpty(), "Missing cross collision for " + part);
@@ -107,22 +108,22 @@ final class MemorialIntegrationTest {
         var plot = center.offset(3, 0, 1);
         var ground = plot.below();
         var previous = level.getBlockState(ground);
-        var original = level.getData(GSEItems.PLAYER_CEMETERIES);
-        var pets = level.getData(GSEItems.PET_CEMETERIES);
+        var original = level.getData(GSEAttachments.PLAYER_CEMETERIES);
+        var pets = level.getData(GSEAttachments.PET_CEMETERIES);
         try {
             level.setBlockAndUpdate(ground, Blocks.STONE.defaultBlockState());
             for (var entry : GSEBlocks.MEMORIALS) {
                 var block = entry.get();
-                if (block.type == EnumMemorialType.DOG || block.type == EnumMemorialType.OBELISK) {
+                if (block.type == EMemorialType.DOG || block.type == EMemorialType.OBELISK) {
                     level.setBlockAndUpdate(center, block.defaultBlockState());
                     key.bind(stack, level, center, player);
                 }
             }
-            helper.assertTrue(center.equals(level.getData(GSEItems.PET_CEMETERIES)
+            helper.assertTrue(center.equals(level.getData(GSEAttachments.PET_CEMETERIES)
                     .get(player.getStringUUID())), "Pet binding missing");
             var monument = GSEBlocks.MEMORIALS.stream()
                     .map(entry -> entry.get())
-                    .filter(block -> block.type == EnumMemorialType.OBELISK)
+                    .filter(block -> block.type == EMemorialType.OBELISK)
                     .findFirst()
                     .orElseThrow();
             level.setBlockAndUpdate(center, monument.defaultBlockState());
@@ -165,7 +166,7 @@ final class MemorialIntegrationTest {
                 var destination = level.getServer()
                         .getLevel(dimension);
                 var visitor = FakePlayerFactory.get(destination, player.getGameProfile());
-                var saved = destination.getData(GSEItems.PLAYER_CEMETERIES);
+                var saved = destination.getData(GSEAttachments.PLAYER_CEMETERIES);
                 // Keep the only supported plot above the Nether roof or End islands.
                 var remote = new BlockPos(center.getX(), destination.getMaxY() - 8, center.getZ());
                 var remotePlot = remote.offset(3, 0, 1);
@@ -193,14 +194,14 @@ final class MemorialIntegrationTest {
                     destination.removeBlock(remotePlot, false);
                     destination.removeBlock(remote, false);
                     destination.removeBlock(support, false);
-                    destination.setData(GSEItems.PLAYER_CEMETERIES, saved);
+                    destination.setData(GSEAttachments.PLAYER_CEMETERIES, saved);
                 }
             }
         } finally {
             level.removeBlock(plot, false);
             level.removeBlock(center, false);
-            level.setData(GSEItems.PLAYER_CEMETERIES, original);
-            level.setData(GSEItems.PET_CEMETERIES, pets);
+            level.setData(GSEAttachments.PLAYER_CEMETERIES, original);
+            level.setData(GSEAttachments.PET_CEMETERIES, pets);
             level.setBlockAndUpdate(ground, previous);
         }
     }

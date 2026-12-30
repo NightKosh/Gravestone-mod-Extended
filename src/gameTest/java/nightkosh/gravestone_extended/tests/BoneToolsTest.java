@@ -19,7 +19,7 @@ import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.item.enchantment.Enchantments;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEItems;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.item.IBoneItem;
 
 import java.util.ArrayList;
@@ -83,7 +83,7 @@ final class BoneToolsTest {
     private static Recipe<?> recipe(GameTestHelper helper, Item output) {
         var path = BuiltInRegistries.ITEM.getKey(output)
                 .getPath();
-        var id = Identifier.fromNamespaceAndPath(ModInfo.ID, "tools/" + path);
+        var id = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "tools/" + path);
         return helper.getLevel()
                 .recipeAccess()
                 .byKey(ResourceKey.create(Registries.RECIPE, id))

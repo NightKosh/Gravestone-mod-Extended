@@ -10,7 +10,7 @@ import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.Room;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +49,7 @@ final class CatacombsBonesTest {
     static void checkToggle(GameTestHelper helper, ServerLevel level) {
         var config = GSEConfigs.GENERATE_PILES_OF_BONES;
         boolean previous = config.get();
-        var room = new Room(RoomType.ENDER_HALL, 1, new BlockPos(2800, 120, 2800), Direction.SOUTH);
+        var room = new Room(ERoomType.ENDER_HALL, 1, new BlockPos(2800, 120, 2800), Direction.SOUTH);
         try {
             config.set(true);
             var decorated = buildFloor(level, room);

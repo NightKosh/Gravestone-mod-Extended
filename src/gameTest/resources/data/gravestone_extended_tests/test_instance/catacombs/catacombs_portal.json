@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "gravestone_extended_tests:catacombs_portal",
+  "environment": "gravestone_extended_tests:portal_travel",
+  "structure": "gravestone_extended_tests:empty",
+  "max_ticks": 200
+}

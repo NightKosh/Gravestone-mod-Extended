@@ -6,7 +6,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsLevel;
-import nightkosh.gravestone_extended.structures.catacombs.dimension.RoomType;
+import nightkosh.gravestone_extended.structures.catacombs.dimension.ERoomType;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -50,35 +50,35 @@ final class CatacombsLayoutTest {
                             helper.fail("Dispenser overwritten by " + room);
                         }
                     }
-                    if (room.type() == RoomType.TRAP_CORRIDOR) {
+                    if (room.type() == ERoomType.TRAP_CORRIDOR) {
                         var center = room.entrance()
                                 .relative(room.forward(), 2)
                                 .above(2);
                         var across = room.forward()
                                 .getClockWise();
-                        int radius = RoomType.TRAP_CORRIDOR.width / 2;
+                        int radius = ERoomType.TRAP_CORRIDOR.width / 2;
                         dispensers.add(center.relative(across, radius));
                         dispensers.add(center.relative(across, -radius));
                     }
                     occupied.add(new Placed(room.level(), box));
                     helper.assertTrue(room.entrance().getY() == 219 - (room.level() - 1) * 12, "Wrong elevation");
-                    if (room.type() != RoomType.PORTAL) {
+                    if (room.type() != ERoomType.PORTAL) {
                         helper.assertTrue(connections.contains(room.entrance()), "Disconnected room " + room);
                     }
                     landings.remove(room.entrance());
                     for (var passage : room.exits()) {
                         connections.add(passage.start());
-                        if (room.type() == RoomType.STAIRS) {
+                        if (room.type() == ERoomType.STAIRS) {
                             landings.add(passage.start());
                         }
                     }
-                    if (room.type() == RoomType.WITHER_HALL) {
+                    if (room.type() == ERoomType.WITHER_HALL) {
                         halls++;
                         helper.assertTrue(room.level() == 4, "Wrong final level");
-                    } else if (room.type() != RoomType.PORTAL && room.type() != RoomType.STAIRS) {
+                    } else if (room.type() != ERoomType.PORTAL && room.type() != ERoomType.STAIRS) {
                         counts[room.level() - 1]++;
                         totals[room.level() - 1]++;
-                        if (room.type() == RoomType.CORRIDOR) {
+                        if (room.type() == ERoomType.CORRIDOR) {
                             corridors[room.level() - 1]++;
                         }
                     }

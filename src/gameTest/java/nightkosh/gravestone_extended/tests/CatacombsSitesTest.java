@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructureSets;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.Structure.GenerationContext;
 import net.minecraft.world.level.LevelHeightAccessor;
-import nightkosh.gravestone_extended.core.ModInfo;
+import nightkosh.gravestone_extended.core.GSEModInfo;
 import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsSites;
 
 final class CatacombsSitesTest {
@@ -26,7 +26,7 @@ final class CatacombsSitesTest {
         var level = helper.getLevel();
         var registries = level.registryAccess();
         var sets = registries.lookupOrThrow(Registries.STRUCTURE_SET);
-        var id = Identifier.fromNamespaceAndPath(ModInfo.ID, "catacombs");
+        var id = Identifier.fromNamespaceAndPath(GSEModInfo.ID, "catacombs");
         var set = sets.getOrThrow(ResourceKey.create(Registries.STRUCTURE_SET, id));
         var spread = (RandomSpreadStructurePlacement) set.value()
                 .placement();

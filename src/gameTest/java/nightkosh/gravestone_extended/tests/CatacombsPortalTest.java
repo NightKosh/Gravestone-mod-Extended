@@ -7,7 +7,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NetherPortalBlock;
-import nightkosh.gravestone_extended.core.GSDimensions;
+import nightkosh.gravestone_extended.core.GSEAttachments;
+import nightkosh.gravestone_extended.core.GSEDimensions;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 import nightkosh.gravestone_extended.structures.catacombs.CatacombsUnderground;
 import nightkosh.gravestone_extended.structures.catacombs.dimension.CatacombsPortal;
@@ -18,7 +19,7 @@ final class CatacombsPortalTest {
     static void check(GameTestHelper helper) {
         var world = helper.getLevel();
         var server = world.getServer();
-        var caves = server.getLevel(GSDimensions.CATACOMBS);
+        var caves = server.getLevel(GSEDimensions.CATACOMBS);
         var player = helper.makeMockServerPlayerInLevel();
         try {
             var origin = helper.absolutePos(BlockPos.ZERO)
@@ -26,7 +27,7 @@ final class CatacombsPortalTest {
                     .atY(80);
             // A single creative portal needs neither a frame nor a matching portal or link.
             var standalone = origin.west(128);
-            var destination = standalone.atY(GSDimensions.CATACOMBS_EXIT_Y);
+            var destination = standalone.atY(GSEDimensions.CATACOMBS_EXIT_Y);
             var portalState = GSEBlocks.PORTAL_CATACOMBS.get()
                     .defaultBlockState();
             world.setBlockAndUpdate(standalone, portalState);
@@ -36,7 +37,7 @@ final class CatacombsPortalTest {
             helper.assertTrue(caves.getBlockState(destination)
                     .is(Blocks.BEDROCK), "Standalone travel changed the destination");
             helper.assertTrue(caves.getChunkAt(destination)
-                    .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get()) == null, "Created an unwanted link");
+                    .getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get()) == null, "Created an unwanted link");
             caves.setBlockAndUpdate(destination, portalState);
             travel(helper, player, destination);
             helper.assertTrue(player.level() == world && player.blockPosition()
@@ -67,11 +68,11 @@ final class CatacombsPortalTest {
                 helper.assertTrue(caves.getBlockState(hallPortal)
                         .is(Blocks.BEDROCK), "Portal contact carved a room");
                 helper.assertTrue(caves.getChunkAt(hallPortal)
-                        .getExistingDataOrNull(GSDimensions.RETURN_PORTALS.get()) == null, "Portal contact wrote a link");
+                        .getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get()) == null, "Portal contact wrote a link");
                 // Isolate travel from the separate full-maze /place test.
                 helper.assertTrue(CatacombsPortal.create(caves, hallPortal, facing), "Portal fixture");
                 caves.getChunkAt(hallPortal)
-                        .setData(GSDimensions.RETURN_PORTALS.get(), List.of(corner));
+                        .setData(GSEAttachments.RETURN_PORTALS.get(), List.of(corner));
                 helper.assertTrue(caves.getBlockState(hallPortal)
                         .is(GSEBlocks.PORTAL_CATACOMBS.get()), "Missing hall before first visit");
                 travel(helper, player, corner.relative(across)
@@ -117,7 +118,7 @@ final class CatacombsPortalTest {
                     .below(), Blocks.NETHER_BRICKS.defaultBlockState());
             helper.assertTrue(CatacombsPortal.create(caves, oldPortal, Direction.SOUTH), "Legacy hall");
             caves.getChunkAt(oldPortal)
-                    .setData(GSDimensions.RETURN_PORTALS.get(), List.of(origin));
+                    .setData(GSEAttachments.RETURN_PORTALS.get(), List.of(origin));
             travel(helper, player, origin);
             helper.assertTrue(player.blockPosition()
                     .equals(oldPortal.south()), "Legacy exit moved");
