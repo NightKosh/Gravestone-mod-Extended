@@ -1,0 +1,109 @@
+name: Game tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Fetch and verify mod sources
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          property() {
+            local value
+            value=$(sed -n "s/^$2=//p" "$1/gradle.properties" | tr -d '\r')
+            if [[ -z "$value" ]]; then
+              echo "::error::Missing $2 in $1/gradle.properties" >&2
+              return 1
+            fi
+            echo "$value"
+          }
+
+          neo_version=$(property . neo_version)
+          echo "NEO_VERSION=$neo_version" >> "$GITHUB_ENV"
+          minecraft=$(property . minecraft_version)
+          fetch_mod() {
+            local repo=$1 version tag url project found actual game
+            version=$(property . "$2")
+            tag="$version-m$minecraft"
+            url="https://github.com/NightKosh/$repo.git"
+            project="dependencies/$repo"
+            found=$(git ls-remote --refs "$url" "refs/tags/$tag")
+            if [[ -n "$found" ]]; then
+              echo "$repo: using tag $tag"
+              git clone --depth 1 --branch "$tag" "$url" "$project"
+            else
+              echo "$repo: no tag $tag, checking default branch"
+              git clone --depth 1 "$url" "$project"
+            fi
+            actual=$(property "$project" mod_version)
+            game=$(property "$project" minecraft_version)
+            if [[ "$actual" != "$version" || "$game" != "$minecraft" ]]; then
+              echo "::error::$repo expected $version for Minecraft $minecraft, got $actual for Minecraft $game. Check tag $tag and gradle.properties."
+              exit 1
+            fi
+            git -C "$project" log -1 --format="$repo: %H"
+            git -C "$project" submodule update --init --recursive
+          }
+
+          fetch_mod Gravestone-mod-Graves graves_version
+          fetch_mod Withered-Lands withered_lands_version
+          fetch_mod Advanced-Fishing advanced_fishing_version
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.0'
+
+      - name: Build mod dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Building dependencies with NeoForge $NEO_VERSION"
+          mkdir -p libs
+          for project in dependencies/*; do
+            gradle -p "$project" jar "-Pneo_version=$NEO_VERSION" --stacktrace --console=plain
+            cp "$project"/build/libs/*.jar libs/
+          done
+
+      - name: Run all checks and Minecraft GameTests
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle checkAll --stacktrace --console=plain 2>&1 | tee game-test-console.log
+
+      - name: Save failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-test-logs
+          retention-days: 7
+          path: |
+            game-test-console.log
+            runs/gameTestServer/logs/
+            runs/gameTestServer/crash-reports/
+            build/reports/
