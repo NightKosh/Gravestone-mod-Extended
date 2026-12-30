@@ -18,6 +18,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # Use the same patched Minecraft sources as local builds, even with CI=true.
+      NEO_GRADLE_MODE: -Pneogradle.subsystems.decompiler.enabled=true
     steps:
       - uses: actions/checkout@v6
         with:
@@ -86,7 +89,7 @@ jobs:
           echo "Building dependencies with NeoForge $NEO_VERSION"
           mkdir -p libs
           for project in dependencies/*; do
-            gradle -p "$project" jar "-Pneo_version=$NEO_VERSION" --stacktrace --console=plain
+            gradle -p "$project" jar "$NEO_GRADLE_MODE" "-Pneo_version=$NEO_VERSION" --stacktrace --console=plain
             cp "$project"/build/libs/*.jar libs/
           done
 
@@ -94,7 +97,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          gradle checkAll --stacktrace --console=plain 2>&1 | tee game-test-console.log
+          gradle checkAll "$NEO_GRADLE_MODE" --stacktrace --console=plain 2>&1 | tee game-test-console.log
 
       - name: Save failure logs
         if: failure()
