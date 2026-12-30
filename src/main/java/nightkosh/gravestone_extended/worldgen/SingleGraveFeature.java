@@ -25,6 +25,7 @@ import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.ModGravestoneExtended;
+import nightkosh.gravestone_extended.block.pile_of_bones.PileOfBones;
 import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEConfigs;
 import nightkosh.gravestone_extended.core.GSEModInfo;
@@ -124,7 +125,7 @@ public record SingleGraveFeature(boolean natural, EGraveVariant variant) impleme
         boolean opened = selectedVariant == EGraveVariant.OPENED;
         if (state.canSurvive(level, pos) &&
                 (!opened || OpenedGravePlacement.canPlace(level, pos, facing, GRAVE_GROUND))) {
-            return placeGenerated(level, pos, previous, generated, opened, Optional.empty());
+            return placeGenerated(level, pos, previous, generated, opened, Optional.empty(), false);
         }
         return false;
     }
@@ -142,13 +143,13 @@ public record SingleGraveFeature(boolean natural, EGraveVariant variant) impleme
         var generated = GeneratedGrave.create(level, random, pos, EnumGraveTypeByEntity.HUMAN_GRAVES,
                 Optional.of(facing), ground, GraveContentType.JUNK);
         return generated.state().canSurvive(level, pos) &&
-                placeGenerated(level, pos, previous, generated, false, Optional.of(center));
+                placeGenerated(level, pos, previous, generated, false, Optional.of(center), true);
     }
 
     public static boolean placeInStructure(ServerLevel level, BlockPos pos, Direction facing,
             EnumGraveTypeByEntity pool, GraveContentType content, BlockPos center) {
         var previous = level.getBlockState(pos);
-        if (!previous.isAir() && !previous.is(Blocks.COBWEB)) {
+        if (!previous.isAir() && !previous.is(Blocks.COBWEB) && !(previous.getBlock() instanceof PileOfBones)) {
             return false;
         }
         // Graves normally requires shovel terrain. Catacombs use solid stone and brick shelves.
@@ -162,11 +163,11 @@ public record SingleGraveFeature(boolean natural, EGraveVariant variant) impleme
                 .forkPositional()
                 .at(pos);
         var generated = GeneratedGrave.create(level, random, pos, pool, Optional.of(facing), ground, content);
-        return placeGenerated(level, pos, previous, generated, false, Optional.of(center));
+        return placeGenerated(level, pos, previous, generated, false, Optional.of(center), true);
     }
 
     private static boolean placeGenerated(WorldGenLevel level, BlockPos pos, BlockState previous,
-            GeneratedGrave generated, boolean opened, Optional<BlockPos> groupCenter) {
+            GeneratedGrave generated, boolean opened, Optional<BlockPos> groupCenter, boolean inStructure) {
         var state = generated.state();
         var facing = state.getValue(BlockGraveStone.FACING);
         if (level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
@@ -182,7 +183,9 @@ public record SingleGraveFeature(boolean natural, EGraveVariant variant) impleme
                     grave.setChanged();
                     server.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
                 }
-                ModGravestoneExtended.LOGGER.info("Grave pos {}", pos.toShortString());
+                if (!inStructure) {
+                    ModGravestoneExtended.LOGGER.info("Grave pos {}", pos.toShortString());
+                }
                 return true;
             } else {
                 level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
