@@ -214,6 +214,20 @@
           }
         }
       ]
+    },
+    {
+      "name": "armor_trim",
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.05
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gravestone_extended:graves/other/armor_trims"
+        }
+      ]
     }
   ]
 }
