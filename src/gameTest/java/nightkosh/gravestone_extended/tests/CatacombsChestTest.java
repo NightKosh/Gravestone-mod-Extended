@@ -38,7 +38,7 @@ final class CatacombsChestTest {
         switch (room.type()) {
             case CORRIDOR_GRAVE -> checkChest(helper, level, room.type(), origin.relative(forward, 2)
                     .above(), forward.getOpposite());
-            case STATUES_HALL -> {
+            case HALL_STATUES -> {
                 for (int z : new int[]{6, 12}) {
                     var center = origin.relative(forward, z);
                     checkChest(helper, level, room.type(), center.relative(right, -2), right);

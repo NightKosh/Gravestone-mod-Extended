@@ -40,7 +40,7 @@ public final class CatacombsComponentsFactory {
         int roll = random.nextInt(100);
         if (level == 1) {
             if (roll < 5) {
-                return ENDER_HALL;
+                return HALL_ENDER;
             } else if (roll < 10) {
                 return CORRIDOR_SPIDERS;
             } else if (roll < 25) {
@@ -52,10 +52,10 @@ public final class CatacombsComponentsFactory {
             return BRIDGE;
         } else if (roll < 20) {
             return random.nextInt(10) < 2 ?
-                    STATUES_HALL :
-                    GRAVE_HALL;
+                    HALL_STATUES :
+                    HALL_GRAVE;
         } else if (roll < 30) {
-            return ENDER_HALL;
+            return HALL_ENDER;
         } else if (roll < 40) {
             return CORRIDOR_SPIDERS;
         } else if (roll < 55) {

@@ -46,11 +46,11 @@ public record Room(ERoomType type, int level, BlockPos entrance, Direction forwa
 
     public BoundingBox planningBounds() {
         int width = switch (type) {
-            case ENDER_HALL, GRAVE_HALL, CORRIDOR_TRAP, TREASURY -> type.width;
+            case HALL_ENDER, HALL_GRAVE, CORRIDOR_TRAP, TREASURY -> type.width;
             default -> type.width + 1;
         };
         int length = switch (type) {
-            case ENDER_HALL, GRAVE_HALL, BRIDGE -> type.length;
+            case HALL_ENDER, HALL_GRAVE, BRIDGE -> type.length;
             default -> type.length + 1;
         };
         return BoundingBox.orientBox(entrance.getX(), entrance.getY(), entrance.getZ(),
@@ -64,7 +64,7 @@ public record Room(ERoomType type, int level, BlockPos entrance, Direction forwa
     }
 
     public List<Exit> exits() {
-        if (type == ERoomType.TREASURY || type == ERoomType.WITHER_HALL) {
+        if (type == ERoomType.TREASURY || type == ERoomType.WITHER) {
             return List.of();
         }
         // All passages share a wall except the landing beyond the final stair.

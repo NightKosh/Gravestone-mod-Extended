@@ -148,17 +148,17 @@ final class CatacombsDimensionTest {
                             .above(5), Blocks.CHISELED_STONE_BRICKS);
                     case CREEPER_ROOM -> expect(helper, level, origin.relative(direction, 2)
                             .below(7), GSEBlocks.BLIGHTWATER.get());
-                    case ENDER_HALL -> {
+                    case HALL_ENDER -> {
                         expect(helper, level, origin.relative(direction, 18)
                                 .relative(right, 2)
                                 .above(2), Blocks.NETHER_BRICKS);
                         expect(helper, level, origin.relative(direction, 9)
                                 .above(2), Blocks.NETHER_BRICKS);
                     }
-                    case GRAVE_HALL -> expect(helper, level, origin.relative(direction, 6)
+                    case HALL_GRAVE -> expect(helper, level, origin.relative(direction, 6)
                             .relative(right, 3)
                             .above(3), Blocks.NETHER_BRICKS);
-                    case STATUES_HALL -> expect(helper, level, origin.relative(direction, 12)
+                    case HALL_STATUES -> expect(helper, level, origin.relative(direction, 12)
                             .relative(right, 5)
                             .above(3), Blocks.NETHER_BRICKS);
                     case BRIDGE -> expect(helper, level, origin.relative(direction, 3), Blocks.NETHER_BRICK_SLAB);
@@ -166,7 +166,7 @@ final class CatacombsDimensionTest {
                         var wall = level.getBlockState(origin.above());
                         helper.assertTrue(wall.isSolidRender() && !wall.is(Blocks.BEDROCK), "Hidden door");
                     }
-                    case WITHER_HALL -> {
+                    case WITHER -> {
                         expect(helper, level, origin.relative(direction, 18)
                                 .above(3), Blocks.EMERALD_BLOCK);
                         expect(helper, level, origin.relative(direction, 22)
@@ -231,7 +231,7 @@ final class CatacombsDimensionTest {
                     }
                 }
             }
-        } else if (room.type() == ERoomType.WITHER_HALL) {
+        } else if (room.type() == ERoomType.WITHER) {
             var across = room.forward()
                     .getClockWise();
             var center = room.entrance()
@@ -314,7 +314,7 @@ final class CatacombsDimensionTest {
                 helper.assertTrue(entity instanceof ASpawnerBlockEntity && variants.stream()
                         .anyMatch(variant -> state.is(variant.get())), "Crossing spawner");
             }
-            case WITHER_HALL -> {
+            case WITHER -> {
                 var pos = origin.relative(forward, 18)
                         .above(4);
                 helper.assertTrue(level.getBlockEntity(pos) instanceof WitherSpawnerBlockEntity, "Wither spawner");
@@ -323,7 +323,7 @@ final class CatacombsDimensionTest {
                     BuiltInRegistries.ENTITY_TYPE.containsKey(WitheredLandsCompatibility.CREEPER_CAVE)
                             ? WitheredLandsCompatibility.CREEPER_CAVE
                             : BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.CREEPER));
-            case ENDER_HALL -> {
+            case HALL_ENDER -> {
                 var enderman = BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.ENDERMAN);
                 checkMob(helper, level, origin.relative(forward, 9), enderman);
                 for (int z : new int[]{3, 15}) {
@@ -332,7 +332,7 @@ final class CatacombsDimensionTest {
                     checkMob(helper, level, center.relative(right, 3), enderman);
                 }
             }
-            case STATUES_HALL -> {
+            case HALL_STATUES -> {
                 for (var id : java.util.List.of(WitheredLandsCompatibility.SKELETON,
                         WitheredLandsCompatibility.POSSESSED_ARMOR)) {
                     helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "Missing statue mob " + id);
@@ -369,7 +369,7 @@ final class CatacombsDimensionTest {
                     .relative(forward, 5)
                     .above();
             checkStatue(helper, level, pos, forward.getOpposite(), true);
-        } else if (room.type() == ERoomType.STATUES_HALL) {
+        } else if (room.type() == ERoomType.HALL_STATUES) {
             var right = forward.getClockWise();
             for (int z = 3; z <= 15; z += 3) {
                 var center = room.entrance()
@@ -408,7 +408,7 @@ final class CatacombsDimensionTest {
         int expected = switch (room.type()) {
             case CORRIDOR_GRAVE, TREASURY -> 6;
             case BRIDGE -> 12;
-            case GRAVE_HALL -> 32;
+            case HALL_GRAVE -> 32;
             default -> 0;
         };
         if (expected == 0) {

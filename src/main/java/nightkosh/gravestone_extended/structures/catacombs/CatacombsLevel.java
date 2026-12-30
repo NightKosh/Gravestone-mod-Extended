@@ -163,7 +163,7 @@ public final class CatacombsLevel {
             while (!exits.isEmpty() && wanted > 0) {
                 var exit = takeRandom(exits);
                 var kind = last ?
-                        ERoomType.WITHER_HALL :
+                        ERoomType.WITHER :
                         ERoomType.STAIRS;
                 var end = exit.next(kind, level);
                 if (fits(end)) {

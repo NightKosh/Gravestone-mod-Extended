@@ -30,10 +30,10 @@ final class CatacombsBonesTest {
                     boolean inside = switch (room.type()) {
                         case CORRIDOR -> x >= 1 && x <= 3 && z >= 1 && z <= 3;
                         case CROSSING -> x >= 1 && x <= 11 && z >= 1 && z <= 11;
-                        case ENDER_HALL -> x >= 1 && x <= 11 && z >= 1 && z <= 17;
+                        case HALL_ENDER -> x >= 1 && x <= 11 && z >= 1 && z <= 17;
                         case CORRIDOR_GRAVE -> x >= 2 && x <= 4 && z >= 2 && z <= 3;
-                        case GRAVE_HALL -> x >= 3 && x <= 13 && z >= 3 && z <= 15;
-                        case STATUES_HALL -> x >= 1 && x <= 9 && z >= 1 && z <= 17;
+                        case HALL_GRAVE -> x >= 3 && x <= 13 && z >= 3 && z <= 15;
+                        case HALL_STATUES -> x >= 1 && x <= 9 && z >= 1 && z <= 17;
                         default -> false;
                     };
                     helper.assertTrue(inside && GSEConfigs.GENERATE_PILES_OF_BONES.get(), "Unexpected pile at " + pos);
@@ -49,7 +49,7 @@ final class CatacombsBonesTest {
     static void checkToggle(GameTestHelper helper, ServerLevel level) {
         var config = GSEConfigs.GENERATE_PILES_OF_BONES;
         boolean previous = config.get();
-        var room = new Room(ERoomType.ENDER_HALL, 1, new BlockPos(2800, 120, 2800), Direction.SOUTH);
+        var room = new Room(ERoomType.HALL_ENDER, 1, new BlockPos(2800, 120, 2800), Direction.SOUTH);
         try {
             config.set(true);
             var decorated = buildFloor(level, room);

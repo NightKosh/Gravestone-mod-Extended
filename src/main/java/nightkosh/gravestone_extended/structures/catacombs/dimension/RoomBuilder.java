@@ -140,12 +140,12 @@ public final class RoomBuilder {
             case CORRIDOR_SPIDERS -> CorridorSpiders.build(this);
             case CROSSING -> Crossing.build(this);
             case CREEPER_ROOM -> CreeperRoom.build(this);
-            case ENDER_HALL -> EnderHall.build(this);
-            case GRAVE_HALL -> GraveHall.build(this);
-            case STATUES_HALL -> StatuesHall.build(this);
+            case HALL_ENDER -> HallEnder.build(this);
+            case HALL_GRAVE -> HallGrave.build(this);
+            case HALL_STATUES -> HallStatues.build(this);
             case BRIDGE -> Bridge.build(this);
             case TREASURY -> Treasury.build(this);
-            case WITHER_HALL -> WitherHall.build(this);
+            case WITHER -> WitherHall.build(this);
             case STAIRS -> Stairs.build(this, room);
         }
         // Clear the approach unless this is a standalone room or a portal grille.

@@ -12,7 +12,7 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class EnderHall {
+public final class HallEnder {
 
     public static void build(RoomBuilder b) {
         b.fill(1, 1, 1, 11, 3, 17, AIR);

@@ -18,13 +18,13 @@ public enum ERoomType implements StringRepresentable {
     CORRIDOR_SPIDERS(5, 5, 13, 0),
     CROSSING(13, 6, 13, 0),
     CREEPER_ROOM(11, 14, 11, 8),
-    ENDER_HALL(13, 5, 19, 0),
-    GRAVE_HALL(17, 7, 19, 0),
-    STATUES_HALL(11, 6, 19, 0),
+    HALL_ENDER(13, 5, 19, 0),
+    HALL_GRAVE(17, 7, 19, 0),
+    HALL_STATUES(11, 6, 19, 0),
     BRIDGE(13, 14, 8, 8),
     TREASURY(7, 5, 8, 0),
     STAIRS(5, 17, 13, 12),
-    WITHER_HALL(23, 11, 24, 0);
+    WITHER(23, 11, 24, 0);
 
     public final int width;
     public final int height;

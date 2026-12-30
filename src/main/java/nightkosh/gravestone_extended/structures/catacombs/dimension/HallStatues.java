@@ -19,7 +19,7 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public final class StatuesHall {
+public final class HallStatues {
 
     private static List<Identifier> MOBS = List.of(
             WitheredLandsCompatibility.SKELETON,

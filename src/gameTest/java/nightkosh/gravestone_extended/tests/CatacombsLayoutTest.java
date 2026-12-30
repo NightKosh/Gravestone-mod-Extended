@@ -72,7 +72,7 @@ final class CatacombsLayoutTest {
                             landings.add(passage.start());
                         }
                     }
-                    if (room.type() == ERoomType.WITHER_HALL) {
+                    if (room.type() == ERoomType.WITHER) {
                         halls++;
                         helper.assertTrue(room.level() == 4, "Wrong final level");
                     } else if (room.type() != ERoomType.PORTAL && room.type() != ERoomType.STAIRS) {

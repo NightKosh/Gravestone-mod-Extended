@@ -166,12 +166,12 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
         /place feature gravestone_extended:catacombs/crossing
         /place feature gravestone_extended:catacombs/stairs
         /place feature gravestone_extended:catacombs/creeper_room
-        /place feature gravestone_extended:catacombs/ender_hall
-        /place feature gravestone_extended:catacombs/grave_hall
-        /place feature gravestone_extended:catacombs/statues_hall
+        /place feature gravestone_extended:catacombs/hall_ender
+        /place feature gravestone_extended:catacombs/hall_grave
+        /place feature gravestone_extended:catacombs/hall_statues
         /place feature gravestone_extended:catacombs/bridge
         /place feature gravestone_extended:catacombs/treasury
-        /place feature gravestone_extended:catacombs/wither_hall
+        /place feature gravestone_extended:catacombs/wither
     ```
 
 ### Village structures generation:
