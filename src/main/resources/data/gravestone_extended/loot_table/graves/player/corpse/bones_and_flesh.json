@@ -14,7 +14,7 @@
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 6
+              "max": 4
             }
           }
         }
@@ -27,15 +27,19 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:rotten_flesh",
-          "weight": 10,
+          "weight": 3,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 6
+              "max": 3
             }
           }
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 1
         }
       ]
     }

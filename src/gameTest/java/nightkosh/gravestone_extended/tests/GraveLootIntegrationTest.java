@@ -69,13 +69,10 @@ public class GraveLootIntegrationTest {
         var level = helper.getLevel();
         var human = new LootContextGrave(EnumGraveTypeByEntity.PLAYER_GRAVES, GraveContentType.JUNK,
                 EnumGraveMaterial.STONE, GraveCorpseContentType.BONES_AND_FLESH);
-        var bones = roll(level, "grave", human, 1);
-        helper.assertTrue(bones.size() == 2, "Junk must contain only the selected remains");
-        helper.assertTrue(bones.stream().anyMatch(stack -> stack.is(Items.BONE)), "Missing bones");
-        helper.assertTrue(bones.stream().anyMatch(stack -> stack.is(Items.ROTTEN_FLESH)), "Missing flesh");
-        for (var stack : bones) {
-            helper.assertTrue(stack.getCount() >= 1 && stack.getCount() <= 6, "Legacy remains count not applied");
-        }
+        checkRemains(helper, human, 1, 4, 3, 0);
+        checkRemains(helper, animalBones(EnumGraveTypeByEntity.DOGS_GRAVES), 1, 3, 2, 0);
+        checkRemains(helper, animalBones(EnumGraveTypeByEntity.CATS_GRAVES), 1, 2, 2, 0);
+        checkRemains(helper, animalBones(EnumGraveTypeByEntity.HORSE_GRAVES), 2, 5, 4, 2);
 
         var corpse = new LootContextGrave(human.entityType(), human.contentType(), human.material(),
                 GraveCorpseContentType.CORPSE);
@@ -84,7 +81,7 @@ public class GraveLootIntegrationTest {
                 "Human grave must contain a villager corpse instead of bones");
         var skull = new LootContextGrave(human.entityType(), human.contentType(), human.material(),
                 GraveCorpseContentType.SKULL_BONES_AND_FLESH);
-        helper.assertTrue(roll(level, "grave", skull, 1).size() == 3, "Skull table must compose with bones and flesh");
+        checkRemains(helper, skull, 1, 4, 3, 0);
 
         var warrior = new LootContextGrave(human.entityType(), GraveContentType.WARRIOR,
                 EnumGraveMaterial.DIAMOND, GraveCorpseContentType.CORPSE);
@@ -165,7 +162,7 @@ public class GraveLootIntegrationTest {
                     .getGenerator(), random, pos), "Manual grave placement failed");
             helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity generatedGrave &&
                     generatedGrave.isSpawner() &&
-                    !generatedGrave.hasData(nightkosh.gravestone_extended.core.GSDimensions.GRAVE_GROUP_CENTER.get()),
+                    !generatedGrave.hasData(nightkosh.gravestone_extended.core.GSEAttachments.GRAVE_GROUP_CENTER.get()),
                     "Missing or grouped standalone grave at " + pos);
             if (level.getBlockState(pos)
                     .getValue(BlockGraveStone.FLOWER) != FlowerType.NONE) {
@@ -184,6 +181,35 @@ public class GraveLootIntegrationTest {
                     .getValue(BlockGraveStone.FLOWER) == FlowerType.NONE, "Flowers must not grow on sand");
         }
         helper.succeed();
+    }
+
+    private static LootContextGrave animalBones(EnumGraveTypeByEntity type) {
+        return new LootContextGrave(type, GraveContentType.OTHER, EnumGraveMaterial.STONE,
+                GraveCorpseContentType.BONES_AND_FLESH);
+    }
+
+    private static void checkRemains(GameTestHelper helper, LootContextGrave context,
+                                     int minBones, int maxBones, int maxFlesh, int maxLeather) {
+        boolean foundDryBones = false;
+        boolean foundNoLeather = false;
+        for (int seed = 1; seed <= 128; seed++) {
+            int bones = 0, flesh = 0, leather = 0, heads = 0;
+            for (var stack : roll(helper.getLevel(), "grave", context, seed * 987654321L)) {
+                helper.assertTrue(!stack.isEmpty(), "Empty stack in grave loot");
+                if (stack.is(Items.BONE)) bones += stack.getCount();
+                else if (stack.is(Items.ROTTEN_FLESH)) flesh += stack.getCount();
+                else if (stack.is(Items.LEATHER)) leather += stack.getCount();
+                else if (stack.is(Items.SKELETON_SKULL) || stack.is(Items.ZOMBIE_HEAD)) heads += stack.getCount();
+                else helper.assertTrue(context.contentType() != GraveContentType.JUNK, "Unexpected junk loot");
+            }
+            helper.assertTrue(bones >= minBones && bones <= maxBones && flesh <= maxFlesh && leather <= maxLeather,
+                    "Invalid remains for " + context.entityType());
+            helper.assertTrue(heads == (context.corpseType() == GraveCorpseContentType.SKULL_BONES_AND_FLESH ? 1 : 0),
+                    "Wrong head count");
+            foundDryBones |= flesh == 0;
+            foundNoLeather |= leather == 0;
+        }
+        helper.assertTrue(foundDryBones && foundNoLeather, "Flesh and leather must be optional");
     }
 
     private static List<ItemStack> roll(ServerLevel level, String path, LootContextGrave grave, long seed) {

@@ -20,56 +20,6 @@ public final class GraveInventoryHelper {
         RANDOM
     }
 
-    public static GraveCorpseContentType getRandomCorpseContentType(
-            EnumGraveTypeByEntity type, EnumGraveMaterial material, RandomSource random) {
-        var result = chooseCorpseContentType(material, random);
-        boolean animal = (type == EnumGraveTypeByEntity.DOGS_GRAVES ||
-                type == EnumGraveTypeByEntity.CATS_GRAVES ||
-                type == EnumGraveTypeByEntity.HORSE_GRAVES);
-        if (animal && result == GraveCorpseContentType.SKULL_BONES_AND_FLESH) {
-            result = GraveCorpseContentType.BONES_AND_FLESH;
-        }
-        return result;
-    }
-
-    private static GraveCorpseContentType chooseCorpseContentType(EnumGraveMaterial graveMaterial, RandomSource random) {
-        switch (graveMaterial) {
-            case DIAMOND:
-            case EMERALD:
-                return random.nextBoolean() ?
-                        GraveCorpseContentType.CORPSE :
-                        GraveCorpseContentType.SKULL_BONES_AND_FLESH;
-            case GOLD:
-            case REDSTONE:
-            case QUARTZ:
-            case LAPIS:
-                if (random.nextInt(10) < 5) {
-                    return GraveCorpseContentType.BONES_AND_FLESH;//50%
-                } else {
-                    return random.nextBoolean() ?
-                            GraveCorpseContentType.CORPSE :
-                            GraveCorpseContentType.SKULL_BONES_AND_FLESH;
-                }
-            case IRON:
-                if (random.nextInt(10) < 7) {
-                    return GraveCorpseContentType.BONES_AND_FLESH;//70%
-                } else {
-                    return random.nextBoolean() ?
-                            GraveCorpseContentType.CORPSE :
-                            GraveCorpseContentType.SKULL_BONES_AND_FLESH;
-                }
-            default:
-            case STONE:
-                if (random.nextInt(10) < 8) {
-                    return GraveCorpseContentType.BONES_AND_FLESH;//80%
-                } else {
-                    return random.nextBoolean() ?
-                            GraveCorpseContentType.CORPSE :
-                            GraveCorpseContentType.SKULL_BONES_AND_FLESH;
-                }
-        }
-    }
-
     public enum GraveContentType {
         JUNK,
         WORKER,
@@ -80,6 +30,40 @@ public final class GraveInventoryHelper {
         TREASURY,
         RANDOM,
         OTHER
+    }
+
+    public static GraveCorpseContentType getRandomCorpseContentType(
+            EnumGraveTypeByEntity type, EnumGraveMaterial material, RandomSource random) {
+        int roll = random.nextInt(100);
+        if (type == EnumGraveTypeByEntity.DOGS_GRAVES ||
+                type == EnumGraveTypeByEntity.CATS_GRAVES ||
+                type == EnumGraveTypeByEntity.HORSE_GRAVES) {
+            int corpseChance = switch (material) {
+                case DIAMOND, EMERALD -> 25;
+                case GOLD, REDSTONE, QUARTZ, LAPIS -> 15;
+                case IRON -> 10;
+                default -> 5;
+            };
+            return (roll < corpseChance) ?
+                    GraveCorpseContentType.CORPSE :
+                    GraveCorpseContentType.BONES_AND_FLESH;
+        } else {
+            return switch (material) {
+                case DIAMOND, EMERALD -> humanRemains(roll, 10, 6);
+                case GOLD, REDSTONE, QUARTZ, LAPIS -> humanRemains(roll, 5, 3);
+                case IRON -> humanRemains(roll, 3, 2);
+                default -> humanRemains(roll, 2, 1);
+            };
+        }
+    }
+
+    private static GraveCorpseContentType humanRemains(int roll, int skullChance, int corpseChance) {
+        if (roll < skullChance) {
+            return GraveCorpseContentType.SKULL_BONES_AND_FLESH;
+        } else if (roll < skullChance + corpseChance) {
+            return GraveCorpseContentType.CORPSE;
+        }
+        return GraveCorpseContentType.BONES_AND_FLESH;
     }
 
     public static GraveContentType getRandomContentType(EnumGraveTypeByEntity graveTypeByEntity, RandomSource random) {

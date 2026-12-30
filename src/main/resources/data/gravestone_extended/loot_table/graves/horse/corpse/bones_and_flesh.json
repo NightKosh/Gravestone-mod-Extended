@@ -13,8 +13,8 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 1,
-              "max": 6
+              "min": 2,
+              "max": 5
             }
           }
         }
@@ -27,15 +27,19 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:rotten_flesh",
-          "weight": 10,
+          "weight": 4,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 6
+              "max": 4
             }
           }
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 1
         }
       ]
     },
@@ -46,15 +50,19 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:leather",
-          "weight": 10,
+          "weight": 2,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1,
-              "max": 5
+              "max": 2
             }
           }
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 1
         }
       ]
     }
