@@ -178,9 +178,9 @@ dependencies {
 
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
-    implementation files("libs/Gravestone-Mod-Graves-${minecraft_version}-${graves_version}.jar")
-    implementation files("libs/Withered-Lands-${minecraft_version}-${withered_lands_version}.jar")
-    implementation files("libs/Advanced-Fishing-${minecraft_version}-${advanced_fishing_version}.jar")
+    implementation files("libs/Gravestone-Mod-Graves-${graves_m_version}-${graves_version}.jar")
+    implementation files("libs/Withered-Lands-${withered_lands_m_version}-${withered_lands_version}.jar")
+    implementation files("libs/Advanced-Fishing-${advanced_fishing_m_version}-${advanced_fishing_version}.jar")
 
     // Example project dependency using a sister or child project:
     // implementation project(":myproject")
