@@ -14,14 +14,19 @@ public final class Corridor {
 
     public static void build(RoomBuilder b) {
         b.fill(1, 1, 0, 3, 3, 3, AIR);
+        // floor
         b.masonry(0, 0, 1, 4, 0, 3);
         b.fill(0, 0, 0, 4, 0, 0, NIGHT_STONE);
-        b.fill(0, 4, 0, 4, 4, 3, BRICK);
+        // ceiling
+        b.fill(0, 4, 0, 4, 4, 4, BRICK);
+        // walls
         b.masonry(0, 1, 1, 0, 3, 3);
         b.masonry(4, 1, 1, 4, 3, 3);
-        b.masonry(0, 0, 4, 4, 4, 4);
         b.fill(0, 1, 0, 0, 3, 0, BRICK);
         b.fill(4, 1, 0, 4, 3, 0, BRICK);
+        // end
+        b.masonry(0, 0, 4, 4, 4, 4);
+
         b.webs(1, 1, 0, 3, 3, 3);
         b.bonePiles(1, 1, 4, 4);
     }

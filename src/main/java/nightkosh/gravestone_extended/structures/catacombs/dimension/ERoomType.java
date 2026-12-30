@@ -11,12 +11,11 @@ import java.util.Locale;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public enum ERoomType implements StringRepresentable {
-    // Inclusive legacy block coordinates converted to spans. The last column is depth below the floor.
     PORTAL(23, 14, 23, 7),
     CORRIDOR(5, 5, 5, 0),
-    GRAVE_CORRIDOR(7, 5, 5, 0),
-    TRAP_CORRIDOR(7, 5, 5, 0),
-    SPIDERS_CORRIDOR(5, 5, 13, 0),
+    CORRIDOR_GRAVE(7, 5, 5, 0),
+    CORRIDOR_TRAP(7, 5, 5, 0),
+    CORRIDOR_SPIDERS(5, 5, 13, 0),
     CROSSING(13, 6, 13, 0),
     CREEPER_ROOM(11, 14, 11, 8),
     ENDER_HALL(13, 5, 19, 0),

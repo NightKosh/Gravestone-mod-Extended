@@ -31,7 +31,7 @@ final class CatacombsBonesTest {
                         case CORRIDOR -> x >= 1 && x <= 3 && z >= 1 && z <= 3;
                         case CROSSING -> x >= 1 && x <= 11 && z >= 1 && z <= 11;
                         case ENDER_HALL -> x >= 1 && x <= 11 && z >= 1 && z <= 17;
-                        case GRAVE_CORRIDOR -> x >= 2 && x <= 4 && z >= 2 && z <= 3;
+                        case CORRIDOR_GRAVE -> x >= 2 && x <= 4 && z >= 2 && z <= 3;
                         case GRAVE_HALL -> x >= 3 && x <= 13 && z >= 3 && z <= 15;
                         case STATUES_HALL -> x >= 1 && x <= 9 && z >= 1 && z <= 17;
                         default -> false;

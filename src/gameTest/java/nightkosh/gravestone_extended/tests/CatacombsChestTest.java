@@ -36,7 +36,7 @@ final class CatacombsChestTest {
         var right = forward.getClockWise();
         var origin = room.entrance();
         switch (room.type()) {
-            case GRAVE_CORRIDOR -> checkChest(helper, level, room.type(), origin.relative(forward, 2)
+            case CORRIDOR_GRAVE -> checkChest(helper, level, room.type(), origin.relative(forward, 2)
                     .above(), forward.getOpposite());
             case STATUES_HALL -> {
                 for (int z : new int[]{6, 12}) {
@@ -86,7 +86,7 @@ final class CatacombsChestTest {
         var random = RandomSource.create(level.getSeed())
                 .forkPositional()
                 .at(pos);
-        if (room == ERoomType.GRAVE_CORRIDOR && random.nextInt(100) >= 40) {
+        if (room == ERoomType.CORRIDOR_GRAVE && random.nextInt(100) >= 40) {
             helper.assertTrue(state.isAir() || state.is(Blocks.COBWEB) || state.getBlock() instanceof PileOfBones,
                     "Unexpected corridor chest");
             return;
@@ -99,7 +99,7 @@ final class CatacombsChestTest {
         if (room == ERoomType.TREASURY) {
             checkTnt(helper, level, pos.below());
         }
-        var expected = room == ERoomType.GRAVE_CORRIDOR
+        var expected = room == ERoomType.CORRIDOR_GRAVE
                 ? Blocks.CHEST
                 : Blocks.TRAPPED_CHEST;
         helper.assertTrue(state.is(expected) && !ChestBlock.isChestBlockedAt(level, pos), "Blocked or wrong chest at " + pos);
@@ -133,7 +133,7 @@ final class CatacombsChestTest {
                         ? variants.get(roll.nextInt(variants.size()))
                         : Blocks.CHEST;
                 if (missing.remove(block)) {
-                    var room = new Room(ERoomType.GRAVE_CORRIDOR, 1, pos.north(2)
+                    var room = new Room(ERoomType.CORRIDOR_GRAVE, 1, pos.north(2)
                             .below(), Direction.SOUTH);
                     new RoomBuilder(level, room).build();
                     check(helper, level, room);

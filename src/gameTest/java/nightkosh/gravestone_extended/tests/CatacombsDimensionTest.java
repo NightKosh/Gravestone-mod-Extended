@@ -131,13 +131,18 @@ final class CatacombsDimensionTest {
                 switch (type) {
                     case PORTAL -> expect(helper, level, origin.relative(direction)
                             .above(), GSEBlocks.PORTAL_CATACOMBS.get());
-                    case STAIRS -> expect(helper, level, origin.relative(direction, 2)
-                            .below(2), Blocks.NETHER_BRICK_STAIRS);
+                    case STAIRS -> {
+                        for (int z = 0; z < type.length - 1; z++) {
+                            expect(helper, level, origin.relative(direction, z).below(z), Blocks.NETHER_BRICK_STAIRS);
+                        }
+                        expect(helper, level, origin.relative(direction, type.length - 1)
+                                .below(type.belowFloor), Blocks.NETHER_BRICKS);
+                    }
                     case CORRIDOR -> expect(helper, level, origin, GSEBlocks.NIGHT_STONE.get());
-                    case GRAVE_CORRIDOR -> expect(helper, level, origin.relative(direction, 2)
+                    case CORRIDOR_GRAVE -> expect(helper, level, origin.relative(direction, 2)
                             .relative(right, 2), Blocks.NETHER_BRICKS);
-                    case TRAP_CORRIDOR -> checkDispensers(helper, level, room, true);
-                    case SPIDERS_CORRIDOR -> expect(helper, level, origin.relative(direction, 8),
+                    case CORRIDOR_TRAP -> checkDispensers(helper, level, room, true);
+                    case CORRIDOR_SPIDERS -> expect(helper, level, origin.relative(direction, 8),
                             GSEBlocks.NIGHT_STONE.get());
                     case CROSSING -> expect(helper, level, origin.relative(direction, 6)
                             .above(5), Blocks.CHISELED_STONE_BRICKS);
@@ -292,7 +297,7 @@ final class CatacombsDimensionTest {
         var forward = room.forward();
         var right = forward.getClockWise();
         switch (room.type()) {
-            case SPIDERS_CORRIDOR -> {
+            case CORRIDOR_SPIDERS -> {
                 var pos = origin.relative(forward, 6)
                         .above();
                 helper.assertTrue(level.getBlockEntity(pos) instanceof SpiderSpawnerBlockEntity, "Spider spawner");
@@ -401,7 +406,7 @@ final class CatacombsDimensionTest {
 
     static void checkGraves(GameTestHelper helper, ServerLevel level, Room room) {
         int expected = switch (room.type()) {
-            case GRAVE_CORRIDOR, TREASURY -> 6;
+            case CORRIDOR_GRAVE, TREASURY -> 6;
             case BRIDGE -> 12;
             case GRAVE_HALL -> 32;
             default -> 0;
@@ -421,7 +426,7 @@ final class CatacombsDimensionTest {
                 var facing = state.getValue(BlockGraveStone.FACING);
                 helper.assertTrue(pos.relative(facing)
                         .distManhattan(center) < pos.distManhattan(center), "Outward grave at " + pos);
-                if (room.type() != ERoomType.GRAVE_CORRIDOR) {
+                if (room.type() != ERoomType.CORRIDOR_GRAVE) {
                     helper.assertTrue(grave.graveType != EnumGraveType.DOG_GRAVE_STONE &&
                             grave.graveType != EnumGraveType.CAT_GRAVE_STONE &&
                             grave.graveType != EnumGraveType.HORSE_GRAVE_STONE, "Unexpected pet grave at " + pos);

@@ -5,6 +5,9 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.properties.Half;
 import nightkosh.gravestone_extended.core.GSEBlocks;
 
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
+import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
+
 /**
  * Gravestone mod - Extended
  *
@@ -14,11 +17,10 @@ import nightkosh.gravestone_extended.core.GSEBlocks;
 public final class Stairs {
     private static final int FLIGHT_LENGTH = 4;
 
-    public static void build(RoomBuilder builder, Room room) {
+    public static void build(RoomBuilder b, Room room) {
         var type = room.type();
-        int radius = type.width / 2;
-        int ceiling = type.height - type.belowFloor - 1;
-        var step = Blocks.NETHER_BRICK_STAIRS
+        int top = type.height - 1;
+        var stairs = Blocks.NETHER_BRICK_STAIRS
                 .defaultBlockState()
                 .setValue(StairBlock.FACING, room.forward().getOpposite());
         var material = (room.level() < RoomBuilder.BONE_LEVEL) ?
@@ -27,30 +29,48 @@ public final class Stairs {
         var arch = material.defaultBlockState()
                 .setValue(StairBlock.FACING, room.forward())
                 .setValue(StairBlock.HALF, Half.TOP);
-        for (int z = 0; z < type.length; z++) {
-            int floor = -z;
-            for (int x = -radius; x <= radius; x++) {
-                if (Math.abs(x) == radius) {
-                    for (int y = 0; y <= ceiling; y++) {
-                        builder.set(
-                                x, floor + y, z,
-                                (z % FLIGHT_LENGTH == 0) ?
-                                        RoomBuilder.BRICK :
-                                        builder.masonry());
-                    }
-                } else {
-                    builder.set(
-                            x, floor, z,
-                            (z == type.belowFloor) ?
-                                    RoomBuilder.BRICK :
-                                    step);
-                    for (int y = 1; y <= RoomBuilder.DOOR_HEIGHT; y++) {
-                        builder.set(x, floor + y, z, RoomBuilder.AIR);
-                    }
-                    builder.set(x, floor + ceiling, z, arch);
-                }
-            }
+        int shiftY;
+        int shiftZ;
+        b.fill(0, top, 0, 4, top, 0, BRICK);
+
+        for (int i = 0; i < type.belowFloor / FLIGHT_LENGTH; i++) {
+            shiftZ = i * FLIGHT_LENGTH;
+            shiftY = top - shiftZ;
+            b.fill(1, shiftY - 4, shiftZ, 3, shiftY - 1, shiftZ + 1, AIR);
+            b.fill(1, shiftY - 5, shiftZ + 1, 3, shiftY - 2, shiftZ + 2, AIR);
+            b.fill(1, shiftY - 6, shiftZ + 2, 3, shiftY - 3, shiftZ + 3, AIR);
+            b.fill(1, shiftY - 7, shiftZ + 3, 3, shiftY - 4, shiftZ + 4, AIR);
+            // wall
+            b.fill(0, shiftY - 4, shiftZ, 0, shiftY, shiftZ, BRICK);
+            b.fill(4, shiftY - 4, shiftZ, 4, shiftY, shiftZ, BRICK);
+            b.masonry(0, shiftY - 5, shiftZ + 1, 0, shiftY - 1, shiftZ + 1);
+            b.masonry(4, shiftY - 5, shiftZ + 1, 4, shiftY - 1, shiftZ + 1);
+            b.masonry(0, shiftY - 6, shiftZ + 2, 0, shiftY - 2, shiftZ + 2);
+            b.masonry(4, shiftY - 6, shiftZ + 2, 4, shiftY - 2, shiftZ + 2);
+            b.masonry(0, shiftY - 7, shiftZ + 3, 0, shiftY - 3, shiftZ + 3);
+            b.masonry(4, shiftY - 7, shiftZ + 3, 4, shiftY - 3, shiftZ + 3);
+            // stairs
+            b.fill(1, shiftY - 4, shiftZ, 3, shiftY - 4, shiftZ, stairs);
+            b.fill(1, shiftY - 5, shiftZ + 1, 3, shiftY - 5, shiftZ + 1, stairs);
+            b.fill(1, shiftY - 6, shiftZ + 2, 3, shiftY - 6, shiftZ + 2, stairs);
+            b.fill(1, shiftY - 7, shiftZ + 3, 3, shiftY - 7, shiftZ + 3, stairs);
+            // top stairs
+            b.fill(1, shiftY - 1, shiftZ + 1, 3, shiftY - 1, shiftZ + 1, arch);
+            b.fill(1, shiftY - 2, shiftZ + 2, 3, shiftY - 2, shiftZ + 2, arch);
+            b.fill(1, shiftY - 3, shiftZ + 3, 3, shiftY - 3, shiftZ + 3, arch);
+            b.fill(1, shiftY - 4, shiftZ + 4, 3, shiftY - 4, shiftZ + 4, arch);
+            // web
+            b.webs(1, shiftY - 3, shiftZ, 1, shiftY - 3, shiftZ);
+            b.webs(3, shiftY - 3, shiftZ + 1, 3, shiftY - 3, shiftZ + 1);
+            b.webs(1, shiftY - 5, shiftZ + 2, 1, shiftY - 5, shiftZ + 2);
+            b.webs(3, shiftY - 5, shiftZ + 3, 3, shiftY - 5, shiftZ + 3);
         }
+        // end
+        int end = type.length - 1;
+        b.masonry(0, 0, end, 0, 4, end);
+        b.masonry(4, 0, end, 4, 4, end);
+        b.masonry(0, 0, end + 1, 4, 4, end + 1);
+        b.fill(0, 0, end, 4, 0, end, BRICK);
     }
 
 }

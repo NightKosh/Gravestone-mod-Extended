@@ -50,13 +50,13 @@ final class CatacombsLayoutTest {
                             helper.fail("Dispenser overwritten by " + room);
                         }
                     }
-                    if (room.type() == ERoomType.TRAP_CORRIDOR) {
+                    if (room.type() == ERoomType.CORRIDOR_TRAP) {
                         var center = room.entrance()
                                 .relative(room.forward(), 2)
                                 .above(2);
                         var across = room.forward()
                                 .getClockWise();
-                        int radius = ERoomType.TRAP_CORRIDOR.width / 2;
+                        int radius = ERoomType.CORRIDOR_TRAP.width / 2;
                         dispensers.add(center.relative(across, radius));
                         dispensers.add(center.relative(across, -radius));
                     }

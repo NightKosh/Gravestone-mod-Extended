@@ -46,7 +46,7 @@ public record Room(ERoomType type, int level, BlockPos entrance, Direction forwa
 
     public BoundingBox planningBounds() {
         int width = switch (type) {
-            case ENDER_HALL, GRAVE_HALL, TRAP_CORRIDOR, TREASURY -> type.width;
+            case ENDER_HALL, GRAVE_HALL, CORRIDOR_TRAP, TREASURY -> type.width;
             default -> type.width + 1;
         };
         int length = switch (type) {

@@ -37,7 +37,7 @@ public final class CatacombsChest {
             GSEBlocks.CHEST_WITH_SKELETON.get(), GSEBlocks.CHEST_WITH_GHOST.get());
 
     public static void place(ServerLevel level, BlockPos pos, Direction facing, ERoomType room, RandomSource random) {
-        if (room == ERoomType.GRAVE_CORRIDOR && random.nextInt(100) >= CORRIDOR_CHANCE_PERCENT) {
+        if (room == ERoomType.CORRIDOR_GRAVE && random.nextInt(100) >= CORRIDOR_CHANCE_PERCENT) {
             return;
         }
         if (room != ERoomType.TREASURY && random.nextInt(HAUNTED_CHANCE_DENOMINATOR) == 0) {
@@ -47,7 +47,7 @@ public final class CatacombsChest {
                     haunted.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing),
                     Block.UPDATE_CLIENTS);
         } else {
-            var chest = (room == ERoomType.GRAVE_CORRIDOR) ?
+            var chest = (room == ERoomType.CORRIDOR_GRAVE) ?
                     Blocks.CHEST :
                     Blocks.TRAPPED_CHEST;
             var tables = (room == ERoomType.TREASURY) ?

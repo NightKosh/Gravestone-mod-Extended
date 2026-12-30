@@ -42,7 +42,7 @@ public final class CatacombsComponentsFactory {
             if (roll < 5) {
                 return ENDER_HALL;
             } else if (roll < 10) {
-                return SPIDERS_CORRIDOR;
+                return CORRIDOR_SPIDERS;
             } else if (roll < 25) {
                 return crossing(random);
             }
@@ -57,7 +57,7 @@ public final class CatacombsComponentsFactory {
         } else if (roll < 30) {
             return ENDER_HALL;
         } else if (roll < 40) {
-            return SPIDERS_CORRIDOR;
+            return CORRIDOR_SPIDERS;
         } else if (roll < 55) {
             return crossing(random);
         }
@@ -67,9 +67,9 @@ public final class CatacombsComponentsFactory {
     private static ERoomType corridor(RandomSource random) {
         int roll = random.nextInt(100);
         if (roll < 10) {
-            return TRAP_CORRIDOR;
+            return CORRIDOR_TRAP;
         } else if (roll < 65) {
-            return GRAVE_CORRIDOR;
+            return CORRIDOR_GRAVE;
         }
         return CORRIDOR;
     }

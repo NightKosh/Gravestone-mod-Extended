@@ -144,7 +144,7 @@ final class MausoleumTest {
             CatacombsDimensionTest.checkStatues(helper, caves, room);
             CatacombsDimensionTest.checkSpawners(helper, caves, room);
             CatacombsChestTest.check(helper, caves, room, job.rooms().subList(i + 1, job.rooms().size()));
-            if (room.type() == ERoomType.TRAP_CORRIDOR) {
+            if (room.type() == ERoomType.CORRIDOR_TRAP) {
                 CatacombsDimensionTest.checkDispensers(helper, caves, room, false);
             }
             if (room.type() != ERoomType.PORTAL) {

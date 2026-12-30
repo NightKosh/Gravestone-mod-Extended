@@ -66,6 +66,8 @@ public final class RoomBuilder {
     static final BlockState BLIGHTWATER = GSEBlocks.BLIGHTWATER.get()
             .defaultBlockState();
     static final BlockState BRICK = Blocks.NETHER_BRICKS.defaultBlockState();
+    static final BlockState CHISELED_STONE_BRICKS = Blocks.CHISELED_STONE_BRICKS.defaultBlockState();
+    static final BlockState TRIPWIRE_HOOK = Blocks.TRIPWIRE_HOOK.defaultBlockState();
     static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private final ServerLevel level;
     private final Room room;
@@ -133,9 +135,9 @@ public final class RoomBuilder {
                 return;
             }
             case CORRIDOR -> Corridor.build(this);
-            case GRAVE_CORRIDOR -> GraveCorridor.build(this);
-            case TRAP_CORRIDOR -> TrapCorridor.build(this);
-            case SPIDERS_CORRIDOR -> SpidersCorridor.build(this);
+            case CORRIDOR_GRAVE -> CorridorGrave.build(this);
+            case CORRIDOR_TRAP -> CorridorTrap.build(this);
+            case CORRIDOR_SPIDERS -> CorridorSpiders.build(this);
             case CROSSING -> Crossing.build(this);
             case CREEPER_ROOM -> CreeperRoom.build(this);
             case ENDER_HALL -> EnderHall.build(this);
@@ -242,7 +244,7 @@ public final class RoomBuilder {
 
     public void webs(int x0, int y0, int z0, int x1, int y1, int z1) {
         float chance = ACatacombsBaseComponent.WEB_GENERATION_CHANCE;
-        if (type == ERoomType.SPIDERS_CORRIDOR) {
+        if (type == ERoomType.CORRIDOR_SPIDERS) {
             chance += EXTRA_SPIDER_WEBS;
         }
         for (int y = y0; y <= y1; y++) {

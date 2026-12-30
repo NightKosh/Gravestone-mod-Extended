@@ -160,10 +160,9 @@ For more information, look at "minecraft NeoForge" README.txt file (it's not inc
         /place feature gravestone_extended:catacombs/graveyard
         /place feature gravestone_extended:catacombs/portal
         /place feature gravestone_extended:catacombs/corridor
-        /place feature gravestone_extended:catacombs/trap_corridor
-        /place feature gravestone_extended:catacombs/grave_corridor
-        /place feature gravestone_extended:catacombs/trap_corridor
-        /place feature gravestone_extended:catacombs/spiders_corridor
+        /place feature gravestone_extended:catacombs/corridor_trap
+        /place feature gravestone_extended:catacombs/corridor_grave
+        /place feature gravestone_extended:catacombs/corridor_spiders
         /place feature gravestone_extended:catacombs/crossing
         /place feature gravestone_extended:catacombs/stairs
         /place feature gravestone_extended:catacombs/creeper_room

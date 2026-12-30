@@ -125,11 +125,11 @@ public final class CatacombsLevel {
                 return true;
             }
             // The trap's dispensers sit in its outer walls. Keep both out of later masonry.
-            if (other.room.type() == ERoomType.TRAP_CORRIDOR && blocks.intersects(other.blocks)) {
+            if (other.room.type() == ERoomType.CORRIDOR_TRAP && blocks.intersects(other.blocks)) {
                 var trap = other.room;
-                var center = trap.entrance().relative(trap.forward(), ERoomType.TRAP_CORRIDOR.length / 2);
+                var center = trap.entrance().relative(trap.forward(), ERoomType.CORRIDOR_TRAP.length / 2);
                 var across = trap.forward().getClockWise();
-                int radius = ERoomType.TRAP_CORRIDOR.width / 2;
+                int radius = ERoomType.CORRIDOR_TRAP.width / 2;
                 if (blocks.isInside(center.relative(across, radius)) ||
                         blocks.isInside(center.relative(across, -radius))) {
                     return true;
