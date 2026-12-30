@@ -67,58 +67,43 @@ public final class GraveInventoryHelper {
     }
 
     public static GraveContentType getRandomContentType(EnumGraveTypeByEntity graveTypeByEntity, RandomSource random) {
-        switch (graveTypeByEntity) {
-            case PLAYER_GRAVES:
-            case VILLAGERS_GRAVES:
+        return switch (graveTypeByEntity) {
+            case PLAYER_GRAVES, VILLAGERS_GRAVES -> {
                 int chance = random.nextInt(100);
                 if (chance < 35) {
-                    return GraveContentType.JUNK;//35%
+                    yield GraveContentType.JUNK;//35%
                 } else if (chance < 55) {
-                    return GraveContentType.WORKER;//20%
+                    yield GraveContentType.WORKER;//20%
                 } else if (chance < 70) {
-                    return GraveContentType.MINER;//15%
+                    yield GraveContentType.MINER;//15%
                 } else if (chance < 85) {
-                    return GraveContentType.WIZARD;//15%
+                    yield GraveContentType.WIZARD;//15%
                 } else if (chance < 95) {
-                    return GraveContentType.ADVENTURER;//10%
+                    yield GraveContentType.ADVENTURER;//10%
                 } else {
-                    return GraveContentType.WARRIOR;//5%
+                    yield GraveContentType.WARRIOR;//5%
                 }
-            case DOGS_GRAVES:
-            case CATS_GRAVES:
-            case HORSE_GRAVES:
-                return GraveContentType.OTHER;
-            default:
-                return GraveContentType.JUNK;
-        }
+            }
+            case DOGS_GRAVES, CATS_GRAVES, HORSE_GRAVES -> GraveContentType.OTHER;
+            default -> GraveContentType.JUNK;
+        };
     }
 
     public static EnumGraveMaterial getContentMaterial(
             EnumGraveTypeByEntity graveTypeByEntity, GraveContentType contentType, RandomSource random) {
-        switch (graveTypeByEntity) {
-            case DOGS_GRAVES:
-            case CATS_GRAVES:
-                return getPetContentType(random);
-            case HORSE_GRAVES:
-                return getHorseContentType(random);
-            default:
-                switch (contentType) {
-                    case WORKER:
-                        return getWorkerContentType(random);
-                    case MINER:
-                        return getMinerContentType(random);
-                    case WIZARD:
-                        return getWizardContentType(random);
-                    case WARRIOR:
-                        return getWarriorContentType(random);
-                    case ADVENTURER:
-                        return getAdventureContentType(random);
-                    case TREASURY:
-                        return getTreasuryContentType(random);
-                    default:
-                        return EnumGraveMaterial.STONE;
-                }
-        }
+        return switch (graveTypeByEntity) {
+            case DOGS_GRAVES, CATS_GRAVES -> getPetContentType(random);
+            case HORSE_GRAVES -> getHorseContentType(random);
+            default -> switch (contentType) {
+                    case WORKER -> getWorkerContentType(random);
+                    case MINER -> getMinerContentType(random);
+                    case WIZARD -> getWizardContentType(random);
+                    case WARRIOR -> getWarriorContentType(random);
+                    case ADVENTURER -> getAdventureContentType(random);
+                    case TREASURY -> getTreasuryContentType(random);
+                    default -> EnumGraveMaterial.STONE;
+            };
+        };
     }
 
     private static EnumGraveMaterial getWarriorContentType(RandomSource random) {
