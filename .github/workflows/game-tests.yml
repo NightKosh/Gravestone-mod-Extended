@@ -81,6 +81,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.0'
+          cache-disabled: true
+
+      # Share downloads across runs, but never restore generated Minecraft classes
+      # or decompiled sources from a previous NeoGradle setup.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: mod-dependencies-${{ runner.os }}-${{ hashFiles('gradle.properties', 'build.gradle', 'dependencies/*/gradle.properties', 'dependencies/*/build.gradle') }}
 
       - name: Build mod dependencies
         shell: bash
@@ -89,7 +99,8 @@ jobs:
           echo "Building dependencies with NeoForge $NEO_VERSION"
           mkdir -p libs
           for project in dependencies/*; do
-            gradle -p "$project" jar "$NEO_GRADLE_MODE" "-Pneo_version=$NEO_VERSION" --stacktrace --console=plain
+            echo "Building $project"
+            gradle -p "$project" jar "$NEO_GRADLE_MODE" "-Pneo_version=$NEO_VERSION" --stacktrace --console=plain 2>&1 | tee -a dependency-console.log
             cp "$project"/build/libs/*.jar libs/
           done
 
@@ -106,6 +117,11 @@ jobs:
           name: game-test-logs
           retention-days: 7
           path: |
+            dependency-console.log
+            dependencies/*/build/neoForm/**/rejects.zip
+            dependencies/*/build/neoForm/**/decompile/console.log
+            build/neoForm/**/rejects.zip
+            build/neoForm/**/decompile/console.log
             game-test-console.log
             runs/gameTestServer/logs/
             runs/gameTestServer/crash-reports/
