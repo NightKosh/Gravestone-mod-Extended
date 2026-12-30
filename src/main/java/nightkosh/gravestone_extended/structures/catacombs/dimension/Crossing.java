@@ -73,7 +73,7 @@ public final class Crossing {
         b.fill(12, 1, 0, 12, 4, 12, BRICK);
         b.fill(1, 1, 12, 11, 4, 12, BRICK);
         b.fill(1, 1, 0, 11, 4, 0, BRICK);
-        
+        // other
         b.bonePiles(1, 1, 12, 12);
         b.webs(1, 1, 1, 11, 4, 11);
         b.place(SPAWNERS.get(b.randomAt(6, 1, 6).nextInt(SPAWNERS.size()))

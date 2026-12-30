@@ -68,6 +68,7 @@ public final class RoomBuilder {
     static final BlockState BRICK = Blocks.NETHER_BRICKS.defaultBlockState();
     static final BlockState CHISELED_STONE_BRICKS = Blocks.CHISELED_STONE_BRICKS.defaultBlockState();
     static final BlockState TRIPWIRE_HOOK = Blocks.TRIPWIRE_HOOK.defaultBlockState();
+    static final BlockState TNT = Blocks.TNT.defaultBlockState();
     static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private final ServerLevel level;
     private final Room room;
