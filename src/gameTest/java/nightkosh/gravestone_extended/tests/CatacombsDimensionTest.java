@@ -132,10 +132,14 @@ final class CatacombsDimensionTest {
                     case PORTAL -> expect(helper, level, origin.relative(direction)
                             .above(), GSEBlocks.PORTAL_CATACOMBS.get());
                     case STAIRS -> {
-                        for (int z = 0; z < type.length - 1; z++) {
+                        var wall = origin.relative(direction, type.belowFloor + 1).below(type.belowFloor);
+                        helper.assertTrue(room.bounds().isInside(wall), "Stair wall outside bounds");
+                        helper.assertTrue(room.exits().getFirst().start().equals(wall.relative(direction)),
+                                "Corridor must start beyond the stair wall");
+                        for (int z = 0; z < type.belowFloor; z++) {
                             expect(helper, level, origin.relative(direction, z).below(z), Blocks.NETHER_BRICK_STAIRS);
                         }
-                        expect(helper, level, origin.relative(direction, type.length - 1)
+                        expect(helper, level, origin.relative(direction, type.belowFloor)
                                 .below(type.belowFloor), Blocks.NETHER_BRICKS);
                     }
                     case CORRIDOR -> expect(helper, level, origin, GSEBlocks.NIGHT_STONE.get());

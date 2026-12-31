@@ -30,6 +30,7 @@ final class CatacombsPortalTest {
             var destination = standalone.atY(GSEDimensions.CATACOMBS_EXIT_Y);
             var portalState = GSEBlocks.PORTAL_CATACOMBS.get()
                     .defaultBlockState();
+            portalState = portalState.setValue(NetherPortalBlock.AXIS, Direction.Axis.X);
             world.setBlockAndUpdate(standalone, portalState);
             travel(helper, player, standalone);
             helper.assertTrue(player.level() == caves && player.blockPosition()
@@ -39,9 +40,26 @@ final class CatacombsPortalTest {
             helper.assertTrue(caves.getChunkAt(destination)
                     .getExistingDataOrNull(GSEAttachments.RETURN_PORTALS.get()) == null, "Created an unwanted link");
             caves.setBlockAndUpdate(destination, portalState);
+            world.setBlockAndUpdate(standalone, Blocks.AIR.defaultBlockState());
+            var manual = (NetherPortalBlock) portalState.getBlock();
+            world.setBlockAndUpdate(destination.below(4), Blocks.STONE.defaultBlockState());
+            world.setBlockAndUpdate(destination.above(4), Blocks.STONE.defaultBlockState());
+            var fallback = manual.getPortalDestination(caves, player, destination);
+            helper.assertTrue(fallback != null && BlockPos.containing(fallback.position()).equals(destination.below(3)),
+                    "Missing portal should use the nearest floor");
+            world.setBlockAndUpdate(destination.below(), Blocks.STONE.defaultBlockState());
+            fallback = manual.getPortalDestination(caves, player, destination);
+            helper.assertTrue(fallback != null && BlockPos.containing(fallback.position()).equals(destination),
+                    "Missing portal should keep the original height when safe");
+            world.setBlockAndUpdate(standalone, portalState);
+            world.setBlockAndUpdate(standalone.below(), Blocks.STONE.defaultBlockState());
+            var direct = manual.getPortalDestination(caves, player, destination);
+            helper.assertTrue(direct != null && BlockPos.containing(direct.position()).equals(standalone),
+                    "Manual portal with only its own floor was ignored");
+            world.setBlockAndUpdate(standalone.north().below(), Blocks.STONE.defaultBlockState());
             travel(helper, player, destination);
             helper.assertTrue(player.level() == world && player.blockPosition()
-                    .equals(destination), "Unlinked return changed coordinates");
+                    .equals(standalone.north()), "Unlinked return missed the surface portal");
 
             for (var facing : Direction.Plane.HORIZONTAL) {
                 var across = Direction.get(Direction.AxisDirection.POSITIVE, facing.getClockWise()
@@ -84,6 +102,14 @@ final class CatacombsPortalTest {
                 var marker = bridge.relative(facing, 4)
                         .below();
                 caves.setBlockAndUpdate(marker, Blocks.GOLD_BLOCK.defaultBlockState());
+                // A stale link can be above, below or inside the portal.
+                int hint = switch (facing) {
+                    case NORTH -> world.getMaxY();
+                    case SOUTH -> world.getMinY();
+                    case EAST -> corner.getY() + 2;
+                    default -> corner.getY();
+                };
+                caves.getChunkAt(hallPortal).setData(GSEAttachments.RETURN_PORTALS.get(), List.of(corner.atY(hint)));
                 travel(helper, player, hallPortal.relative(across, 2)
                         .above(2));
                 helper.assertTrue(player.level() == world && player.blockPosition()
