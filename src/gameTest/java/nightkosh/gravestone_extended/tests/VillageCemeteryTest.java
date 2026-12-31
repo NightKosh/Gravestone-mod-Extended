@@ -103,8 +103,7 @@ public final class VillageCemeteryTest {
                             "Village grave was grouped at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), commandId + " missing message");
-                    helper.assertTrue(!entity.getInventory()
-                            .isEmpty(), commandId + " missing loot");
+                    helper.assertTrue(GraveLootIntegrationTest.hasPendingLoot(entity), commandId + " missing loot");
                     placed++;
                     level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 }
@@ -204,8 +203,7 @@ public final class VillageCemeteryTest {
                         helper.assertTrue(entity.isSpawner(), "Inactive cemetery grave at " + pos);
                         helper.assertTrue(!entity.getDeathMessageJson()
                                 .isBlank(), "Missing grave message");
-                        helper.assertTrue(!entity.getInventory()
-                                .isEmpty(), "Missing grave loot");
+                        helper.assertTrue(GraveLootIntegrationTest.hasPendingLoot(entity), "Missing grave loot");
                         graves++;
                         helper.assertTrue(state.getBlock() instanceof BlockGraveStone grave
                                         && grave.graveType != EnumGraveType.VILLAGER_GRAVE_STONE,

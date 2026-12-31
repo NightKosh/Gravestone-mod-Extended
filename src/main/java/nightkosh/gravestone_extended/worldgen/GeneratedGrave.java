@@ -3,20 +3,17 @@ package nightkosh.gravestone_extended.worldgen;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.ComponentSerialization;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.phys.Vec3;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
 import nightkosh.gravestone.api.grave.EnumGraveType;
+import nightkosh.gravestone.api.grave.GraveLoot;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block.FlowerType;
 import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
@@ -26,13 +23,10 @@ import nightkosh.gravestone_extended.helper.GraveGenerationHelper;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
-import nightkosh.gravestone_extended.core.GSEGraveLoot;
 import nightkosh.gravestone_extended.core.GSELootTables;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
-import net.minecraft.world.item.ItemStack;
 
 /**
  * Gravestone mod - Extended
@@ -40,7 +34,7 @@ import net.minecraft.world.item.ItemStack;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public record GeneratedGrave(BlockState state, String messageJson, List<ItemStack> items) {
+public record GeneratedGrave(BlockState state, String messageJson, GraveLoot loot) {
 
     private static final EnumGraveType[] HUMAN_TYPES = {
             EnumGraveType.GRAVE_STONE,
@@ -76,17 +70,8 @@ public record GeneratedGrave(BlockState state, String messageJson, List<ItemStac
         var state = GSBlocks.getGraveBlock(type, material)
                 .defaultBlockState()
                 .setValue(BlockGraveStone.FACING, fixedFacing.orElseGet(() -> Direction.Plane.HORIZONTAL.getRandomDirection(random)));
-        // Roll once using the worldgen random source. Graves persists the resulting inventory.
-        var key = ResourceKey.create(Registries.LOOT_TABLE, GSELootTables.GRAVE);
-        var params = new LootParams.Builder(level.getLevel())
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withParameter(LootContextGrave.KEY, graveContext)
-                .create(GSEGraveLoot.GRAVE.get());
-        var items = level.getLevel()
-                .getServer()
-                .reloadableRegistries()
-                .getLootTable(key)
-                .getRandomItems(params, random);
+        var context = LootContextGrave.CODEC.encodeStart(NbtOps.INSTANCE, graveContext).getOrThrow().asCompound().orElseThrow();
+        var loot = new GraveLoot(GSELootTables.GRAVE, random.nextLong(), context);
         var name = GraveNames.getRandomName(level.getLevel().getServer(), graveTypeByEntity, random);
         var message = GraveDeathMessage.create(level.registryAccess(), random, name);
         state = state.setValue(BlockGraveStone.FLOWER, getRandomFlower(ground, random));
@@ -94,7 +79,7 @@ public record GeneratedGrave(BlockState state, String messageJson, List<ItemStac
                 .encodeStart(JsonOps.INSTANCE, message)
                 .getOrThrow()
                 .toString();
-        return new GeneratedGrave(state, json, items);
+        return new GeneratedGrave(state, json, loot);
     }
 
     public void fill(GraveStoneBlockEntity grave) {
@@ -102,8 +87,7 @@ public record GeneratedGrave(BlockState state, String messageJson, List<ItemStac
         grave.setOwner("");
         grave.setDeathMessageJson(messageJson);
         grave.setAge(0);
-        // Bypass death-drop penalties and the unseeded shuffle in setItems.
-        grave.getInventory().setAdditionalItems(items);
+        grave.getInventory().setLoot(loot);
     }
 
     private static FlowerType getRandomFlower(BlockState ground, RandomSource random) {

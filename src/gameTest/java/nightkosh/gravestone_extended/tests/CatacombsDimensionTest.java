@@ -437,8 +437,7 @@ final class CatacombsDimensionTest {
                             "Wrong grave group at " + pos);
                     helper.assertTrue(!entity.getDeathMessageJson()
                             .isBlank(), "Missing inscription at " + pos);
-                    helper.assertTrue(!entity.getInventory()
-                            .isEmpty(), "Missing loot at " + pos);
+                    helper.assertTrue(GraveLootIntegrationTest.hasPendingLoot(entity), "Missing loot at " + pos);
                 } else {
                     helper.fail("Missing grave entity at " + pos);
                 }

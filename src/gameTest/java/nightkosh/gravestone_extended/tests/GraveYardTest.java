@@ -99,8 +99,7 @@ final class GraveYardTest {
                         block.graveType != EnumGraveType.DOG_GRAVE_STONE &&
                         block.graveType != EnumGraveType.HORSE_GRAVE_STONE, "Pet grave at " + pos);
                 helper.assertTrue(level.getBlockEntity(pos) instanceof GraveStoneBlockEntity grave &&
-                        grave.isSpawner() && !grave.getInventory()
-                                .isEmpty(), "Missing spawner or loot at " + pos);
+                        grave.isSpawner() && GraveLootIntegrationTest.hasPendingLoot(grave), "Missing spawner or loot at " + pos);
                 var center = level.getBlockEntity(pos)
                         .getExistingDataOrNull(GSEAttachments.GRAVE_GROUP_CENTER.get());
                 helper.assertTrue(center != null && Math.abs(center.getX() - pos.getX()) <= 6 &&

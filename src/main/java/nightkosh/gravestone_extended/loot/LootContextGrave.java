@@ -2,6 +2,7 @@ package nightkosh.gravestone_extended.loot;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextKey;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
@@ -20,6 +21,13 @@ public record LootContextGrave(EnumGraveTypeByEntity entityType, GraveContentTyp
                                EnumGraveMaterial material, GraveCorpseContentType corpseType) {
     public static final ContextKey<LootContextGrave> KEY =
             new ContextKey<>(Identifier.fromNamespaceAndPath(GSEModInfo.ID, "grave"));
+
+    public static final Codec<LootContextGrave> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            enumCodec(EnumGraveTypeByEntity.values()).fieldOf("EntityType").forGetter(LootContextGrave::entityType),
+            enumCodec(GraveContentType.values()).fieldOf("ContentType").forGetter(LootContextGrave::contentType),
+            enumCodec(EnumGraveMaterial.values()).fieldOf("Material").forGetter(LootContextGrave::material),
+            enumCodec(GraveCorpseContentType.values()).fieldOf("CorpseType").forGetter(LootContextGrave::corpseType)
+    ).apply(instance, LootContextGrave::new));
 
     public static <E extends Enum<E>> Codec<E> enumCodec(E[] values) {
         return Codec.STRING.comapFlatMap(name -> {

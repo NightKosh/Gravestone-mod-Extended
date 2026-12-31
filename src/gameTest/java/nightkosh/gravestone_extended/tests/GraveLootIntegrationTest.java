@@ -4,21 +4,28 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import nightkosh.gravestone.api.grave.EnumGraveMaterial;
+import nightkosh.gravestone.api.grave.GraveLoot;
 import nightkosh.gravestone.helper.GraveGenerationHelper.EnumGraveTypeByEntity;
 import nightkosh.gravestone_extended.core.GSEGraveLoot;
 import nightkosh.gravestone_extended.core.GSEAttachments;
 import nightkosh.gravestone_extended.core.GSEItems;
+import nightkosh.gravestone_extended.core.GSELootTables;
 import nightkosh.gravestone_extended.loot.LootContextGrave;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper;
 import nightkosh.gravestone_extended.helper.GraveInventoryHelper.GraveContentType;
@@ -28,6 +35,7 @@ import nightkosh.gravestone.block_entity.GraveStoneBlockEntity;
 import nightkosh.gravestone.block.BlockGraveStone;
 import nightkosh.gravestone.block.FlowerType;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -108,10 +116,17 @@ public class GraveLootIntegrationTest {
                     for (var body : remains) {
                         var context = new LootContextGrave(entity, profile, material, body);
                         var first = roll(level, "grave", context, 1234);
-                        var second = roll(level, "grave", context, 1234);
-                        helper.assertTrue(first.size() == second.size(), "Seeded loot size differs");
+                        var data = LootContextGrave.CODEC.encodeStart(NbtOps.INSTANCE, context)
+                                .getOrThrow().asCompound().orElseThrow();
+                        var loot = new GraveLoot(GSELootTables.GRAVE, 1234, data);
+                        var saved = GraveLoot.CODEC.encodeStart(NbtOps.INSTANCE, loot).getOrThrow();
+                        var loaded = GraveLoot.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow();
+                        helper.assertTrue(context.equals(LootContextGrave.CODEC.parse(NbtOps.INSTANCE,
+                                loaded.context()).getOrThrow()), "Context changed after saving " + context);
+                        var second = loaded.generate(level, BlockPos.ZERO).orElseThrow();
+                        helper.assertTrue(first.size() == second.size(), "Deferred loot size differs for " + context);
                         for (int i = 0; i < first.size(); i++) {
-                            helper.assertTrue(ItemStack.matches(first.get(i), second.get(i)), "Seeded loot differs");
+                            helper.assertTrue(ItemStack.matches(first.get(i), second.get(i)), "Deferred loot differs for " + context + " at slot " + i);
                         }
                     }
                 }
@@ -140,6 +155,9 @@ public class GraveLootIntegrationTest {
                     .getValue(BlockGraveStone.FLOWER) != FlowerType.NONE) {
                 decoratedGraves++;
             }
+            if (i == 0) {
+                checkDeferredLoot(helper, (GraveStoneBlockEntity) level.getBlockEntity(pos));
+            }
         }
         helper.assertTrue(decoratedGraves > 0 && decoratedGraves < 200,
                 "Dirt must allow both decorated and undecorated graves");
@@ -153,6 +171,57 @@ public class GraveLootIntegrationTest {
                     .getValue(BlockGraveStone.FLOWER) == FlowerType.NONE, "Flowers must not grow on sand");
         }
         helper.succeed();
+    }
+
+    static boolean hasPendingLoot(GraveStoneBlockEntity grave) {
+        var tag = grave.saveWithoutMetadata(grave.getLevel().registryAccess());
+        if (grave.isEmpty() || tag.contains("Items") || !tag.contains("GraveLoot")) {
+            return false;
+        }
+        var loot = GraveLoot.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("GraveLoot").orElseThrow()).getOrThrow();
+        return GSELootTables.GRAVE.equals(loot.table()) &&
+                LootContextGrave.CODEC.parse(NbtOps.INSTANCE, loot.context()).isSuccess();
+    }
+
+    private static void checkDeferredLoot(GameTestHelper helper, GraveStoneBlockEntity grave) {
+        var level = helper.getLevel();
+        var pos = grave.getBlockPos();
+        var tag = grave.saveWithFullMetadata(level.registryAccess());
+        helper.assertTrue(!grave.isEmpty() && !tag.contains("Items") && tag.contains("GraveLoot"),
+                "Unopened grave must keep its loot table without generating items");
+        var loot = GraveLoot.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("GraveLoot").orElseThrow()).getOrThrow();
+        var context = LootContextGrave.CODEC.parse(NbtOps.INSTANCE, loot.context()).getOrThrow();
+        var expected = roll(level, "grave", context, loot.seed());
+        var loaded = (GraveStoneBlockEntity) BlockEntity.loadStatic(pos, grave.getBlockState(), tag, level.registryAccess());
+        loaded.setLevel(level);
+        helper.assertTrue(!loaded.isEmpty() && loaded.getInventory().getGraveContent().isEmpty(),
+                "Loading a grave must not generate items");
+
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        loaded.createMenu(1, player.getInventory(), player);
+        var items = loaded.getInventory().getGraveContent();
+        helper.assertTrue(!expected.isEmpty() && items.size() == expected.size(), "Unexpected grave loot size");
+        for (int i = 0; i < items.size(); i++) {
+            helper.assertTrue(ItemStack.matches(items.get(i), expected.get(i)), "Unexpected grave loot");
+        }
+        var opened = loaded.saveWithFullMetadata(level.registryAccess());
+        helper.assertTrue(!opened.contains("GraveLoot") && opened.contains("Items"), "Loot table still present");
+        items.clear();
+        loaded.createMenu(2, player.getInventory(), player);
+        helper.assertTrue(loaded.isEmpty(), "Reopening an empty grave generated more loot");
+
+        // Break the original, unopened grave with the same seed.
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        var missing = new ArrayList<>(expected);
+        for (var drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos))) {
+            for (int i = 0; i < missing.size(); i++) {
+                if (ItemStack.matches(missing.get(i), drop.getItem())) {
+                    missing.remove(i);
+                    break;
+                }
+            }
+        }
+        helper.assertTrue(missing.isEmpty(), "Missing loot from unopened grave: " + missing);
     }
 
     private static LootContextGrave animalBones(EnumGraveTypeByEntity type) {
