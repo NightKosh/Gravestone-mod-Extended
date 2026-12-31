@@ -42,12 +42,10 @@ jobs:
             echo "$value"
           }
 
-          neo_version=$(property . neo_version)
-          echo "NEO_VERSION=$neo_version" >> "$GITHUB_ENV"
-          minecraft=$(property . minecraft_version)
           fetch_mod() {
-            local repo=$1 version tag url project found actual game
-            version=$(property . "$2")
+            local repo=$1 prefix=$2 version minecraft tag url project found actual game
+            version=$(property . "${prefix}_version")
+            minecraft=$(property . "${prefix}_m_version")
             tag="$version-m$minecraft"
             url="https://github.com/NightKosh/$repo.git"
             project="dependencies/$repo"
@@ -69,9 +67,9 @@ jobs:
             git -C "$project" submodule update --init --recursive
           }
 
-          fetch_mod Gravestone-mod-Graves graves_version
-          fetch_mod Withered-Lands withered_lands_version
-          fetch_mod Advanced-Fishing advanced_fishing_version
+          fetch_mod Gravestone-mod-Graves graves
+          fetch_mod Withered-Lands withered_lands
+          fetch_mod Advanced-Fishing advanced_fishing
 
       - uses: actions/setup-java@v5
         with:
@@ -96,11 +94,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Building dependencies with NeoForge $NEO_VERSION"
+          # Each dependency pins NeoForge for its own Minecraft version.
           mkdir -p libs
           for project in dependencies/*; do
             echo "Building $project"
-            gradle -p "$project" jar "$NEO_GRADLE_MODE" "-Pneo_version=$NEO_VERSION" --stacktrace --console=plain 2>&1 | tee -a dependency-console.log
+            gradle -p "$project" jar "$NEO_GRADLE_MODE" --stacktrace --console=plain 2>&1 | tee -a dependency-console.log
             cp "$project"/build/libs/*.jar libs/
           done
 
