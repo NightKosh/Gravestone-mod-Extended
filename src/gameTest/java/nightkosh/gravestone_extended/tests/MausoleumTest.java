@@ -90,6 +90,16 @@ final class MausoleumTest {
                 level.getChunk(chunk.x() + dx, chunk.z() + dz);
             }
         }
+        int roofBase = level.getMaxY() - 12;
+        var center = new BlockPos(chunk.getMinBlockX() + 40, roofBase, chunk.getMinBlockZ() + 8);
+        level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack(level),
+                "place feature gravestone_extended:catacombs/mausoleum " + center.getX() + " " + roofBase + " " + center.getZ());
+        helper.assertTrue(level.getBlockState(center.offset(-1, 8, -1)).is(Blocks.NETHER_BRICK_SLAB),
+                "Missing standalone mausoleum roof");
+        for (int x : new int[]{-3, 2}) {
+            helper.assertTrue(level.getBlockState(center.offset(x, 1, -12)).is(Blocks.FIRE),
+                    "Missing standalone entrance brazier");
+        }
         var yard = GraveYardTest.prepare(level, chunk);
         var structure = level.registryAccess()
                 .lookupOrThrow(Registries.STRUCTURE)
@@ -229,6 +239,17 @@ final class MausoleumTest {
         for (int lane = 0; lane < 2; lane++) {
             var first = door.relative(direction, 3)
                     .relative(across, lane);
+            var wall = first.relative(across, lane == 0 ? -1 : 1);
+            for (int z = -2; z <= 5; z++) {
+                var pos = wall.relative(direction, z);
+                helper.assertTrue(level.getBlockState(pos).is(Blocks.NETHER_BRICKS), "Broken floor strip at " + pos);
+            }
+            for (int z = 0; z <= 3; z++) {
+                for (int y = 1; y <= 4; y++) {
+                    var pos = wall.relative(direction, z).above(y);
+                    helper.assertTrue(level.getBlockState(pos).isSolidRender(), "Gap in stair entrance wall at " + pos);
+                }
+            }
             for (int i = 0; i < drop; i++) {
                 var step = first.relative(direction, i)
                         .below(i);

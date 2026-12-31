@@ -8,6 +8,7 @@ import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsStruc
 import nightkosh.gravestone_extended.structures.catacombs.surface.GraveYard;
 import nightkosh.gravestone_extended.structures.catacombs.surface.GraveYardFeature;
 import nightkosh.gravestone_extended.structures.catacombs.surface.Mausoleum;
+import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumFeature;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumEntrance;
 import nightkosh.gravestone_extended.structures.catacombs.surface.CatacombsEntrance;
 import nightkosh.gravestone_extended.structures.catacombs.surface.MausoleumPortal;
@@ -61,6 +62,7 @@ public final class GSEFeatures {
         PROCESSORS.register("memorial", () -> MemorialStructureProcessor.CODEC);
         PROCESSORS.register("abandoned_cemetery", () -> CemeteryProcessor.CODEC);
         FEATURE_TYPES.register("catacombs_graveyard", () -> GraveYardFeature.CODEC);
+        FEATURE_TYPES.register("catacombs_mausoleum", () -> MausoleumFeature.CODEC);
         FEATURE_TYPES.register("catacombs_room", () -> CatacombsRoomFeature.CODEC);
         FEATURE_TYPES.register("single_grave", () -> SingleGraveFeature.CODEC);
     }

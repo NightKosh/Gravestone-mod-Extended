@@ -65,9 +65,10 @@ public final class CatacombsEntrance extends ACatacombsPiece {
         var stoneBricks = new StoneBricks();
         for (int z = 0; z < drop; z += FLIGHT) {
             int y = drop - z;
+            int wallTop = y + HEADROOM + (z == 0 ? 1 : 0);
             for (int side : new int[]{0, WIDTH - 1}) {
                 fill(level, bounds, side, y, z, side, y + HEADROOM + 1, z, NETHER_BRICK);
-                generateBox(level, bounds, side, y - 2, z + 1, side, y + HEADROOM, z + 2,
+                generateBox(level, bounds, side, y - 2, z + 1, side, wallTop, z + 2,
                         false, random, stoneBricks);
             }
             for (int i = 0; i < FLIGHT; i++) {
