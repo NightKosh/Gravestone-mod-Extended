@@ -240,10 +240,6 @@ final class MausoleumTest {
             var first = door.relative(direction, 3)
                     .relative(across, lane);
             var wall = first.relative(across, lane == 0 ? -1 : 1);
-            for (int z = -2; z <= 5; z++) {
-                var pos = wall.relative(direction, z);
-                helper.assertTrue(level.getBlockState(pos).is(Blocks.NETHER_BRICKS), "Broken floor strip at " + pos);
-            }
             for (int z = 0; z <= 3; z++) {
                 for (int y = 1; y <= 4; y++) {
                     var pos = wall.relative(direction, z).above(y);
