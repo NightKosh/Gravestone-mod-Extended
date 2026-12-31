@@ -23,7 +23,7 @@ public enum ERoomType implements StringRepresentable {
     HALL_STATUES(11, 6, 19, 0),
     BRIDGE(13, 14, 8, 8),
     TREASURY(7, 5, 8, 0),
-    STAIRS(5, 17, 13, 12),
+    STAIRS(5, 17, 14, 12),
     WITHER(23, 11, 24, 0);
 
     public final int width;

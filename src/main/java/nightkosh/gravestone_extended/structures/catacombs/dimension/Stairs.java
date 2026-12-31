@@ -66,7 +66,7 @@ public final class Stairs {
             b.webs(3, shiftY - 5, shiftZ + 3, 3, shiftY - 5, shiftZ + 3);
         }
         // end
-        int end = type.length - 1;
+        int end = type.length - 2;
         b.masonry(0, 0, end, 0, 4, end);
         b.masonry(4, 0, end, 4, 4, end);
         b.masonry(0, 0, end + 1, 4, 4, end + 1);
