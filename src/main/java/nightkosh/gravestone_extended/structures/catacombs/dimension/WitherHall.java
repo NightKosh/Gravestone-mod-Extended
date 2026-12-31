@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.state.properties.Half;
 
+import static nightkosh.gravestone_extended.ModGravestoneExtended.LOGGER;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.AIR;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BLIGHTWATER;
 import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomBuilder.BRICK;
@@ -18,7 +19,9 @@ import static nightkosh.gravestone_extended.structures.catacombs.dimension.RoomB
  */
 public final class WitherHall {
 
-    public static void build(RoomBuilder b) {
+    public static void build(RoomBuilder b, Room room) {
+        LOGGER.info("Wither hall entrance at {}", room.entrance());
+        
         var step = b.stair(b.forward(), Half.BOTTOM);
         b.fill(1, 1, 2, 21, 9, 22, AIR);
         b.fill(10, 0, 0, 12, 0, 4, BRICK);

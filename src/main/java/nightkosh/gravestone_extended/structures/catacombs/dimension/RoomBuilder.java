@@ -146,7 +146,7 @@ public final class RoomBuilder {
             case HALL_STATUES -> HallStatues.build(this);
             case BRIDGE -> Bridge.build(this);
             case TREASURY -> Treasury.build(this);
-            case WITHER -> WitherHall.build(this);
+            case WITHER -> WitherHall.build(this, room);
             case STAIRS -> Stairs.build(this, room);
         }
         // Clear the approach unless this is a standalone room or a portal grille.
